@@ -9,7 +9,7 @@ import { Database } from "lucide-react";
  */
 export default function HeroImagen() {
   return (
-    <div className="relative order-first lg:order-last -mt-4 sm:mt-0 max-w-[420px] sm:max-w-none mx-auto w-full">
+    <div className="relative max-w-[360px] sm:max-w-none mx-auto w-full">
       <div className="relative aspect-[1176/1024] w-full">
         <Image
           src="/hero/ecosistema-integrado.webp"

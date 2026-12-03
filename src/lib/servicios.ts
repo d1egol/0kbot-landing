@@ -25,7 +25,7 @@ export const SERVICIOS: Servicio[] = [
     slug: "radiografia",
     corto: "Miramos tu operación y te decimos qué mejorar primero.",
     paso: "Partir",
-    nombre: "Radiografía de sistema",
+    nombre: "Diagnóstico de tu operación",
     queTeLlevas:
       "3 procesos mapeados, sus cuellos de botella, 5 mejoras priorizadas con esfuerzo y beneficio, un plan de 90 días y dónde hay una decisión que vale la pena optimizar.",
     plazo: "5 a 7 días",
@@ -81,7 +81,7 @@ export const SERVICIOS: Servicio[] = [
     slug: "optimizacion",
     corto: "La mejor forma de organizar turnos, rutas o producción.",
     paso: "Optimizar",
-    nombre: "Prueba de valor de optimización",
+    nombre: "Planificación óptima",
     queTeLlevas:
       "Tu decisión escrita en lenguaje de negocio, el modelo resuelto con un solver abierto, una herramienta que tu equipo usa y la comparación contra tu plan real con tus datos.",
     plazo: "3 a 4 semanas",
@@ -93,7 +93,7 @@ export const SERVICIOS: Servicio[] = [
     slug: "gemelo-de-proceso",
     corto: "Prueba un cambio en tu operación antes de hacerlo.",
     paso: "Simular",
-    nombre: "Gemelo de proceso",
+    nombre: "Simulador de cambios",
     queTeLlevas:
       "Una simulación de tu proceso calibrada con datos históricos para probar escenarios antes de invertir: más personas, otra regla, más demanda. Parte revisando si tus datos alcanzan; si no, te lo decimos antes de seguir.",
     plazo: "4 a 6 semanas",
@@ -104,11 +104,21 @@ export const SERVICIOS: Servicio[] = [
     slug: "planificador-operado",
     corto: "Seguimos contigo cada semana.",
     paso: "Sostener",
-    nombre: "Planificador operado o mantención",
+    nombre: "Acompañamiento mensual",
     queTeLlevas:
       "Volvemos a correr el modelo cada semana con tus datos nuevos, ajustamos reglas y te enviamos el plan; o mantenemos tu bot, flujo o tablero.",
     plazo: "Mensual",
     lista: "Desde 5 UF/mes",
     lanzamiento: null,
   },
+];
+
+/** Cinco puertas de entrada para la portada (auditoría R3: menos catálogo, plazo visible). */
+export type Puerta = { icono: string; nombre: string; corto: string; plazo: string; desde: string };
+export const PUERTAS_PORTADA: Puerta[] = [
+  { icono: "radiografia", nombre: "Diagnóstico de tu operación", corto: "Qué mejorar primero, con un plan de 90 días.", plazo: "5 a 7 días", desde: "$290.000" },
+  { icono: "diseno-a-medida", nombre: "Diseño de solución a medida", corto: "El plano completo de tu solución, listo para construir.", plazo: "2 a 3 semanas", desde: "20 UF" },
+  { icono: "automatizacion", nombre: "Automatización", corto: "Un proceso, un tablero o tu atención por WhatsApp, funcionando solos.", plazo: "1 a 3 semanas", desde: "$390.000" },
+  { icono: "optimizacion", nombre: "Planificación óptima", corto: "Turnos, rutas o producción organizados al menor costo.", plazo: "3 a 4 semanas", desde: "30 UF" },
+  { icono: "gemelo-de-proceso", nombre: "Simulador de cambios", corto: "Prueba un cambio en tu operación antes de hacerlo.", plazo: "4 a 6 semanas", desde: "55 UF" },
 ];

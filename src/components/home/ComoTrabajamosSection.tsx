@@ -28,6 +28,9 @@ export default function ComoTrabajamosSection() {
           <h2 className="font-heading text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-foreground">
             Simple, a la medida y con precio cerrado.
           </h2>
+          <p className="mt-4 text-base text-muted-foreground font-body leading-relaxed">
+            Ingeniería con experiencia en operaciones reales: puertos, packing, acuicultura, minería y servicios.
+          </p>
         </MotionSection>
         <div className="grid md:grid-cols-3 gap-6">
           {PASOS.map((p, i) => {

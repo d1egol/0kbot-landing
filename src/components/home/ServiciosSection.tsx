@@ -1,6 +1,6 @@
 import MotionSection from "@/components/ui/MotionSection";
 import OpenModalButton from "@/components/ui/OpenModalButton";
-import { CUPOS_LANZAMIENTO, FIN_LANZAMIENTO, SERVICIOS } from "@/lib/servicios";
+import { CUPOS_LANZAMIENTO, FIN_LANZAMIENTO, PUERTAS_PORTADA } from "@/lib/servicios";
 import {
   ScanSearch,
   PenTool,
@@ -36,11 +36,12 @@ export default function ServiciosSection() {
               Precios claros, desde el primer paso.
             </h2>
             <p className="text-base text-muted-foreground font-body leading-relaxed">
-              Puedes partir chico y crecer cuando los números lo justifiquen. Valores netos, más IVA.
+              Puedes partir chico y crecer cuando los números lo justifiquen. Cada propuesta se cierra con
+              precio fijo; estos son valores de referencia, netos, más IVA.
             </p>
             <p className="rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-body text-foreground">
-              <strong>Lanzamiento:</strong> {CUPOS_LANZAMIENTO} cupos hasta el {FIN_LANZAMIENTO}, con precio
-              especial a cambio de contar tu caso.
+              <strong>Precio de lanzamiento</strong> para los primeros {CUPOS_LANZAMIENTO} proyectos, hasta el{" "}
+              {FIN_LANZAMIENTO}. El caso puede quedar confidencial.
             </p>
             <OpenModalButton
               location="servicios"
@@ -52,13 +53,13 @@ export default function ServiciosSection() {
 
           <MotionSection delay={0.05}>
             <ul className="divide-y divide-muted rounded-2xl border border-muted bg-white">
-              {SERVICIOS.map((s) => {
-                const Icon = ICONOS[s.slug] ?? Sigma;
+              {PUERTAS_PORTADA.map((s, i) => {
+                const Icon = ICONOS[s.icono] ?? Sigma;
                 return (
-                  <li key={s.slug} id={`servicio-${s.slug}`} className="flex items-center gap-4 p-4 sm:p-5">
+                  <li key={s.nombre} className="flex items-center gap-4 p-4 sm:p-5">
                     <span
                       className={`w-11 h-11 shrink-0 rounded-xl flex items-center justify-center ${
-                        s.destacado ? "bg-primary text-white" : "bg-primary/10 text-primary"
+                        i === 0 ? "bg-primary text-white" : "bg-primary/10 text-primary"
                       }`}
                     >
                       <Icon className="w-5 h-5" aria-hidden />
@@ -68,15 +69,9 @@ export default function ServiciosSection() {
                       <p className="text-sm text-muted-foreground font-body">{s.corto}</p>
                     </div>
                     <div className="text-right shrink-0 font-body">
-                      {s.lanzamiento ? (
-                        <>
-                          <p className="text-[10px] uppercase tracking-wide text-muted-foreground">desde</p>
-                          <p className="font-semibold text-primary whitespace-nowrap">{s.lanzamiento}</p>
-                          <p className="text-[11px] text-muted-foreground line-through whitespace-nowrap">{s.lista}</p>
-                        </>
-                      ) : (
-                        <p className="font-semibold text-primary whitespace-nowrap">{s.lista}</p>
-                      )}
+                      <p className="text-[10px] uppercase tracking-wide text-muted-foreground">desde</p>
+                      <p className="font-semibold text-primary whitespace-nowrap">{s.desde}</p>
+                      <p className="text-[11px] text-muted-foreground whitespace-nowrap">{s.plazo}</p>
                     </div>
                   </li>
                 );

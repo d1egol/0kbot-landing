@@ -5,6 +5,7 @@ import SolucionesSection from "@/components/home/SolucionesSection";
 import AntesDespuesSection from "@/components/home/AntesDespuesSection";
 import RubrosSection from "@/components/home/RubrosSection";
 import ServiciosSection from "@/components/home/ServiciosSection";
+import GarantiasSection from "@/components/home/GarantiasSection";
 import ComoTrabajamosSection from "@/components/home/ComoTrabajamosSection";
 import FAQSection from "@/components/home/FAQSection";
 import CTAFinalSection from "@/components/home/CTAFinalSection";
@@ -74,6 +75,7 @@ export default function HomePage() {
       <RubrosSection />
       <ComoTrabajamosSection />
       <ServiciosSection />
+      <GarantiasSection />
       <DemoPreviewSection />
       <FAQSection />
       <CTAFinalSection />

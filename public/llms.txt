@@ -10,14 +10,14 @@ Método: «La IA redacta y explica. La matemática decide. El código verifica.�
 
 ## Servicios (precio neto + IVA; lanzamiento con 5 cupos hasta el 31-ene-2027)
 
-- [Radiografía de sistema](https://0kbot.com/#servicio-radiografia): 3 procesos mapeados, cuellos de botella, 5 mejoras priorizadas, plan de 90 días. 5-7 días. Lista $490.000, lanzamiento $290.000.
+- [Diagnóstico de tu operación](https://0kbot.com/#servicio-radiografia): 3 procesos mapeados, cuellos de botella, 5 mejoras priorizadas, plan de 90 días. 5-7 días. Lista $490.000, lanzamiento $290.000.
 - [Diseño de solución a medida](https://0kbot.com/#servicio-diseno-a-medida): flujos, modelo de datos, maquetas navegables, historias de usuario, hoja de ruta y presupuesto. 2-3 semanas. Lista 30 UF, lanzamiento 20 UF.
 - [Bot de WhatsApp para agendar](https://0kbot.com/#servicio-bot-whatsapp): 7-10 días hábiles. Lista $590.000, lanzamiento $390.000.
 - [Automatización de un proceso](https://0kbot.com/#servicio-automatizacion): Power Automate o n8n con IA y revisión humana. 2-3 semanas. Lista $890.000, lanzamiento $590.000.
 - [Informe o tablero automático](https://0kbot.com/#servicio-tablero): 1-2 semanas. Lista $690.000, lanzamiento $450.000.
-- [Prueba de valor de optimización](https://0kbot.com/#servicio-optimizacion): modelo con función objetivo y restricciones, solver abierto, comparación contra el plan real del cliente. 3-4 semanas. Lista 60 UF, lanzamiento 30 UF.
-- [Gemelo de proceso](https://0kbot.com/#servicio-gemelo-de-proceso): simulación de eventos discretos calibrada con datos históricos, sin sensores. 4-6 semanas. Lista 80 UF, lanzamiento 55 UF.
-- Planificador operado o mantención: desde 5 UF al mes.
+- [Planificación óptima](https://0kbot.com/#servicio-optimizacion): modelo con función objetivo y restricciones, solver abierto, comparación contra el plan real del cliente. 3-4 semanas. Lista 60 UF, lanzamiento 30 UF.
+- [Simulador de cambios](https://0kbot.com/#servicio-gemelo-de-proceso): simulación de eventos discretos calibrada con datos históricos, sin sensores. 4-6 semanas. Lista 80 UF, lanzamiento 55 UF.
+- Acompañamiento mensual: desde 5 UF al mes.
 - Mentoría 1:1 en IA: jefaturas 12 UF, directivos 25 UF.
 
 ## Demos

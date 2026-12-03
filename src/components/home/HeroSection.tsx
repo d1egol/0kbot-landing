@@ -1,6 +1,7 @@
 import TrackedLink from "@/components/ui/TrackedLink";
 import OpenModalButton from "@/components/ui/OpenModalButton";
 import HeroImagen from "./HeroImagen";
+import { WHATSAPP_URL } from "@/lib/constants";
 
 export default function HeroSection() {
   return (
@@ -44,17 +45,17 @@ export default function HeroSection() {
                 Agendar 30 minutos →
               </OpenModalButton>
               <TrackedLink
-                href="/#soluciones"
-                ctaName="Ver qué solucionamos"
+                href={WHATSAPP_URL}
+                ctaName="WhatsApp hero"
                 location="hero_secondary"
                 className="inline-flex items-center justify-center whitespace-nowrap px-5 py-3.5 border-2 border-primary/40 text-primary rounded-md font-medium font-body text-sm hover:border-primary hover:bg-primary/5 transition-colors"
               >
-                Ver qué solucionamos ↓
+                Escríbenos por WhatsApp
               </TrackedLink>
             </div>
 
             <p className="hero-fade hero-fade-5 text-xs text-muted-foreground font-body">
-              Conversación de 30 minutos sin costo · Precio cerrado antes de partir
+              30 minutos sin costo · Sin cambiar tus sistemas · Tus datos siguen siendo tuyos
             </p>
           </div>
 

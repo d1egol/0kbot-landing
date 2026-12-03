@@ -31,7 +31,7 @@ export const CALENDLY_URL =
 // WhatsApp de Diego (decisión del 3-dic-2026: número personal para la red y el sitio)
 export const WHATSAPP_NUMBER = "56998727835";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  "Hola Diego, vi 0kbot.com y quiero conversar sobre un proceso de mi empresa."
+  "Hola, vi 0kbot.com y quiero conversar sobre un proceso de mi empresa."
 )}`;
 export const WHATSAPP_DISPLAY = "+56 9 9872 7835";
 

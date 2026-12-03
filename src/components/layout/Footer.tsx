@@ -155,16 +155,6 @@ export default function Footer() {
             >
               <Linkedin size={18} />
             </a>
-            <a
-              href="https://www.linkedin.com/in/diego-lopez-dinamarca/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn de Diego López (fundador)"
-              title="LinkedIn Diego López"
-              className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-            >
-              <Linkedin size={18} />
-            </a>
           </div>
         </div>
       </div>
