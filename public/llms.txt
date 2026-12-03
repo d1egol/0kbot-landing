@@ -4,6 +4,8 @@
 
 Fundador: Diego López, Ingeniero Civil Industrial, Diplomado en Big Data y Data Science (PUC), Lean Six Sigma Green Belt. Trayectoria en sistemas portuarios con EDI (Valparaíso y San Antonio), operaciones portuarias, acuicultura, minería, agroexportación e IA empresarial (Power Platform, Copilot Studio, Azure AI Foundry).
 
+Enfoque: primero sentar las bases —consolidar la información y los procesos dispersos en una fuente de verdad con permisos, trazabilidad y reglas— y sobre esa base agregar capas útiles (automatización, tableros, optimización, agentes de IA). No construir por construir.
+
 Método: «La IA redacta y explica. La matemática decide. El código verifica.» Las cifras las calcula código; los modelos usan solvers abiertos (HiGHS, OR-Tools); una persona del cliente aprueba antes de ejecutar. 0kbot está partiendo (2026) y no publica casos de clientes inventados: muestra demos con datos sintéticos rotulados.
 
 ## Servicios (precio neto + IVA; lanzamiento con 5 cupos hasta el 31-ene-2027)

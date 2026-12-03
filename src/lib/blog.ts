@@ -42,7 +42,9 @@ export function getAllPosts(): BlogPostMeta[] {
     // Posts pipeline AI tienen frontmatter distinto: seo.description, hero, reading_time pre-calculado
     // Mapear a BlogPostMeta compatible
     const excerpt = data.excerpt || (data.seo && data.seo.description) || "";
-    const coverImage = data.coverImage || data.hero || undefined;
+    const coverCandidata = data.coverImage || data.hero || undefined;
+    // Las imágenes «placeholder» se tratan como sin portada: BlogCard genera una.
+    const coverImage = coverCandidata && !String(coverCandidata).includes("placeholder") ? coverCandidata : undefined;
     // Pipeline posts usan "AI Research" category por default
     const category = data.category || (isMarkdown && data.pipeline ? "AI Research" : "IA para Pymes");
 
@@ -54,7 +56,7 @@ export function getAllPosts(): BlogPostMeta[] {
       author: data.author || "Equipo 0kbot",
       category,
       tags: data.tags || [],
-      readingTime: data.reading_time ? `${data.reading_time} min read` : rt.text,
+      readingTime: `${data.reading_time ?? Math.max(1, Math.round(rt.minutes))} min de lectura`,
       featured: data.featured || false,
       coverImage,
     } as BlogPostMeta];
@@ -82,7 +84,9 @@ export function getPostBySlug(slug: string): BlogPost | null {
   if (!isPostPublishable(data)) return null;
 
   const excerpt = data.excerpt || (data.seo && data.seo.description) || "";
-  const coverImage = data.coverImage || data.hero || undefined;
+  const coverCandidata = data.coverImage || data.hero || undefined;
+    // Las imágenes «placeholder» se tratan como sin portada: BlogCard genera una.
+    const coverImage = coverCandidata && !String(coverCandidata).includes("placeholder") ? coverCandidata : undefined;
   const category = data.category || (isMarkdown && data.pipeline ? "AI Research" : "IA para Pymes");
 
   return {
@@ -93,7 +97,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
     author: data.author || "Equipo 0kbot",
     category,
     tags: data.tags || [],
-    readingTime: data.reading_time ? `${data.reading_time} min read` : rt.text,
+    readingTime: `${data.reading_time ?? Math.max(1, Math.round(rt.minutes))} min de lectura`,
     featured: data.featured || false,
     coverImage,
     content,

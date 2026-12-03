@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { type BlogPostMeta, formatDate } from "@/lib/blog-utils";
 import { CategoryBadge } from "./CategoryBadge";
+import { BlogCover } from "./BlogCover";
 import { cn } from "@/lib/utils";
 
 interface BlogCardProps {
@@ -27,15 +28,7 @@ export function BlogCard({ post, featured = false, className }: BlogCardProps) {
                 sizes="(max-width: 768px) 100vw, 800px"
               />
             ) : (
-              <div className="w-full h-full bg-primary flex items-center justify-center">
-                <Image
-                  src="/brand/0kbot-mark.svg"
-                  width={64}
-                  height={64}
-                  alt="0kbot"
-                  className="opacity-40"
-                />
-              </div>
+              <BlogCover slug={post.slug} category={post.category} tags={post.tags} grande />
             )}
           </div>
 
@@ -102,15 +95,7 @@ export function BlogCard({ post, featured = false, className }: BlogCardProps) {
               sizes="(max-width: 768px) 100vw, 400px"
             />
           ) : (
-            <div className="w-full h-full bg-primary flex items-center justify-center">
-              <Image
-                src="/brand/0kbot-mark.svg"
-                width={40}
-                height={40}
-                alt="0kbot"
-                className="opacity-40"
-              />
-            </div>
+            <BlogCover slug={post.slug} category={post.category} tags={post.tags} />
           )}
         </div>
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import HeroSection from "@/components/home/HeroSection";
+import BasesSection from "@/components/home/BasesSection";
 import TresVerbosSection from "@/components/home/TresVerbosSection";
 import PainPointsSection from "@/components/home/PainPointsSection";
 import DemoPreviewSection from "@/components/home/DemoPreviewSection";
@@ -70,6 +71,7 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviciosJsonLd) }} />
       <HeroSection />
+      <BasesSection />
       <TresVerbosSection />
       <PainPointsSection />
       <DemoPreviewSection />

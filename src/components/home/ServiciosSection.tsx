@@ -1,6 +1,28 @@
 import MotionSection from "@/components/ui/MotionSection";
 import OpenModalButton from "@/components/ui/OpenModalButton";
 import { CUPOS_LANZAMIENTO, FIN_LANZAMIENTO, SERVICIOS } from "@/lib/servicios";
+import {
+  ScanSearch,
+  PenTool,
+  MessageCircle,
+  Workflow,
+  BarChart3,
+  Sigma,
+  Boxes,
+  RefreshCw,
+  type LucideIcon,
+} from "lucide-react";
+
+const ICONOS: Record<string, LucideIcon> = {
+  radiografia: ScanSearch,
+  "diseno-a-medida": PenTool,
+  "bot-whatsapp": MessageCircle,
+  automatizacion: Workflow,
+  tablero: BarChart3,
+  optimizacion: Sigma,
+  "gemelo-de-proceso": Boxes,
+  "planificador-operado": RefreshCw,
+};
 
 export default function ServiciosSection() {
   return (
@@ -28,7 +50,9 @@ export default function ServiciosSection() {
         </MotionSection>
 
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {SERVICIOS.map((s, idx) => (
+          {SERVICIOS.map((s, idx) => {
+            const Icon = ICONOS[s.slug] ?? Sigma;
+            return (
             <MotionSection key={s.slug} delay={idx * 0.04}>
               <article
                 id={`servicio-${s.slug}`}
@@ -36,7 +60,16 @@ export default function ServiciosSection() {
                   s.destacado ? "border-primary/50 shadow-card" : "border-muted"
                 }`}
               >
-                <p className="text-[11px] font-mono font-semibold text-primary uppercase tracking-widest">{s.paso}</p>
+                <div className="flex items-center justify-between">
+                  <span
+                    className={`inline-flex items-center justify-center w-11 h-11 rounded-xl ${
+                      s.destacado ? "bg-primary text-white" : "bg-primary/10 text-primary"
+                    }`}
+                  >
+                    <Icon className="w-5 h-5" aria-hidden />
+                  </span>
+                  <p className="text-[11px] font-mono font-semibold text-primary uppercase tracking-widest">{s.paso}</p>
+                </div>
                 <h3 className="font-heading text-lg font-bold text-foreground leading-snug">{s.nombre}</h3>
                 <p className="text-sm text-muted-foreground font-body leading-relaxed flex-1">{s.queTeLlevas}</p>
                 <div className="pt-3 border-t border-muted space-y-1 font-body">
@@ -53,7 +86,8 @@ export default function ServiciosSection() {
                 </div>
               </article>
             </MotionSection>
-          ))}
+            );
+          })}
         </div>
 
         <MotionSection delay={0.1} className="mt-10 flex flex-col sm:flex-row sm:items-center gap-4 justify-between border-t border-muted pt-8">

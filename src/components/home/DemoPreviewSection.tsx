@@ -1,5 +1,6 @@
 import MotionSection from "@/components/ui/MotionSection";
 import TrackedLink from "@/components/ui/TrackedLink";
+import DemoTablero from "./DemoTablero";
 
 export default function DemoPreviewSection() {
   return (
@@ -28,15 +29,7 @@ export default function DemoPreviewSection() {
             </TrackedLink>
           </MotionSection>
           <MotionSection delay={0.08}>
-            <div className="rounded-xl bg-white/5 border border-white/15 p-5 font-mono text-xs text-white/85 leading-relaxed">
-              <p className="text-accent-glow mb-2">{"// lo que ves en la demo"}</p>
-              <p>Demanda:  Lun 3 · Mar 3 · … · Sáb 6 · Dom 5</p>
-              <p>Reglas:   5 días × 8 h · libres seguidos</p>
-              <p>Objetivo: menor costo semanal</p>
-              <p className="mt-3 text-white">→ plan óptimo, cobertura por turno,</p>
-              <p className="text-white">  comparación con la planilla</p>
-              <p className="mt-3 text-white/60">Resuelto con HiGHS (código abierto)</p>
-            </div>
+            <DemoTablero />
           </MotionSection>
         </div>
       </div>

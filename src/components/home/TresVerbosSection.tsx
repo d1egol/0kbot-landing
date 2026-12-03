@@ -37,8 +37,9 @@ export default function TresVerbosSection() {
             Ingeniería de sistemas, en tres pasos.
           </h2>
           <p className="text-base text-muted-foreground font-body leading-relaxed">
-            No partimos por la herramienta. Partimos por entender la operación, y solo después
-            decidimos si el problema se resuelve con orden, con automatización o con un modelo.
+            No partimos por la herramienta. Primero entendemos la operación y sentamos las bases
+            —datos y procesos ordenados e integrados—; solo después decidimos si conviene
+            automatizar, medir o modelar.
           </p>
         </MotionSection>
         <div className="grid md:grid-cols-3 gap-5">

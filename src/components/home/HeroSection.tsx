@@ -1,6 +1,6 @@
 import TrackedLink from "@/components/ui/TrackedLink";
 import OpenModalButton from "@/components/ui/OpenModalButton";
-import HeroModelo from "./HeroModelo";
+import HeroSistema from "./HeroSistema";
 
 export default function HeroSection() {
   return (
@@ -16,14 +16,14 @@ export default function HeroSection() {
       />
 
       <div className="container-content relative">
-        <div className="grid lg:grid-cols-5 gap-10 lg:gap-12 items-center">
-          <div className="lg:col-span-3 space-y-6">
+        <div className="grid lg:grid-cols-[1.12fr_1fr] gap-10 lg:gap-8 items-center">
+          <div className="space-y-6">
             <div className="hero-fade hero-fade-0 inline-flex items-center gap-2 text-xs font-medium text-primary bg-primary/8 px-3 py-1.5 rounded-full font-body border border-primary/15">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary animate-scan" />
               0kbot · Ingeniería de sistemas con IA
             </div>
 
-            <h1 className="hero-fade hero-fade-1 font-heading text-[2.4rem] md:text-[3rem] lg:text-[3.2rem] font-bold text-foreground leading-[1.06] tracking-[-0.03em]">
+            <h1 className="hero-fade hero-fade-1 font-heading text-[2.4rem] md:text-[3rem] lg:text-[2.6rem] font-bold text-foreground leading-[1.06] tracking-[-0.03em]">
               Entiende tu operación.
               <br />
               Automatiza lo repetitivo.
@@ -40,7 +40,7 @@ export default function HeroSection() {
             <div className="hero-fade hero-fade-4 flex flex-col sm:flex-row gap-3 pt-2">
               <OpenModalButton
                 location="hero"
-                className="inline-flex items-center justify-center px-6 py-3.5 bg-primary text-primary-foreground rounded-md font-medium font-body text-sm hover:bg-primary/90 transition-colors"
+                className="inline-flex items-center justify-center whitespace-nowrap px-5 py-3.5 bg-primary text-primary-foreground rounded-md font-medium font-body text-sm hover:bg-primary/90 transition-colors"
               >
                 Agendar 30 minutos →
               </OpenModalButton>
@@ -48,7 +48,7 @@ export default function HeroSection() {
                 href="/demos/turnos"
                 ctaName="Probar el optimizador de turnos"
                 location="hero_secondary"
-                className="inline-flex items-center justify-center px-6 py-3.5 border-2 border-primary/40 text-primary rounded-md font-medium font-body text-sm hover:border-primary hover:bg-primary/5 transition-colors"
+                className="inline-flex items-center justify-center whitespace-nowrap px-5 py-3.5 border-2 border-primary/40 text-primary rounded-md font-medium font-body text-sm hover:border-primary hover:bg-primary/5 transition-colors"
               >
                 Probar el optimizador de turnos →
               </TrackedLink>
@@ -59,7 +59,7 @@ export default function HeroSection() {
             </p>
           </div>
 
-          <HeroModelo />
+          <HeroSistema />
         </div>
       </div>
     </section>
