@@ -32,7 +32,7 @@ export default function TerminosPage() {
 
             <h2>2. Descripción del servicio</h2>
             <p>
-              0kbot ofrece servicios de consultoría en mejora y automatización de procesos operativos para pequeñas y medianas empresas en Chile. Los servicios específicos, alcance y condiciones se definen en una propuesta comercial separada acordada entre las partes.
+              0kbot (0KBOT CONSULTING SPA, RUT 78.389.758-K) ofrece servicios de consultoría en mejora y automatización de procesos operativos para pequeñas y medianas empresas en Chile. Los servicios específicos, alcance y condiciones se definen en una propuesta comercial separada acordada entre las partes.
             </p>
             <p>
               El sitio web tiene como propósito presentar información sobre nuestros servicios y facilitar el contacto con potenciales clientes.
@@ -49,7 +49,7 @@ export default function TerminosPage() {
 
             <h2>4. Propiedad intelectual</h2>
             <p>
-              Todos los contenidos del sitio (textos, imágenes, código, logotipo, diseño) son propiedad de 0kbot o sus respectivos titulares, y están protegidos por la legislación chilena e internacional sobre propiedad intelectual.
+              Todos los contenidos del sitio (textos, imágenes, código, logotipo, diseño) son propiedad de 0KBOT CONSULTING SPA o sus respectivos titulares, y están protegidos por la legislación chilena e internacional sobre propiedad intelectual.
             </p>
             <p>
               No se permite reproducir, distribuir, modificar o usar con fines comerciales ningún contenido del sitio sin autorización escrita previa.

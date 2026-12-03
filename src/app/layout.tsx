@@ -117,7 +117,8 @@ const jsonLd = {
       // "0kbot" usa el dígito cero (0), no la letra O — desambiguación explícita
       name: "0kbot",
       alternateName: ["cero-kbot", "0kbot consultoría", "okbot Chile"],
-      legalName: "0kbot",
+      legalName: "0KBOT CONSULTING SPA",
+      taxID: "78.389.758-K",
       description:
         "Consultoría de automatización de procesos para pymes chilenas. Detectamos pérdidas, estandarizamos y automatizamos tu operación con resultados medibles en 12 semanas.",
       url: "https://0kbot.com",

@@ -27,7 +27,7 @@ export default function PrivacidadPage() {
 
             <h2>1. Quién somos</h2>
             <p>
-              0kbot es una consultora de mejora y automatización de procesos para pymes chilenas, operada por Diego López, con sede en Santiago, Chile. Contacto: <a href="mailto:hola@0kbot.com">hola@0kbot.com</a>.
+              0kbot es una consultora de mejora y automatización de procesos para pymes chilenas, operada por 0KBOT CONSULTING SPA (RUT 78.389.758-K), con sede en Santiago, Chile. Contacto: <a href="mailto:hola@0kbot.com">hola@0kbot.com</a>.
             </p>
 
             <h2>2. Qué datos recopilamos</h2>
