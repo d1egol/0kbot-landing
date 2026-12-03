@@ -137,7 +137,7 @@ export default function HerramientasPage() {
                 presupuestos acotados y equipos que no son técnicos.
               </p>
               <p>
-                Cada ficha explica qué es la herramienta, casos reales, cómo la
+                Cada ficha explica qué es la herramienta, ejemplos de uso, cómo la
                 implementamos dentro del método Lean, cuándo <em>no</em> conviene
                 y precio referencial honesto.
               </p>

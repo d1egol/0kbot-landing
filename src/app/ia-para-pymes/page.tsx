@@ -80,7 +80,7 @@ const faqItems = [
   },
   {
     q: "¿En cuánto tiempo se ven resultados?",
-    a: "Una automatización simple de comunicaciones puede mostrar resultados en la primera o segunda semana. Un proyecto de analítica sobre datos históricos toma 4–6 semanas en producir insights útiles. Nuestro programa completo de 12 semanas garantiza al menos un proceso medido y estabilizado al cierre.",
+    a: "Una automatización simple de comunicaciones puede mostrar resultados en la primera o segunda semana. Un proyecto de analítica sobre datos históricos toma 4–6 semanas en producir insights útiles. Nuestro programa completo de 12 semanas busca dejar al menos un proceso medido y estabilizado al cierre.",
   },
 ];
 

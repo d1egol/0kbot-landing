@@ -10,6 +10,6 @@ export default function OgImage() {
     eyebrow: "IA para Pymes",
     headline: "IA que funciona en pymes chilenas — sin hype",
     badge: "Guía 2026",
-    tagline: "Con casos reales",
+    tagline: "Con ejemplos prácticos",
   });
 }

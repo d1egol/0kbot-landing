@@ -89,7 +89,7 @@ export default function BlogPage() {
                   <span className="text-gradient-accent">Automatización</span>
                 </h1>
                 <p className="text-muted-foreground text-lg max-w-xl leading-relaxed">
-                  Casos reales, guías prácticas y análisis sobre mejora de
+                  Guías prácticas, escenarios y análisis sobre mejora de
                   procesos y automatización para pymes chilenas.
                 </p>
               </div>

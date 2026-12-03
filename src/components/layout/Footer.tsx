@@ -18,7 +18,7 @@ const footerLinks = [
     links: [
       { label: "Sobre nosotros", href: "/nosotros" },
       { label: "Cómo trabajamos", href: "/como-trabajamos" },
-      { label: "Casos y resultados", href: "/casos" },
+      { label: "Escenarios y soluciones", href: "/casos" },
       { label: "Recursos", href: "/recursos" },
       { label: "Calculadora ROI", href: "/calculadora-roi" },
       { label: "Comparativas", href: "/comparar" },
