@@ -12,12 +12,11 @@ export default function DemoPreviewSection() {
               Pruébalo antes de conversar
             </p>
             <h2 className="font-heading text-3xl md:text-4xl font-bold tracking-tight leading-[1.15] text-white">
-              Un modelo de optimización real, corriendo en tu navegador.
+              ¿Cuánta gente necesitas por turno? Pruébalo tú.
             </h2>
             <p className="text-white/75 font-body leading-relaxed">
-              Pon cuánta gente necesitas en cada turno y mira cómo el solver arma la dotación más
-              barata que la cubre, con días libres seguidos y 40 horas a la semana. Al lado, la
-              regla típica de planilla con la misma demanda. Datos de ejemplo; no se envía nada.
+              Un ejemplo de lo que hacemos: cambias la demanda y el sistema arma los turnos con la
+              menor dotación posible. Con datos de ejemplo, en tu navegador.
             </p>
             <TrackedLink
               href="/demos/turnos"

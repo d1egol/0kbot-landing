@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import HeroSection from "@/components/home/HeroSection";
-import BasesSection from "@/components/home/BasesSection";
-import CredencialesStrip from "@/components/home/CredencialesStrip";
-import PainPointsSection from "@/components/home/PainPointsSection";
 import DemoPreviewSection from "@/components/home/DemoPreviewSection";
+import SolucionesSection from "@/components/home/SolucionesSection";
+import AntesDespuesSection from "@/components/home/AntesDespuesSection";
+import RubrosSection from "@/components/home/RubrosSection";
 import ServiciosSection from "@/components/home/ServiciosSection";
 import ComoTrabajamosSection from "@/components/home/ComoTrabajamosSection";
-import CredencialesSection from "@/components/home/CredencialesSection";
 import FAQSection from "@/components/home/FAQSection";
 import CTAFinalSection from "@/components/home/CTAFinalSection";
 import { BlogPreviewSection } from "@/components/home/BlogPreviewSection";
@@ -71,13 +70,12 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviciosJsonLd) }} />
       <HeroSection />
-      <CredencialesStrip />
-      <PainPointsSection />
-      <BasesSection />
-      <DemoPreviewSection />
-      <ServiciosSection />
+      <SolucionesSection />
+      <AntesDespuesSection />
+      <RubrosSection />
       <ComoTrabajamosSection />
-      <CredencialesSection />
+      <ServiciosSection />
+      <DemoPreviewSection />
       <FAQSection />
       <BlogPreviewSection />
       <CTAFinalSection />

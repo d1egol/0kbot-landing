@@ -12,8 +12,8 @@ export default function CTAFinalSection() {
             Conversemos 30 minutos sobre tu operación.
           </h2>
           <p className="text-lg text-white/75 font-body leading-relaxed">
-            Cuéntame qué proceso o qué decisión te está costando horas. Si no veo algo que valga la pena
-            hacer, te lo digo directo.
+            Cuéntanos qué proceso o qué decisión te está costando horas. Si no vemos algo que valga la
+            pena hacer, te lo decimos directo.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <OpenModalButton

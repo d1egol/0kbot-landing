@@ -8,6 +8,8 @@ export type Servicio = {
   slug: string;
   paso: string;
   nombre: string;
+  /** Una línea, en lenguaje simple, para la portada. */
+  corto: string;
   queTeLlevas: string;
   plazo: string;
   lista: string;
@@ -21,6 +23,7 @@ export const FIN_LANZAMIENTO = "31 de enero de 2027";
 export const SERVICIOS: Servicio[] = [
   {
     slug: "radiografia",
+    corto: "Miramos tu operación y te decimos qué mejorar primero.",
     paso: "Partir",
     nombre: "Radiografía de sistema",
     queTeLlevas:
@@ -31,6 +34,7 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     slug: "diseno-a-medida",
+    corto: "El plano completo de tu solución, listo para construir.",
     paso: "Diseñar",
     nombre: "Diseño de solución a medida",
     queTeLlevas:
@@ -42,6 +46,7 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     slug: "bot-whatsapp",
+    corto: "Responde, agenda y recuerda las horas por ti.",
     paso: "Construir",
     nombre: "Bot de WhatsApp para agendar",
     queTeLlevas:
@@ -52,6 +57,7 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     slug: "automatizacion",
+    corto: "Ese proceso repetitivo, funcionando solo.",
     paso: "Construir",
     nombre: "Automatización de un proceso",
     queTeLlevas:
@@ -62,6 +68,7 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     slug: "tablero",
+    corto: "Tus números al día, sin armarlos a mano.",
     paso: "Construir",
     nombre: "Informe o tablero automático",
     queTeLlevas:
@@ -72,6 +79,7 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     slug: "optimizacion",
+    corto: "La mejor forma de organizar turnos, rutas o producción.",
     paso: "Optimizar",
     nombre: "Prueba de valor de optimización",
     queTeLlevas:
@@ -83,6 +91,7 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     slug: "gemelo-de-proceso",
+    corto: "Prueba un cambio en tu operación antes de hacerlo.",
     paso: "Simular",
     nombre: "Gemelo de proceso",
     queTeLlevas:
@@ -93,6 +102,7 @@ export const SERVICIOS: Servicio[] = [
   },
   {
     slug: "planificador-operado",
+    corto: "Seguimos contigo cada semana.",
     paso: "Sostener",
     nombre: "Planificador operado o mantención",
     queTeLlevas:

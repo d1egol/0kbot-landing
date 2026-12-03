@@ -1,54 +1,50 @@
 import MotionSection from "@/components/ui/MotionSection";
-import { CheckCircle } from "lucide-react";
+import { MessagesSquare, PencilRuler, Rocket } from "lucide-react";
 
-const PRINCIPIOS = [
+const PASOS = [
   {
-    titulo: "Alcance y precio cerrados antes de partir",
-    texto: "50 % al inicio y 50 % cuando lo entregado funciona según lo acordado. La hora extra fuera de alcance también va por escrito.",
+    icon: MessagesSquare,
+    titulo: "Conversamos",
+    texto: "30 minutos para entender tu operación y qué te está costando horas. Sin costo.",
   },
   {
-    titulo: "Sin caja negra ni licencias atadas",
-    texto: "Usamos solvers y herramientas abiertas cuando se puede. El diseño, los modelos y el código quedan en tus manos.",
+    icon: PencilRuler,
+    titulo: "Diseñamos a tu medida",
+    texto: "Te proponemos la solución, el plazo y un precio cerrado. Tú decides.",
   },
   {
-    titulo: "Las cifras se verifican, no se adivinan",
-    texto: "Los números los calcula código y otro modelo los revisa antes de mostrártelos. La IA redacta y explica; no inventa resultados.",
-  },
-  {
-    titulo: "Tus datos, cuidados",
-    texto: "Acuerdo de confidencialidad. Datos personales o sensibles, anonimizados o procesados en equipos locales, sin subirlos a la nube.",
+    icon: Rocket,
+    titulo: "Lo dejamos andando",
+    texto: "Construimos, probamos con tu equipo y lo dejamos funcionando. Es tuyo.",
   },
 ];
 
 export default function ComoTrabajamosSection() {
   return (
-    <section id="como-trabajamos" className="bg-card py-20 lg:py-28 border-y border-muted">
+    <section id="como-trabajamos" className="bg-card border-y border-muted py-20 lg:py-24">
       <div className="container-content">
-        <div className="grid lg:grid-cols-5 gap-10">
-          <MotionSection className="lg:col-span-2 space-y-4">
-            <p className="text-xs font-mono font-semibold text-primary uppercase tracking-widest">Cómo trabajamos</p>
-            <h2 className="font-heading text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-foreground">
-              La IA redacta. La matemática decide. El código verifica.
-            </h2>
-            <p className="text-base text-muted-foreground font-body leading-relaxed">
-              Te mostramos la ecuación antes de mostrarte la factura: qué se decide, qué se busca y qué
-              reglas no se pueden romper, escrito en tu idioma. Y una persona de tu equipo aprueba antes
-              de que cualquier cosa se ejecute.
-            </p>
-          </MotionSection>
-          <div className="lg:col-span-3 grid sm:grid-cols-2 gap-4">
-            {PRINCIPIOS.map((p, i) => (
-              <MotionSection key={p.titulo} delay={i * 0.05}>
-                <div className="h-full rounded-xl border border-muted bg-background p-5 space-y-2">
-                  <div className="flex items-start gap-2">
-                    <CheckCircle className="w-4 h-4 text-primary shrink-0 mt-1" aria-hidden />
-                    <h3 className="font-heading text-base font-bold text-foreground">{p.titulo}</h3>
-                  </div>
+        <MotionSection className="text-center max-w-2xl mx-auto mb-12">
+          <p className="text-xs font-mono font-semibold text-primary uppercase tracking-widest mb-3">Cómo trabajamos</p>
+          <h2 className="font-heading text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-foreground">
+            Simple, a la medida y con precio cerrado.
+          </h2>
+        </MotionSection>
+        <div className="grid md:grid-cols-3 gap-6">
+          {PASOS.map((p, i) => {
+            const Icon = p.icon;
+            return (
+              <MotionSection key={p.titulo} delay={i * 0.06}>
+                <div className="relative h-full rounded-2xl bg-background border border-muted p-6 text-center">
+                  <span className="absolute top-4 left-4 text-xs font-mono text-primary/60">0{i + 1}</span>
+                  <span className="mx-auto mb-4 w-14 h-14 rounded-2xl bg-primary text-white flex items-center justify-center shadow-sm">
+                    <Icon className="w-6 h-6" aria-hidden />
+                  </span>
+                  <h3 className="font-heading text-xl font-bold text-foreground mb-2">{p.titulo}</h3>
                   <p className="text-sm text-muted-foreground font-body leading-relaxed">{p.texto}</p>
                 </div>
               </MotionSection>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

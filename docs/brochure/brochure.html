@@ -3,100 +3,69 @@
 <head>
 <meta charset="UTF-8">
 <title>0kbot · Ingeniería de sistemas con IA</title>
-<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;700&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
 @page { size: A4; margin: 0; }
 * { box-sizing: border-box; margin: 0; padding: 0; }
-:root { --navy:#1E40AF; --navy-d:#1E3A8A; --glow:#93C5FD; --ink:#0A0A0A; --gray:#525252; --line:#E5E2DB; --bg:#FAFAF7; }
+:root { --navy:#1E40AF; --glow:#93C5FD; --ink:#0A0A0A; --gray:#525252; --line:#E5E2DB; --bg:#FAFAF7; }
 body { font-family: Inter, system-ui, sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.45; }
-.page { width: 210mm; height: 297mm; padding: 14mm 15mm 12mm; position: relative; overflow: hidden; page-break-after: always; background: #fff; }
+.page { width: 210mm; height: 297mm; padding: 13mm 15mm 12mm; position: relative; overflow: hidden; page-break-after: always; background: var(--bg); }
 .page:last-child { page-break-after: auto; }
-.top { display:flex; justify-content:space-between; align-items:center; font-size:8pt; color:var(--gray); border-bottom:1px solid var(--line); padding-bottom:3mm; margin-bottom:7mm; }
-.brand { font-family:'Roboto Slab',serif; font-weight:700; font-size:13pt; color:var(--ink); }
-.brand span { color:var(--navy); }
-.eyebrow { font-family:'JetBrains Mono',monospace; font-size:7.5pt; letter-spacing:.12em; text-transform:uppercase; color:var(--navy); font-weight:500; }
-h1 { font-family:'Roboto Slab',serif; font-size:25pt; line-height:1.08; margin:3mm 0 4mm; letter-spacing:-.01em; }
+.top { display:flex; justify-content:space-between; align-items:center; font-size:8pt; color:var(--gray); margin-bottom:6mm; }
+.brand { font-family:'Roboto Slab',serif; font-weight:800; font-size:15pt; color:var(--ink); letter-spacing:-.3px; }
+.brand b { color:var(--navy); }
+.eyebrow { font-family:'JetBrains Mono',monospace; font-size:7.5pt; letter-spacing:.12em; text-transform:uppercase; color:var(--navy); }
+h1 { font-family:'Roboto Slab',serif; font-size:26pt; line-height:1.07; margin:2mm 0 3mm; }
 h1 em { color:var(--navy); font-style:normal; }
-h2 { font-family:'Roboto Slab',serif; font-size:13pt; margin:0 0 3mm; }
-h3 { font-family:'Roboto Slab',serif; font-size:10.5pt; margin:0 0 1.5mm; }
-.lead { font-size:10.5pt; color:var(--gray); max-width:165mm; }
-.box { border:1px solid var(--line); border-radius:3mm; padding:4mm 4.5mm; background:#fff; }
-.cols3 { display:grid; grid-template-columns:repeat(3,1fr); gap:4mm; }
-.cols2 { display:grid; grid-template-columns:1fr 1fr; gap:5mm; }
-.verb .n { font-family:'JetBrains Mono',monospace; font-size:7.5pt; color:var(--navy); font-weight:500; text-transform:uppercase; letter-spacing:.1em; }
-.verb p, .box p { color:var(--gray); font-size:8.8pt; }
-ul.dolor { list-style:none; display:grid; grid-template-columns:1fr 1fr; gap:2.5mm 6mm; }
-ul.dolor li { padding-left:4mm; position:relative; font-size:9pt; color:var(--ink); }
-ul.dolor li::before { content:''; position:absolute; left:0; top:1.6mm; width:1.8mm; height:1.8mm; background:var(--navy); border-radius:50%; }
-.rule { background:var(--navy); color:#fff; border-radius:3mm; padding:5mm 6mm; }
-.rule b { font-family:'Roboto Slab',serif; font-size:13pt; display:block; margin-bottom:1.5mm; }
-.rule p { color:#DBEAFE; font-size:9pt; }
-pre { font-family:'JetBrains Mono',monospace; font-size:8pt; background:#0F172A; color:#E2E8F0; border-radius:2mm; padding:3mm 4mm; line-height:1.5; }
-table { width:100%; border-collapse:collapse; font-size:8.4pt; }
-th { text-align:left; font-size:7pt; text-transform:uppercase; letter-spacing:.06em; color:var(--navy); background:#EFF6FF; padding:2mm 2.5mm; }
-td { border-top:1px solid var(--line); padding:2.2mm 2.5mm; vertical-align:top; color:var(--gray); }
+h2 { font-family:'Roboto Slab',serif; font-size:14pt; margin:0 0 3mm; }
+.lead { font-size:10.5pt; color:var(--gray); max-width:170mm; }
+.hero { width:100%; height:104mm; object-fit:contain; mix-blend-mode:multiply; margin:3mm 0 4mm; }
+.sol { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; }
+.sol div { background:#fff; border:1px solid var(--line); border-radius:3mm; padding:3mm 3.5mm; }
+.sol s { display:block; color:#8a8a8a; font-size:7.8pt; text-decoration-color:#bbb; margin-bottom:1mm; }
+.sol b { font-family:'Roboto Slab',serif; font-size:10pt; line-height:1.25; }
+.rub { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin-bottom:6mm; }
+.rub div { background:#fff; border:1px solid var(--line); border-radius:3mm; overflow:hidden; }
+.rub img { width:100%; height:30mm; object-fit:contain; background:var(--bg); mix-blend-mode:multiply; display:block; }
+.rub p { font-family:'Roboto Slab',serif; font-weight:700; font-size:9.5pt; padding:2mm 3mm 2.5mm; }
+.pasos { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin-bottom:6mm; }
+.pasos div { background:#fff; border:1px solid var(--line); border-radius:3mm; padding:3.5mm; }
+.pasos span { display:inline-block; width:6mm; height:6mm; border-radius:50%; background:var(--navy); color:#fff; font-size:8pt; font-weight:700; text-align:center; line-height:6mm; margin-bottom:1.5mm; }
+.pasos b { display:block; font-family:'Roboto Slab',serif; font-size:10.5pt; }
+.pasos p { color:var(--gray); font-size:8.5pt; }
+table { width:100%; border-collapse:collapse; font-size:8.6pt; background:#fff; border:1px solid var(--line); margin-bottom:2mm; }
+td { border-top:1px solid var(--line); padding:2mm 3mm; color:var(--gray); }
+tr:first-child td { border-top:none; }
 td b { color:var(--ink); }
-td.p { white-space:nowrap; color:var(--ink); }
-td.p .l { color:var(--navy); font-weight:700; }
-.note { font-size:8pt; color:var(--gray); }
-.contact { background:var(--bg); border:1px solid var(--line); border-radius:3mm; padding:5mm 6mm; display:grid; grid-template-columns:1.3fr 1fr; gap:6mm; align-items:center; }
-.contact .big { font-family:'Roboto Slab',serif; font-size:14pt; font-weight:700; margin-bottom:2mm; }
-.contact .ch { font-size:9.6pt; line-height:1.75; }
-.contact .ch b { color:var(--navy); }
-.foot { position:absolute; left:15mm; right:15mm; bottom:8mm; font-size:7.2pt; color:#737373; display:flex; justify-content:space-between; border-top:1px solid var(--line); padding-top:2mm; }
-.mb { margin-bottom:6mm; } .mb2 { margin-bottom:4mm; }
+td.p { text-align:right; white-space:nowrap; color:var(--navy); font-weight:700; }
+.note { font-size:7.8pt; color:var(--gray); margin-bottom:5mm; }
+.contact { background:var(--navy); color:#fff; border-radius:3mm; padding:5mm 6mm; display:grid; grid-template-columns:1.3fr 1fr; gap:6mm; align-items:center; }
+.contact .big { font-family:'Roboto Slab',serif; font-size:14pt; font-weight:700; margin-bottom:1.5mm; }
+.contact p { color:#DBEAFE; font-size:9pt; }
+.contact .ch { font-size:10pt; line-height:1.8; }
+.contact .ch b { color:var(--glow); font-weight:600; }
+.foot { position:absolute; left:15mm; right:15mm; bottom:7mm; font-size:7.2pt; color:#8a8a8a; display:flex; justify-content:space-between; }
 </style>
 </head>
 <body>
 
 <!-- ===================== PÁGINA 1 ===================== -->
 <section class="page">
-  <div class="top"><div class="brand">0<span>k</span>bot</div><div>Ingeniería de sistemas con IA · 0kbot.com</div></div>
-
-  <div class="eyebrow">0kbot · Ingeniería de sistemas con IA</div>
+  <div class="top"><div class="brand">0k<b>bot</b></div><div>Ingeniería de sistemas con IA · 0kbot.com</div></div>
+  <div class="eyebrow">Soluciones a medida para empresas que operan</div>
   <h1>Entiende tu operación.<br>Automatiza lo repetitivo.<br><em>Decide con mejores datos.</em></h1>
-  <p class="lead mb">Primero sentamos las bases: consolidamos la información y los procesos que hoy están repartidos. Sobre esa base automatizamos el trabajo manual y resolvemos las decisiones difíciles —turnos, rutas, producción, inventario— con modelos matemáticos que puedes revisar. No construimos por construir.</p>
+  <p class="lead">Ordenamos la información de tu empresa, automatizamos lo que hoy se hace a mano y te ayudamos a decidir mejor. Primero sentamos las bases; después construimos encima lo que tu operación necesita.</p>
 
-  <h2>Lo que vemos en empresas que operan</h2>
-  <ul class="dolor mb">
-    <li>Horas moviendo datos a mano entre correos, Excel, PDFs y sistemas que no se hablan.</li>
-    <li>Turnos, asignaciones o programas de producción armados al ojo en una planilla frágil.</li>
-    <li>Reportes que alguien arma cada lunes, con cifras que nadie puede rastrear.</li>
-    <li>Desconfianza legítima en la IA: los chatbots redactan bien, pero inventan números.</li>
-  </ul>
+  <img class="hero" src="img/hero.jpg" alt="">
 
-  <h2>Tres pasos, sin caja negra</h2>
-  <div class="cols3 mb">
-    <div class="box verb"><div class="n">1 · Entender</div><h3>Análisis y diseño a medida</h3><p>Mapeamos el proceso como ocurre hoy, encontramos dónde se traba y, si conviene construir, lo diseñamos completo: flujos, datos, pantallas, reglas y presupuesto. El diseño es tuyo.</p></div>
-    <div class="box verb"><div class="n">2 · Automatizar</div><h3>Flujos con IA y revisión humana</h3><p>Sacamos el trabajo repetitivo con lo que ya usas: Microsoft 365, Google, n8n, WhatsApp. La IA lee y redacta; las cifras las calcula código; una persona aprueba antes de enviar.</p></div>
-    <div class="box verb"><div class="n">3 · Optimizar y simular</div><h3>Modelos y gemelo de proceso</h3><p>Escribimos tu decisión con objetivo y restricciones y la resolvemos con solvers abiertos, sin licencias. Antes de cambiar tu operación, probamos el cambio en una simulación.</p></div>
-  </div>
-
-  <div class="cols2">
-    <div class="rule">
-      <b>La IA redacta. La matemática decide. El código verifica.</b>
-      <p>Te mostramos la ecuación antes de la factura: qué se decide, qué se busca y qué reglas no se pueden romper, escrito en tu idioma. Y comparamos contra tu plan actual, con tus números.</p>
-    </div>
-    <div>
-      <div class="note" style="margin-bottom:2mm">Ejemplo: dotación por turno (demo en 0kbot.com/demos/turnos)</div>
-<pre>min   Σ costo[t] · x[t][s]
-s.a.  cobertura[d][t] ≥ demanda[d][t]
-      5 días × 8 h · 2 libres seguidos
-      x ∈ {0, 1, 2, …}</pre>
-    </div>
-  </div>
-
-
-  <div style="margin-top:6mm">
-    <div>
-      <h2>Cómo trabajamos</h2>
-      <p class="note" style="font-size:8.8pt;line-height:1.6">
-        <b style="color:var(--ink)">Alcance y precio cerrados.</b> 50 % al inicio, 50 % cuando funciona según lo acordado.<br>
-        <b style="color:var(--ink)">Sin caja negra.</b> Solvers y herramientas abiertas; el diseño y el código quedan contigo.<br>
-        <b style="color:var(--ink)">Cifras verificadas.</b> Las calcula código y otro modelo las revisa.<br>
-        <b style="color:var(--ink)">Datos cuidados.</b> Confidencialidad; lo sensible se anonimiza o se procesa localmente.
-      </p>
-    </div>
+  <h2>Qué solucionamos</h2>
+  <div class="sol">
+    <div><s>La información está repartida en planillas y correos</s><b>Una sola base, ordenada y al día</b></div>
+    <div><s>Alguien arma los reportes a mano cada semana</s><b>Tableros que se actualizan solos</b></div>
+    <div><s>Tareas repetidas que se comen el día</s><b>Procesos que avanzan solos, con tu visto bueno</b></div>
+    <div><s>Turnos y planificación hechos al ojo</s><b>Planes que cuadran demanda y costo</b></div>
+    <div><s>Mensajes y pedidos que nadie alcanza a responder</s><b>Atención y agenda que funcionan 24/7</b></div>
+    <div><s>Sistemas que no se hablan entre sí</s><b>Ventas, bodega, terreno y finanzas conectados</b></div>
   </div>
 
   <div class="foot"><span>0KBOT CONSULTING SPA · RUT 78.389.758-K · Santiago, Chile</span><span>1 / 2</span></div>
@@ -104,46 +73,48 @@ s.a.  cobertura[d][t] ≥ demanda[d][t]
 
 <!-- ===================== PÁGINA 2 ===================== -->
 <section class="page">
-  <div class="top"><div class="brand">0<span>k</span>bot</div><div>Servicios, precios y contacto</div></div>
+  <div class="top"><div class="brand">0k<b>bot</b></div><div>Para cada rubro · cómo trabajamos · contacto</div></div>
 
-  <h2>Servicios a precio fijo</h2>
-  <p class="note mb2">Precios netos + IVA, facturados por 0KBOT CONSULTING SPA. <b style="color:var(--ink)">Lanzamiento: 5 cupos en total hasta el 31 de enero de 2027</b>, a cambio de un testimonio escrito y permiso para contar el caso (con nombre o anónimo).</p>
-
-  <table class="mb">
-    <tr><th>Servicio</th><th>Qué te llevas</th><th>Plazo</th><th>Lanzamiento · lista</th></tr>
-    <tr><td><b>Radiografía de sistema</b></td><td>3 procesos mapeados, cuellos de botella, 5 mejoras priorizadas, plan de 90 días y dónde conviene optimizar.</td><td>5-7 días</td><td class="p"><span class="l">$290.000</span> · $490.000</td></tr>
-    <tr><td><b>Diseño de solución a medida</b></td><td>Flujo actual y propuesto, modelo de datos, maquetas navegables, historias con criterios, riesgos de datos y hoja de ruta.</td><td>2-3 sem.</td><td class="p"><span class="l">20 UF</span> · 30 UF</td></tr>
-    <tr><td><b>Bot de WhatsApp para agendar</b></td><td>Responde, agenda, reagenda y recuerda; pasa a una persona cuando no sabe.</td><td>7-10 días háb.</td><td class="p"><span class="l">$390.000</span> · $590.000</td></tr>
-    <tr><td><b>Automatización de un proceso</b></td><td>Un flujo andando (Power Automate o n8n) con IA, revisión humana y 15 días de ajustes.</td><td>2-3 sem.</td><td class="p"><span class="l">$590.000</span> · $890.000</td></tr>
-    <tr><td><b>Informe o tablero automático</b></td><td>Se arma solo desde hasta 3 fuentes; cifras calculadas por código.</td><td>1-2 sem.</td><td class="p"><span class="l">$450.000</span> · $690.000</td></tr>
-    <tr><td><b>Prueba de valor de optimización</b></td><td>Tu decisión como modelo, resuelta con solver abierto, con herramienta usable y comparación contra tu plan real.</td><td>3-4 sem.</td><td class="p"><span class="l">30 UF</span> · 60 UF</td></tr>
-    <tr><td><b>Gemelo de proceso</b></td><td>Simulación calibrada con tus datos para probar escenarios antes de invertir. Parte revisando si los datos alcanzan.</td><td>4-6 sem.</td><td class="p"><span class="l">55 UF</span> · 80 UF</td></tr>
-    <tr><td><b>Planificador operado / mantención</b></td><td>El modelo corre cada semana con datos nuevos, o mantenemos tu bot, flujo o tablero.</td><td>Mensual</td><td class="p">desde 5 UF/mes</td></tr>
-  </table>
-  <p class="note mb">También: mentoría 1:1 en IA para jefaturas (12 UF) y directivos (25 UF). Licencias y hosting de terceros los paga el cliente. Fuera del precio fijo: integración con ERP o SII.</p>
-
-  <div class="mb">
-    <div>
-      <h2>Quién lo hace</h2>
-      <p class="note" style="font-size:8.8pt;line-height:1.6">
-        <b style="color:var(--ink)">Diego López</b>, Ingeniero Civil Industrial, Diplomado en Big Data y Data Science (PUC) y Lean Six Sigma Green Belt. Lideró el área funcional de un sistema portuario con EDI (Valparaíso y San Antonio); trabajó en operaciones portuarias, acuicultura, minería y agroexportación; como consultor senior de IA diseñó de punta a punta una aplicación de gestión de seguridad laboral para una minera grande. Dirige una fábrica propia de agentes de IA que se revisan entre ellos.
-      </p>
-    </div>
+  <h2>Cada empresa es distinta. La solución también.</h2>
+  <div class="rub">
+    <div><img src="img/logistica.jpg" alt=""><p>Logística y puertos</p></div>
+    <div><img src="img/agro.jpg" alt=""><p>Agroindustria y packing</p></div>
+    <div><img src="img/acuicultura.jpg" alt=""><p>Acuicultura</p></div>
+    <div><img src="img/mineria.jpg" alt=""><p>Minería e industria</p></div>
+    <div><img src="img/comercio.jpg" alt=""><p>Comercio y retail</p></div>
+    <div><img src="img/servicios.jpg" alt=""><p>Servicios y salud</p></div>
   </div>
+
+  <h2>Cómo trabajamos</h2>
+  <div class="pasos">
+    <div><span>1</span><b>Conversamos</b><p>30 minutos para entender tu operación. Sin costo.</p></div>
+    <div><span>2</span><b>Diseñamos a tu medida</b><p>Solución, plazo y precio cerrado. Tú decides.</p></div>
+    <div><span>3</span><b>Lo dejamos andando</b><p>Construimos, probamos con tu equipo y es tuyo.</p></div>
+  </div>
+
+  <h2>Servicios</h2>
+  <table>
+    <tr><td><b>Diagnóstico de tu operación</b> · qué mejorar primero</td><td class="p">desde $290.000</td></tr>
+    <tr><td><b>Diseño de solución a medida</b> · el plano completo, listo para construir</td><td class="p">desde 20 UF</td></tr>
+    <tr><td><b>Automatización de un proceso</b> · bot de WhatsApp, flujos o tableros</td><td class="p">desde $390.000</td></tr>
+    <tr><td><b>Planificación y optimización</b> · turnos, rutas o producción</td><td class="p">desde 30 UF</td></tr>
+    <tr><td><b>Simulación de tu proceso</b> · prueba cambios antes de hacerlos</td><td class="p">desde 55 UF</td></tr>
+  </table>
+  <p class="note">Valores netos más IVA, precio de lanzamiento (5 cupos hasta el 31 de enero de 2027).</p>
 
   <div class="contact">
     <div>
       <div class="big">Conversemos 30 minutos sobre tu operación</div>
-      <p class="note" style="font-size:9pt">Cuéntame qué proceso o qué decisión te está costando horas. Si no veo algo que valga la pena hacer, te lo digo directo.</p>
+      <p>Cuéntanos qué te está costando horas. Si no vemos algo que valga la pena, te lo decimos directo.</p>
     </div>
     <div class="ch">
       <b>WhatsApp</b> +56 9 9872 7835<br>
       <b>Correo</b> hola@0kbot.com<br>
-      <b>Agenda y demo</b> 0kbot.com
+      <b>Web</b> 0kbot.com
     </div>
   </div>
 
-  <div class="foot"><span>0KBOT CONSULTING SPA · RUT 78.389.758-K · Santiago, Chile · Las demos usan datos de ejemplo</span><span>2 / 2</span></div>
+  <div class="foot"><span>0KBOT CONSULTING SPA · RUT 78.389.758-K · Santiago, Chile</span><span>2 / 2</span></div>
 </section>
 </body>
 </html>
