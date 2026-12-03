@@ -1,11 +1,6 @@
 import type { Metadata } from "next";
 import Script from "next/script";
-import {
-  Roboto_Slab,
-  Inter,
-  Playfair_Display,
-  JetBrains_Mono,
-} from "next/font/google";
+import localFont from "next/font/local";
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import "./globals.css";
@@ -13,30 +8,33 @@ import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 
 // Brand v1.1 (2026-05-15): slab serif + sans neutro — display canónico
-const robotoSlab = Roboto_Slab({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+// Fuentes servidas desde el repo (variables, subconjunto latin, de @fontsource).
+// Antes venían de Google Fonts en el build y la descarga falló varias veces
+// (next/font: «Cannot read properties of null») tumbando la CI y un despliegue.
+const robotoSlab = localFont({
+  src: "./fonts/roboto-slab-latin-wght-normal.woff2",
+  weight: "100 900",
   variable: "--font-roboto-slab",
   display: "swap",
 });
 
-const inter = Inter({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
+const inter = localFont({
+  src: "./fonts/inter-latin-wght-normal.woff2",
+  weight: "100 900",
   variable: "--font-inter",
   display: "swap",
 });
 
-const playfairDisplay = Playfair_Display({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+const playfairDisplay = localFont({
+  src: "./fonts/playfair-display-latin-wght-normal.woff2",
+  weight: "400 900",
   variable: "--font-playfair",
   display: "swap",
 });
 
-const jetbrainsMono = JetBrains_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
+const jetbrainsMono = localFont({
+  src: "./fonts/jetbrains-mono-latin-wght-normal.woff2",
+  weight: "100 800",
   variable: "--font-jetbrains-mono",
   display: "swap",
 });

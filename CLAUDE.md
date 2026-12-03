@@ -90,8 +90,8 @@ Nunca importar directamente de `@supabase/supabase-js` en API routes.
 4. Insert Supabase → si falla, en `/api/leads` se manda el aviso a hola@ como respaldo (200 con `leadSaved:false, notified:true`); si también falla el correo, 500. Las otras rutas siguen devolviendo 500 (override documentado el 3-dic-2026: el lead no debe perderse).
 5. Emails con `Promise.allSettled` (no bloquean la respuesta)
 
-### Fonts — self-hosteadas via next/font/google
-No agregar `@import` de Google Fonts en CSS. Todos los fonts se cargan en `layout.tsx` con `next/font/google`.
+### Fonts — locales con next/font/local (desde el 3-dic-2026)
+Los woff2 variables (latin) están en `src/app/fonts/` y se cargan en `layout.tsx` con `next/font/local`. No volver a `next/font/google`: su descarga en el build falló varias veces y tumbó la CI y un despliegue. No agregar `@import` de Google Fonts en CSS.
 
 ### Blog — featured posts
 `regularPosts` filtra por slug, no por el flag `featured`:
@@ -242,7 +242,7 @@ Monocromo + 1 acento. Paleta aplicada en branch `refresh/brand-v1-1`.
 - No retornar 200 cuando un insert de Supabase falla, salvo `/api/leads` con correo de respaldo confirmado (ver patrón de API routes)
 - No usar `allPosts.filter((p) => !p.featured)` en blog — usar filtro por slug
 - No hardcodear la URL de Calendly ni el email de contacto fuera de `constants.ts`
-- No agregar `@import` de Google Fonts en CSS
+- No agregar `@import` de Google Fonts en CSS ni volver a `next/font/google`
 - No saltarse `npm run lint` antes de dar trabajo por terminado
 - **No duplicar copy de casos**: los escenarios por industria viven en `src/lib/casos.ts` como única fuente de verdad. La homepage (`CasosSection.tsx`) consume de ahí y mantiene sólo `uiMeta` (iconos, colores, métrica destacada) por `slug`. Nunca reintroducir copy inline ahí.
 - **No confiar en `npm run build` local en Windows**: `@vercel/og` falla al resolver paths de fonts con `fileURLToPath` (prerender error en rutas `/blog/[slug]/opengraph-image`). El CI en Linux sí pasa y Vercel deploya bien. Verificar con `npm run lint` local + CI de GitHub, no con build local.
