@@ -33,7 +33,7 @@ export const FAQ_HOME: PreguntaFAQ[] = [
   {
     pregunta: "¿Trabajan con las herramientas que ya tengo?",
     respuesta:
-      "Sí. Preferimos lo que ya pagas: Microsoft 365 y Power Platform, Google Workspace, Excel, WhatsApp. No revendemos licencias. Si hace falta algo nuevo, lo pagas directo al proveedor.",
+      "Sí. Preferimos lo que ya pagas: Microsoft 365 y Power Platform, Google Workspace, Excel, WhatsApp. Y se puede integrar casi todo lo demás: ERP, CRM, facturación, bancos, e-commerce, GPS de flota, sensores o cualquier sistema con API o exportación. No revendemos licencias; si hace falta algo nuevo, lo pagas directo al proveedor.",
   },
   {
     pregunta: "¿Qué es un gemelo de proceso?",

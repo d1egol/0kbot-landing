@@ -42,6 +42,7 @@ export default function ServiciosSection() {
         </MotionSection>
 
         <MotionSection delay={0.05} className="mb-8">
+          <p className="md:hidden text-xs text-muted-foreground font-body mb-3">Desliza para ver los 8 servicios →</p>
           <div className="rounded-xl border border-primary/30 bg-primary/5 px-5 py-4 text-sm font-body text-foreground">
             <strong>Lanzamiento:</strong> {CUPOS_LANZAMIENTO} cupos en total hasta el {FIN_LANZAMIENTO}, a precio
             de lanzamiento, a cambio de un testimonio escrito y permiso para contar el caso (con tu nombre o
@@ -49,11 +50,11 @@ export default function ServiciosSection() {
           </div>
         </MotionSection>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="flex md:grid md:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-3 md:pb-0">
           {SERVICIOS.map((s, idx) => {
             const Icon = ICONOS[s.slug] ?? Sigma;
             return (
-            <MotionSection key={s.slug} delay={idx * 0.04}>
+            <MotionSection key={s.slug} delay={idx * 0.04} className="min-w-[82%] sm:min-w-[60%] md:min-w-0 snap-start">
               <article
                 id={`servicio-${s.slug}`}
                 className={`h-full flex flex-col rounded-xl border bg-white p-5 space-y-3 ${

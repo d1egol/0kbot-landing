@@ -1,4 +1,5 @@
 "use client";
+import { WHATSAPP_URL } from "@/lib/constants";
 
 import { useEffect, useState } from "react";
 import ContactModal from "./ContactModal";
@@ -49,13 +50,23 @@ export default function FloatingCTA() {
         aria-hidden={!visible}
         inert={!visible || undefined}
       >
-        <button
-          onClick={() => { trackCTAClick("floating_cta", "floating"); setIsOpen(true); }}
-          aria-label="Agendar 30 minutos"
-          className="w-full px-6 py-4 bg-primary text-primary-foreground rounded-md font-semibold font-sans text-sm shadow-lg hover:bg-primary/90 transition-colors"
-        >
-          Agendar 30 minutos →
-        </button>
+        <div className="flex gap-2">
+          <button
+            onClick={() => { trackCTAClick("floating_cta", "floating"); setIsOpen(true); }}
+            aria-label="Agendar 30 minutos"
+            className="flex-1 px-5 py-4 bg-primary text-primary-foreground rounded-md font-semibold font-sans text-sm shadow-lg hover:bg-primary/90 transition-colors"
+          >
+            Agendar 30 minutos →
+          </button>
+          <a
+            href={WHATSAPP_URL}
+            onClick={() => trackCTAClick("floating_whatsapp", "floating")}
+            aria-label="Escribir por WhatsApp"
+            className="px-4 py-4 bg-white text-primary border border-primary/30 rounded-md font-semibold font-sans text-sm shadow-lg"
+          >
+            WhatsApp
+          </a>
+        </div>
       </div>
       <ContactModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
     </>

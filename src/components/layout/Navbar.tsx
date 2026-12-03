@@ -10,7 +10,7 @@ import OpenModalButton from "@/components/ui/OpenModalButton";
 import { trackCTAClick, trackMobileMenuOpen } from "@/lib/analytics";
 
 const navItems = [
-  { label: "Qué hacemos", href: "/#que-hacemos" },
+  { label: "Enfoque", href: "/#enfoque" },
   { label: "Servicios", href: "/#servicios" },
   { label: "Demo", href: "/demos/turnos" },
   { label: "Blog", href: "/blog" },

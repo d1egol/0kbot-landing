@@ -1,10 +1,10 @@
 import TrackedLink from "@/components/ui/TrackedLink";
 import OpenModalButton from "@/components/ui/OpenModalButton";
-import HeroSistema from "./HeroSistema";
+import HeroImagen from "./HeroImagen";
 
 export default function HeroSection() {
   return (
-    <section className="relative bg-background pt-24 pb-16 lg:pt-36 lg:pb-24 overflow-hidden">
+    <section className="relative bg-background pt-20 pb-14 lg:pt-36 lg:pb-24 overflow-hidden">
       {/* Background grid pattern */}
       <div
         className="absolute inset-0 pointer-events-none opacity-[0.03]"
@@ -16,14 +16,14 @@ export default function HeroSection() {
       />
 
       <div className="container-content relative">
-        <div className="grid lg:grid-cols-[1.12fr_1fr] gap-10 lg:gap-8 items-center">
+        <div className="grid lg:grid-cols-[1fr_1.08fr] gap-8 lg:gap-6 items-center">
           <div className="space-y-6">
             <div className="hero-fade hero-fade-0 inline-flex items-center gap-2 text-xs font-medium text-primary bg-primary/8 px-3 py-1.5 rounded-full font-body border border-primary/15">
               <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary animate-scan" />
               0kbot · Ingeniería de sistemas con IA
             </div>
 
-            <h1 className="hero-fade hero-fade-1 font-heading text-[2.4rem] md:text-[3rem] lg:text-[2.6rem] font-bold text-foreground leading-[1.06] tracking-[-0.03em]">
+            <h1 className="hero-fade hero-fade-1 font-heading text-[2.05rem] sm:text-[2.4rem] md:text-[3rem] lg:text-[2.6rem] font-bold text-foreground leading-[1.06] tracking-[-0.03em]">
               Entiende tu operación.
               <br />
               Automatiza lo repetitivo.
@@ -59,7 +59,7 @@ export default function HeroSection() {
             </p>
           </div>
 
-          <HeroSistema />
+          <HeroImagen />
         </div>
       </div>
     </section>

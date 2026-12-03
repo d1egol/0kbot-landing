@@ -8,6 +8,7 @@ Sitio de **0kbot · Ingeniería de sistemas con IA** (0KBOT CONSULTING SPA). Des
 **Demo:** `/demos/turnos` resuelve un modelo de programación lineal entera con HiGHS (WebAssembly) en el navegador; el modelo está en `src/lib/demos/turnos.ts` con pruebas. `scripts/copy-highs-wasm.mjs` copia el wasm a `public/demos/` en `predev` y `prebuild` (está en `.gitignore`).
 **Contacto:** `AGENDA_URL` (hoy apunta a Calendly; pendiente cambiar a la página de citas de Google Calendar de hola@0kbot.com), `WHATSAPP_URL` (número personal de Diego, decisión del 3-dic) y `CONTACT_EMAIL`, todos en `constants.ts`.
 **Fundador:** Diego López — Ing. Civil Industrial + Diplomado en Big Data y Data Science (PUC) + Lean Six Sigma Green Belt.
+**Imágenes:** `public/hero/ecosistema-integrado.webp` (hero) y `public/hero/antes-y-despues.webp` (sección de bases) se generaron con GPT Image vía Codex el 3-dic-2026; originales y prompts en `C:	mp\otros6-12-03-0kbot-2027\imagenes\`. No llevan texto: los rótulos van en HTML.
 **La vertical de seguridad (`seguridad.0kbot.com`) está pausada** y sin puentes desde esta home (Ola 0, 3-dic-2026).
 
 > Lo que sigue más abajo sobre «mejora de procesos para pymes en 12 semanas», el hero «No vendemos IA» y el orden de secciones es **histórico** (rediseño v2 de abril-2026). Manda lo de arriba.

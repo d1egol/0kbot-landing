@@ -1,3 +1,4 @@
+import Image from "next/image";
 import MotionSection from "@/components/ui/MotionSection";
 import { ArrowRight, ArrowDown, ShieldCheck, History, CheckCheck } from "lucide-react";
 
@@ -30,7 +31,22 @@ const ENREDO = [
   "M68 10 C 40 30, 20 80, 14 72",
 ];
 
-const FUENTES = ["Excel", "Correo", "ERP", "WhatsApp", "PDF"];
+// «Hoy se puede integrar de todo» (Diego, 3-dic-2026).
+const FUENTES = [
+  "ERP",
+  "CRM",
+  "Excel y Sheets",
+  "Correo",
+  "WhatsApp",
+  "Facturas y PDFs",
+  "SII",
+  "Bancos",
+  "E-commerce",
+  "GPS de flota",
+  "Sensores IoT",
+  "Cámaras",
+  "APIs",
+];
 
 const GOBERNANZA = [
   { icon: ShieldCheck, texto: "Permisos claros" },
@@ -72,6 +88,23 @@ export default function BasesSection() {
             sobre ella se suman capas útiles —automatización, tableros, optimización, agentes—.
             No construimos por construir.
           </p>
+        </MotionSection>
+
+        <MotionSection delay={0.03} className="hidden md:block mb-10">
+          <figure className="relative overflow-hidden rounded-2xl border border-muted bg-white">
+            <Image
+              src="/hero/antes-y-despues.webp"
+              alt="A la izquierda, una operación real y desordenada (puerto, packing, salmonicultura, camiones, papeles y cables); a la derecha, la misma operación convertida en un sistema ordenado y conectado a una base de datos central con tableros"
+              width={1536}
+              height={1024}
+              sizes="(max-width: 1100px) 100vw, 1036px"
+              className="w-full h-auto"
+            />
+            <figcaption className="absolute left-4 bottom-4 flex gap-2 text-xs font-body">
+              <span className="rounded-md bg-white/90 backdrop-blur px-2.5 py-1 text-foreground shadow">Antes: operación real, datos repartidos</span>
+              <span className="rounded-md bg-primary text-white px-2.5 py-1 shadow">Después: la misma operación, ordenada y conectada</span>
+            </figcaption>
+          </figure>
         </MotionSection>
 
         <MotionSection delay={0.05}>
@@ -153,7 +186,8 @@ export default function BasesSection() {
                 </ul>
               </div>
               <p className="text-sm text-muted-foreground font-body mt-3 leading-relaxed">
-                Integrar y ordenar: el trabajo menos vistoso y el que más rinde.
+                Hoy se puede integrar casi todo. Integrar y ordenar es el trabajo menos vistoso y el que
+                más rinde.
               </p>
             </figure>
 
