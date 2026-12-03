@@ -103,10 +103,16 @@ export async function sendTransactionalEmail<F extends EmailFlow>(
 ): Promise<void> {
   const variant = VARIANTS[flow][kind] as Variant<F>;
   const resend = getResend();
-  await resend.emails.send({
+  // Resend no lanza en errores de API: devuelve { error }. Lo convertimos en
+  // excepción para que los llamadores (Promise.allSettled o try/catch) sepan
+  // que el correo no salió.
+  const result = await resend.emails.send({
     from: `${variant.fromLabel} <${FROM()}>`,
     to: variant.to(payload),
     subject: variant.subject(payload),
     html: variant.html(payload),
   });
+  if (result?.error) {
+    throw new Error(`Resend: ${result.error.message ?? String(result.error)}`);
+  }
 }

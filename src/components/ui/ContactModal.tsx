@@ -78,6 +78,7 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
     }
 
     setSubmitting(true);
+    let saved = false;
 
     // Intentar guardar el lead antes de redirigir (timeout 10s para no bloquear
     // al usuario). Con los emails movidos a after() en el server, la respuesta
@@ -101,6 +102,7 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
         signal: controller.signal,
       });
       clearTimeout(timeout);
+      saved = res.ok;
       if (!res.ok) {
         console.warn("[ContactModal] /api/leads respondió", res.status);
         trackLeadSaveFailed("modal", "server_error");
@@ -114,7 +116,9 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
       trackLeadSaveFailed("modal", reason);
     }
 
-    trackLeadCapture("modal");
+    // Solo cuenta como lead si quedó guardado (en la base o en el correo de
+    // respaldo). La agenda se abre igual: reservar también deja los datos.
+    if (saved) trackLeadCapture("modal");
 
     // Redirect to Calendly with prefilled data
     const params = new URLSearchParams({
@@ -150,7 +154,7 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
               id="modal-title"
               className="font-display text-xl font-bold text-foreground"
             >
-              Agenda tu diagnóstico gratis
+              Agenda 30 minutos con Diego
             </h2>
             <p className="text-sm text-muted-foreground font-sans mt-1">
               Datos mínimos para reservar. Empresa y tamaño son opcionales — nos ayudan a preparar mejor la llamada.
