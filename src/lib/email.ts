@@ -50,7 +50,7 @@ const VARIANTS: VariantMap = {
     confirmation: {
       fromLabel: "0kbot",
       to: (l) => l.email,
-      subject: () => "Tu diagnóstico está agendado — 0kbot",
+      subject: () => "Recibimos tus datos — 0kbot",
       html: (l) => leadConfirmationHtml(l),
     },
     notification: {

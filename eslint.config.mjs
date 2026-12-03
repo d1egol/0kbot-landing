@@ -6,6 +6,10 @@ import { fileURLToPath } from "node:url";
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
-export default defineConfig([{
+export default defineConfig([
+  // Copias generadas de HiGHS (scripts/copy-highs-wasm.mjs); no son código del repo.
+  { ignores: ["public/demos/**"] },
+  {
     extends: [...nextCoreWebVitals],
-}]);
+  },
+]);

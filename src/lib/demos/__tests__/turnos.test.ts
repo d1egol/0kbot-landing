@@ -41,6 +41,16 @@ describe("modelo de turnos", () => {
     expect(plan && cumpleDemanda(plan, demanda)).toBe(true);
   });
 
+  it("con demanda pareja la regla de planilla no inventa diferencia", () => {
+    for (const n of [1, 2, 3, 4, 5, 6, 7, 9, 12]) {
+      const demanda = Array.from({ length: 7 }, () => [n, 0, 0]);
+      const optimo = resolver(demanda);
+      const planilla = planDePlanilla(demanda, COSTOS_DEMO);
+      expect(cumpleDemanda(planilla, demanda)).toBe(true);
+      expect(planilla.personas).toBe(optimo!.personas);
+    }
+  });
+
   for (const [clave, esc] of Object.entries(ESCENARIOS)) {
     it(`escenario ${clave}: el óptimo cubre la demanda y no cuesta más que la planilla`, () => {
       const optimo = resolver(esc.demanda);

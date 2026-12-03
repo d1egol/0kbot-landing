@@ -18,6 +18,29 @@ import { trackEvent } from "@/lib/analytics";
 import { ANALYTICS_EVENTS } from "@/lib/constants";
 
 type Solver = { solve: (lp: string) => unknown };
+type FabricaHighs = (opciones: { locateFile: (archivo: string) => string }) => Promise<Solver>;
+
+/**
+ * Carga HiGHS como script clásico desde /demos/highs.js (define el global
+ * `Module`). No se importa el paquete para que webpack no empaquete su versión
+ * ESM, que trae dependencias de Node.
+ */
+function cargarHighs(): Promise<Solver> {
+  return new Promise((resolve, reject) => {
+    const w = window as unknown as { Module?: FabricaHighs };
+    const iniciar = () =>
+      w.Module
+        ? w.Module({ locateFile: (archivo) => `/demos/${archivo}` }).then(resolve, reject)
+        : reject(new Error("HiGHS no definió Module"));
+    if (w.Module) return iniciar();
+    const script = document.createElement("script");
+    script.src = "/demos/highs.js";
+    script.async = true;
+    script.onload = iniciar;
+    script.onerror = () => reject(new Error("No se pudo cargar HiGHS"));
+    document.head.appendChild(script);
+  });
+}
 type Estado = "cargando" | "listo" | "resolviendo" | "error";
 
 const copiar = (d: Demanda): Demanda => d.map((fila) => [...fila]);
@@ -53,11 +76,10 @@ export default function DemoTurnos() {
   useEffect(() => {
     trackEvent(ANALYTICS_EVENTS.DEMO_OPEN, { demo: "turnos" });
     let vivo = true;
-    import("highs")
-      .then((m) => m.default({ locateFile: (archivo: string) => `/demos/${archivo}` }))
+    cargarHighs()
       .then((h) => {
         if (!vivo) return;
-        solverRef.current = h as unknown as Solver;
+        solverRef.current = h;
         setEstado("listo");
         resolver(ESCENARIOS.local.demanda, "carga");
       })
@@ -80,6 +102,9 @@ export default function DemoTurnos() {
     nueva[d][f] = n;
     setDemanda(nueva);
     setEscenario("propio");
+    // El modelo resuelve en milisegundos: recalcular siempre evita mostrar un
+    // plan calculado con otra demanda.
+    resolver(nueva, "edicion");
   }
 
   const ahorro =
@@ -200,9 +225,10 @@ export default function DemoTurnos() {
           </div>
 
           <p className="text-sm text-muted-foreground font-body max-w-3xl">
-            <strong className="text-foreground">Regla de planilla:</strong> en cada turno se contrata para cubrir el día de más demanda
-            todos los días. Es simple y cumple, pero no aprovecha que la demanda cambia durante la semana. El modelo sí:
-            elige qué días libres le toca a cada persona para que sobre la menor cantidad de gente.
+            <strong className="text-foreground">Regla de planilla</strong> (una heurística simple, para comparar): en cada turno se
+            contrata para cubrir el día de más demanda todos los días, con los días libres repartidos en forma pareja. Cumple, pero
+            no aprovecha que la demanda cambia durante la semana; con una demanda pareja da lo mismo que el óptimo. El modelo elige
+            qué días libres le toca a cada persona para que sobre la menor cantidad de gente.
           </p>
 
           <div className="overflow-x-auto">

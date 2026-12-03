@@ -137,14 +137,16 @@ export function cumpleDemanda(plan: Plan, demanda: Demanda): boolean {
  * Plan «de planilla»: la regla simple más común. En cada franja se contrata
  * para cubrir el día de más demanda todos los días: si el peak es P, hacen
  * falta ⌈P·7/5⌉ personas y se reparten los días libres en forma pareja.
- * Cumple la demanda, pero no aprovecha que la demanda cambia en la semana.
+ * Es una heurística ilustrativa: cumple la demanda, pero no aprovecha que la
+ * demanda cambia en la semana. Con demanda pareja coincide con el óptimo.
  */
 export function planDePlanilla(demanda: Demanda, costos: Costos): Plan {
   const dotacion = FRANJAS.map((_, f) => {
     const peak = Math.max(0, ...demanda.map((fila) => Math.floor(fila[f])));
     const total = Math.ceil((peak * 7) / DIAS_TRABAJADOS);
-    const porInicio: number[] = Array(7).fill(Math.floor(total / 7));
-    for (let s = 0; s < total % 7; s++) porInicio[(s * 3) % 7] += 1; // reparto parejo
+    // Rotación pareja: la persona k toma libres desde el día ⌊k·7/total⌋.
+    const porInicio: number[] = Array(7).fill(0);
+    for (let k = 0; k < total; k++) porInicio[Math.floor((k * 7) / total)] += 1;
     // Si el reparto deja algún día bajo el peak, se suma gente hasta cubrirlo
     // (así la comparación es justa: ambos planes cumplen la misma demanda).
     const cubre = (d: number) =>
