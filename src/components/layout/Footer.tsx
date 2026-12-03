@@ -1,17 +1,17 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Linkedin, Mail, MapPin } from "lucide-react";
 import { CONTACT_EMAIL, AGENDA_URL, WHATSAPP_URL, BROCHURE_URL } from "@/lib/constants";
+import Logo from "@/components/ui/Logo";
 
 const footerLinks = [
   {
     title: "Servicios",
     links: [
-      { label: "Radiografía de sistema", href: "/#servicio-radiografia" },
-      { label: "Diseño de solución a medida", href: "/#servicio-diseno-a-medida" },
-      { label: "Automatización de procesos", href: "/#servicio-automatizacion" },
-      { label: "Optimización de turnos y operaciones", href: "/#servicio-optimizacion" },
-      { label: "Gemelo de proceso", href: "/#servicio-gemelo-de-proceso" },
+      { label: "Diagnóstico de tu operación", href: "/#servicios" },
+      { label: "Diseño de solución a medida", href: "/#servicios" },
+      { label: "Automatización de procesos", href: "/#servicios" },
+      { label: "Planificación óptima", href: "/#servicios" },
+      { label: "Simulador de cambios", href: "/#servicios" },
       { label: "Demo: optimizador de turnos", href: "/demos/turnos" },
     ],
   },
@@ -68,13 +68,7 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <h3 className="sr-only">0kbot</h3>
-            <Image
-              src="/brand/0kbot-logo-dark.svg"
-              alt="0kbot"
-              width={154}
-              height={40}
-              className="h-9 w-auto mb-4"
-            />
+            <Logo tono="oscuro" alto={30} className="mb-4" />
             <p className="text-primary-foreground/70 text-sm leading-relaxed max-w-xs mb-5">
               Ingeniería de sistemas con IA: entendemos tu operación,
               automatizamos lo repetitivo y optimizamos tus decisiones.

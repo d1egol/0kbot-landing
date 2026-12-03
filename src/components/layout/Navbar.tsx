@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,6 +7,7 @@ import { Menu, X } from "lucide-react";
 import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
 import OpenModalButton from "@/components/ui/OpenModalButton";
 import { trackCTAClick, trackMobileMenuOpen } from "@/lib/analytics";
+import Logo from "@/components/ui/Logo";
 
 const navItems = [
   { label: "Soluciones", href: "/#abanico" },
@@ -60,14 +60,7 @@ export default function Navbar() {
           onClick={() => trackCTAClick("logo", "navbar")}
           className="group inline-flex items-center rounded-md transition-opacity hover:opacity-90"
         >
-          <Image
-            src="/brand/0kbot-logo.svg"
-            alt="0kbot"
-            width={154}
-            height={40}
-            priority
-            className="h-9 w-auto"
-          />
+          <Logo alto={30} />
         </Link>
 
         {/* Desktop nav */}
