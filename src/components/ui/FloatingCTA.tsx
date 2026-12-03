@@ -51,10 +51,10 @@ export default function FloatingCTA() {
       >
         <button
           onClick={() => { trackCTAClick("floating_cta", "floating"); setIsOpen(true); }}
-          aria-label="Agendar diagnóstico gratuito"
+          aria-label="Agendar 30 minutos"
           className="w-full px-6 py-4 bg-primary text-primary-foreground rounded-md font-semibold font-sans text-sm shadow-lg hover:bg-primary/90 transition-colors"
         >
-          Agendar diagnóstico gratis →
+          Agendar 30 minutos →
         </button>
       </div>
       <ContactModal isOpen={isOpen} onClose={() => setIsOpen(false)} />

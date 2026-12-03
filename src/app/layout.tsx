@@ -43,11 +43,11 @@ const jetbrainsMono = JetBrains_Mono({
 
 export const metadata: Metadata = {
   title: {
-    default: "0kbot — Consultoría de procesos para pymes en Chile",
+    default: "0kbot — Ingeniería de sistemas con IA en Chile",
     template: "%s — 0kbot",
   },
   description:
-    "Consultoría de procesos para pymes chilenas. Detectamos pérdidas de tiempo, estandarizamos y automatizamos tu operación. Resultados medibles en 12 semanas.",
+    "Ingeniería de sistemas con IA en Chile: análisis y diseño de soluciones a medida, automatización de procesos y optimización de turnos, rutas, producción e inventario. Precio fijo.",
   metadataBase: new URL(
     process.env.NEXT_PUBLIC_APP_URL ?? "https://0kbot.com"
   ),
@@ -65,9 +65,9 @@ export const metadata: Metadata = {
     "automatización procesos Chile",
   ],
   openGraph: {
-    title: "0kbot — Consultoría de procesos para pymes en Chile",
+    title: "0kbot — Ingeniería de sistemas con IA en Chile",
     description:
-      "Detectamos dónde se va tu tiempo y tu plata, y lo arreglamos con cambios concretos. Resultados medibles en 12 semanas.",
+      "Analizamos tu operación, automatizamos lo repetitivo y optimizamos tus decisiones con modelos que puedes revisar.",
     url: "https://0kbot.com",
     siteName: "0kbot",
     locale: "es_CL",
@@ -75,9 +75,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "0kbot — Consultoría de procesos para pymes en Chile",
+    title: "0kbot — Ingeniería de sistemas con IA en Chile",
     description:
-      "Detectamos dónde se va tu tiempo y tu plata, y lo arreglamos con cambios concretos.",
+      "Analizamos tu operación, automatizamos lo repetitivo y optimizamos tus decisiones con modelos que puedes revisar.",
   },
   robots: {
     index: true,
@@ -93,7 +93,7 @@ export const metadata: Metadata = {
   authors: [{ name: "Diego López", url: "https://0kbot.com/nosotros" }],
   creator: "Diego López",
   publisher: "0kbot",
-  category: "Consultoría de procesos",
+  category: "Ingeniería de sistemas y optimización",
   verification: {
     google: process.env.NEXT_PUBLIC_GSC_VERIFICATION,
     other: {
@@ -120,7 +120,7 @@ const jsonLd = {
       legalName: "0KBOT CONSULTING SPA",
       taxID: "78.389.758-K",
       description:
-        "Consultoría de automatización de procesos para pymes chilenas. Detectamos pérdidas, estandarizamos y automatizamos tu operación con resultados medibles en 12 semanas.",
+        "Ingeniería de sistemas con IA: análisis de procesos, diseño de soluciones a medida, automatización con revisión humana y optimización matemática (turnos, rutas, producción, inventario) para empresas que operan en Chile.",
       url: "https://0kbot.com",
       email: "hola@0kbot.com",
       address: {
@@ -139,8 +139,12 @@ const jsonLd = {
         { "@type": "City", name: "Vitacura" },
         { "@type": "City", name: "Lo Barnechea" },
       ],
-      serviceType: "Consultoría de procesos y automatización para pymes",
+      serviceType: "Ingeniería de sistemas, automatización y optimización con IA",
       knowsAbout: [
+        "Investigación de operaciones",
+        "Optimización matemática",
+        "Simulación de procesos",
+        "Análisis y diseño de sistemas",
         "Lean Manufacturing",
         "Six Sigma",
         "Mejora de procesos",
@@ -160,7 +164,6 @@ const jsonLd = {
       },
       priceRange: "$$",
       knowsLanguage: "es-CL",
-      foundingDate: "2024",
       image: "https://0kbot.com/opengraph-image",
       logo: {
         "@type": "ImageObject",
@@ -177,6 +180,7 @@ const jsonLd = {
         "@type": "ContactPoint",
         contactType: "customer service",
         email: "hola@0kbot.com",
+        telephone: "+56998727835",
         availableLanguage: "Spanish",
       },
     },
@@ -184,7 +188,7 @@ const jsonLd = {
       "@type": "Person",
       "@id": "https://0kbot.com/#founder",
       name: "Diego López",
-      jobTitle: "Founder",
+      jobTitle: "Fundador",
       sameAs: "https://www.linkedin.com/in/diego-lopez-dinamarca/",
       worksFor: { "@id": "https://0kbot.com/#business" },
       hasCredential: [

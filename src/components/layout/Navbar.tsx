@@ -10,9 +10,9 @@ import OpenModalButton from "@/components/ui/OpenModalButton";
 import { trackCTAClick, trackMobileMenuOpen } from "@/lib/analytics";
 
 const navItems = [
-  { label: "Problemas", href: "/#problemas" },
-  { label: "Método", href: "/#metodo" },
-  { label: "Casos", href: "/#casos" },
+  { label: "Qué hacemos", href: "/#que-hacemos" },
+  { label: "Servicios", href: "/#servicios" },
+  { label: "Demo", href: "/demos/turnos" },
   { label: "Blog", href: "/blog" },
 ];
 
@@ -95,7 +95,7 @@ export default function Navbar() {
             location="navbar_desktop"
             className="px-5 py-2.5 bg-primary text-primary-foreground text-sm font-semibold rounded-full hover:bg-primary/90 transition-colors shadow-sm"
           >
-            Diagnóstico gratis
+            Agendar 30 min
           </OpenModalButton>
         </div>
 
@@ -143,7 +143,7 @@ export default function Navbar() {
                   location="navbar_mobile"
                   className="mt-2 px-5 py-3.5 bg-primary text-primary-foreground text-sm font-semibold rounded-xl hover:bg-primary/90 transition-colors text-center w-full shadow-sm"
                 >
-                  Diagnóstico gratis
+                  Agendar 30 min
                 </OpenModalButton>
               </div>
             </m.div>

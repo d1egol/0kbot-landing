@@ -45,7 +45,7 @@ export async function POST(request: NextRequest) {
     // Si también falla, 500 para que el cliente muestre el error y el correo.
     try {
       await sendTransactionalEmail("lead", "notification", lead);
-      logInfo("Lead enviado por correo de respaldo", { ...ctx, email: lead.email, result: "fallback_ok" });
+      logInfo("Lead enviado por correo de respaldo", { ...ctx, email: lead.email, result: "ok", errorCode: "lead_via_correo_respaldo" });
       return NextResponse.json(
         { success: true, leadSaved: false, notified: true },
         { status: 200 }

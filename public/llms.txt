@@ -1,0 +1,34 @@
+# 0kbot
+
+> 0kbot (0KBOT CONSULTING SPA, RUT 78.389.758-K, Santiago de Chile) hace ingeniería de sistemas con IA: analiza cómo funciona una operación, diseña soluciones a medida, automatiza el trabajo manual con revisión humana y resuelve decisiones operativas (turnos, rutas, producción, asignación, inventario) con modelos de optimización matemática y simulación que el cliente puede revisar. Servicios a precio fijo, facturados con IVA.
+
+Fundador: Diego López, Ingeniero Civil Industrial, Diplomado en Big Data y Data Science (PUC), Lean Six Sigma Green Belt. Trayectoria en sistemas portuarios con EDI (Valparaíso y San Antonio), operaciones portuarias, acuicultura, minería, agroexportación e IA empresarial (Power Platform, Copilot Studio, Azure AI Foundry).
+
+Método: «La IA redacta y explica. La matemática decide. El código verifica.» Las cifras las calcula código; los modelos usan solvers abiertos (HiGHS, OR-Tools); una persona del cliente aprueba antes de ejecutar. 0kbot está partiendo (2026) y no publica casos de clientes inventados: muestra demos con datos sintéticos rotulados.
+
+## Servicios (precio neto + IVA; lanzamiento con 5 cupos hasta el 31-ene-2027)
+
+- [Radiografía de sistema](https://0kbot.com/#servicio-radiografia): 3 procesos mapeados, cuellos de botella, 5 mejoras priorizadas, plan de 90 días. 5-7 días. Lista $490.000, lanzamiento $290.000.
+- [Diseño de solución a medida](https://0kbot.com/#servicio-diseno-a-medida): flujos, modelo de datos, maquetas navegables, historias de usuario, hoja de ruta y presupuesto. 2-3 semanas. Lista 30 UF, lanzamiento 20 UF.
+- [Bot de WhatsApp para agendar](https://0kbot.com/#servicio-bot-whatsapp): 7-10 días hábiles. Lista $590.000, lanzamiento $390.000.
+- [Automatización de un proceso](https://0kbot.com/#servicio-automatizacion): Power Automate o n8n con IA y revisión humana. 2-3 semanas. Lista $890.000, lanzamiento $590.000.
+- [Informe o tablero automático](https://0kbot.com/#servicio-tablero): 1-2 semanas. Lista $690.000, lanzamiento $450.000.
+- [Prueba de valor de optimización](https://0kbot.com/#servicio-optimizacion): modelo con función objetivo y restricciones, solver abierto, comparación contra el plan real del cliente. 3-4 semanas. Lista 60 UF, lanzamiento 30 UF.
+- [Gemelo de proceso](https://0kbot.com/#servicio-gemelo-de-proceso): simulación de eventos discretos calibrada con datos históricos, sin sensores. 4-6 semanas. Lista 80 UF, lanzamiento 55 UF.
+- Planificador operado o mantención: desde 5 UF al mes.
+- Mentoría 1:1 en IA: jefaturas 12 UF, directivos 25 UF.
+
+## Demos
+
+- [Optimizador de turnos](https://0kbot.com/demos/turnos): programación lineal entera resuelta con HiGHS en el navegador; dotación mínima por turno con dos días libres seguidos y 40 horas semanales. Datos sintéticos.
+
+## Contacto
+
+- Agenda de 30 minutos sin costo: https://0kbot.com/#contacto
+- Correo: hola@0kbot.com
+- WhatsApp: +56 9 9872 7835
+- LinkedIn: https://www.linkedin.com/in/diego-lopez-dinamarca/
+
+## Qué no hace
+
+Pruebas de intrusión, integración con ERP o SII dentro del precio fijo, guardia 24/7, reventa de licencias, trabajo con datos de producción sin autorización escrita.
