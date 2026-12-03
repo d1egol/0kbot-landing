@@ -1,12 +1,14 @@
 import MotionSection from "@/components/ui/MotionSection";
 import OpenModalButton from "@/components/ui/OpenModalButton";
 import TrackedLink from "@/components/ui/TrackedLink";
-import { BROCHURE_URL, CONTACT_EMAIL, WHATSAPP_DISPLAY, WHATSAPP_URL } from "@/lib/constants";
+import { BROCHURE_URL, CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/constants";
 
 export default function CTAFinalSection() {
   return (
     <section id="contacto" className="bg-primary py-20 lg:py-28">
       <div className="container-content">
+        {/* Ancla antigua: los enlaces viejos del blog a /#cta-diagnostico llegan aquí */}
+        <span id="cta-diagnostico" className="block -mt-24 pt-24" aria-hidden />
         <MotionSection className="max-w-3xl mx-auto text-center space-y-6">
           <h2 className="font-heading text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-white">
             Conversemos 30 minutos sobre tu operación.
@@ -28,7 +30,7 @@ export default function CTAFinalSection() {
               location="cta_final"
               className="inline-flex items-center justify-center px-7 py-4 border border-white/50 text-white rounded-md font-medium font-body text-base hover:bg-white/10 transition-colors"
             >
-              WhatsApp {WHATSAPP_DISPLAY}
+              Escríbenos por WhatsApp
             </TrackedLink>
           </div>
           <p className="text-sm text-white/70 font-body">

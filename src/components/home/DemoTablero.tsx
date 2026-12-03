@@ -57,7 +57,7 @@ export default function DemoTablero() {
       </div>
 
       <div className="mt-4 px-5 py-3 bg-background border-t border-muted flex items-center justify-between text-[11px] font-body text-muted-foreground">
-        <span>Resuelto con HiGHS · datos sintéticos</span>
+        <span>Datos de ejemplo</span>
         <span className="text-primary font-medium">Cobertura 21/21 turnos ✓</span>
       </div>
     </figure>

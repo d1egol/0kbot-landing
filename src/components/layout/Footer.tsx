@@ -1,7 +1,7 @@
 import Link from "next/link";
 import Image from "next/image";
 import { Linkedin, Mail, MapPin } from "lucide-react";
-import { CONTACT_EMAIL, AGENDA_URL, WHATSAPP_URL, WHATSAPP_DISPLAY, BROCHURE_URL } from "@/lib/constants";
+import { CONTACT_EMAIL, AGENDA_URL, WHATSAPP_URL, BROCHURE_URL } from "@/lib/constants";
 
 const footerLinks = [
   {
@@ -53,7 +53,7 @@ const footerLinks = [
     title: "Contacto",
     links: [
       { label: "Agendar 30 minutos", href: AGENDA_URL },
-      { label: `WhatsApp ${WHATSAPP_DISPLAY}`, href: WHATSAPP_URL },
+      { label: "WhatsApp", href: WHATSAPP_URL },
       { label: "Brochure (PDF)", href: BROCHURE_URL },
       { label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
     ],

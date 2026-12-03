@@ -8,14 +8,13 @@ import ServiciosSection from "@/components/home/ServiciosSection";
 import ComoTrabajamosSection from "@/components/home/ComoTrabajamosSection";
 import FAQSection from "@/components/home/FAQSection";
 import CTAFinalSection from "@/components/home/CTAFinalSection";
-import { BlogPreviewSection } from "@/components/home/BlogPreviewSection";
 import FloatingCTA from "@/components/ui/FloatingCTA";
 import { FAQ_HOME } from "@/lib/faq-home";
 import { SERVICIOS } from "@/lib/servicios";
 
 const TITULO = "0kbot — Ingeniería de sistemas con IA: automatización y optimización en Chile";
 const DESCRIPCION =
-  "Analizamos tu operación, automatizamos el trabajo manual y optimizamos turnos, rutas, producción e inventario con modelos matemáticos que puedes revisar. Precio fijo.";
+  "Ordenamos la información de tu empresa, automatizamos lo que hoy se hace a mano y te ayudamos a decidir mejor. Soluciones a medida para cada rubro, con precio cerrado.";
 
 export const metadata: Metadata = {
   title: { absolute: TITULO },
@@ -77,7 +76,6 @@ export default function HomePage() {
       <ServiciosSection />
       <DemoPreviewSection />
       <FAQSection />
-      <BlogPreviewSection />
       <CTAFinalSection />
       <FloatingCTA />
     </>

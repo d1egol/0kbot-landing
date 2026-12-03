@@ -24,7 +24,7 @@ export default function AntesDespuesSection() {
           <figure className="relative overflow-hidden rounded-2xl border border-muted bg-white shadow-card">
             <Image
               src="/hero/antes-y-despues.webp"
-              alt="A la izquierda, una operación real y desordenada (puerto, packing, salmonicultura, camiones, papeles y cables); a la derecha, la misma operación ordenada y conectada a una base de datos central con tableros"
+              alt="Ilustración: a la izquierda, una operación desordenada (puerto, packing, salmonicultura, camiones, papeles y cables); a la derecha, la misma operación ordenada y conectada a una base de datos central con tableros"
               width={1536}
               height={1024}
               sizes="(max-width: 1100px) 100vw, 1036px"

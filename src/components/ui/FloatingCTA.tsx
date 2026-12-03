@@ -10,7 +10,7 @@ export default function FloatingCTA() {
   const [isOpen, setIsOpen] = useState(false);
 
   useEffect(() => {
-    const ctaEl = document.getElementById("cta-diagnostico");
+    const ctaEl = document.getElementById("contacto");
     let ctaSectionVisible = false;
 
     const sectionObserver = ctaEl
