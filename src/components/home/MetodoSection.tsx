@@ -33,7 +33,7 @@ const etapas = [
     fase: "Medir",
     titulo: "Indicadores que viven después de nosotros",
     texto:
-      "Mismo indicador, mismo período. La diferencia es tu ROI. Si no se ve, no cobramos el último tramo. La mejora deja de depender de memoria.",
+      "Mismo indicador, mismo período. La diferencia es tu ROI. La mejora deja de depender de memoria.",
     icono: Activity,
   },
 ];

@@ -215,7 +215,7 @@ export default function ManufacturaPage() {
                 { num: "01", title: "Diagnóstico (semanas 1–2)", desc: "Caminamos la planta, entrevistamos supervisores y mapeamos flujos reales. Identificamos el proceso crítico." },
                 { num: "02", title: "Priorización (semanas 3–4)", desc: "Elegimos la palanca de mayor impacto: normalmente OT digital, trazabilidad o control de mermas." },
                 { num: "03", title: "Implementación (semanas 5–10)", desc: "Diseñamos el proceso objetivo, digitalizamos registros en planta y conectamos con el tablero de KPIs." },
-                { num: "04", title: "Medición (semanas 11–12)", desc: "Validamos datos, comparamos contra el punto de partida y dejamos al equipo operando solo. Sin ROI medible, no cobramos el último tramo." },
+                { num: "04", title: "Medición (semanas 11–12)", desc: "Validamos datos, comparamos contra el punto de partida y dejamos al equipo operando solo." },
               ].map((step) => (
                 <div key={step.num} className="flex gap-4 items-start">
                   <span className="text-2xl font-heading font-bold text-primary/20 flex-shrink-0 w-8">

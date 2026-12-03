@@ -73,7 +73,7 @@ const metodologia = [
   },
   {
     title: "Medición de resultados",
-    desc: "Definimos indicadores antes de empezar y los medimos al final. Si no hay mejora medible, no hay pago.",
+    desc: "Definimos indicadores antes de empezar y los medimos al final.",
   },
 ];
 

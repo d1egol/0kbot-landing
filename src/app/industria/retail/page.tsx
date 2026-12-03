@@ -215,7 +215,7 @@ export default function RetailPage() {
                 { num: "01", title: "Diagnóstico (semanas 1–2)", desc: "Mapeamos flujos de venta, inventario y reposición. Identificamos el mayor derrame de plata y horas." },
                 { num: "02", title: "Priorización (semanas 3–4)", desc: "Elegimos el proceso con mayor retorno: suele ser sincronía entre canales o control de merma." },
                 { num: "03", title: "Implementación (semanas 5–10)", desc: "Integramos Bsale con el e-commerce, estructuramos SKU maestros y armamos el tablero de ventas." },
-                { num: "04", title: "Medición (semanas 11–12)", desc: "Verificamos impacto en quiebres, diferencias de caja y horas de trabajo manual. Si no hay ROI medible, no cobramos el último tramo." },
+                { num: "04", title: "Medición (semanas 11–12)", desc: "Verificamos impacto en quiebres, diferencias de caja y horas de trabajo manual." },
               ].map((step) => (
                 <div key={step.num} className="flex gap-4 items-start">
                   <span className="text-2xl font-heading font-bold text-primary/20 flex-shrink-0 w-8">

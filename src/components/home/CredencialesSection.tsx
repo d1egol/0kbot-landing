@@ -95,7 +95,7 @@ export default function CredencialesSection() {
                 {[
                   "Diagnóstico honesto antes de cualquier propuesta",
                   "Sin vender tecnología que no necesitas",
-                  "Resultados medibles o te devolvemos el tiempo",
+                  "Indicadores definidos antes de empezar y medidos al cierre",
                 ].map((point) => (
                   <div key={point} className="flex items-start gap-2.5">
                     <CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />

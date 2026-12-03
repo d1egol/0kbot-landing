@@ -87,7 +87,7 @@ const fases = [
   { num: "01", title: "Diagnóstico (sem. 1–2)", desc: "Entendemos qué conecta con qué y dónde hay doble digitación. No todos los procesos necesitan Make: a veces basta con Apps Script o un buen formulario." },
   { num: "02", title: "Diseño (sem. 3–4)", desc: "Priorizamos 2–3 escenarios. Estimamos volumen de operaciones mensuales para elegir el plan correcto y evitar sorpresas en la factura." },
   { num: "03", title: "Implementación (sem. 5–10)", desc: "Construimos escenarios, manejamos errores, documentamos y capacitamos al equipo para que sepan leer el log cuando algo falle." },
-  { num: "04", title: "Medición (sem. 11–12)", desc: "Verificamos horas ahorradas, reducción de errores y costo real de operaciones. Si no hay ROI medible, no cobramos el último tramo." },
+  { num: "04", title: "Medición (sem. 11–12)", desc: "Verificamos horas ahorradas, reducción de errores y costo real de operaciones." },
 ];
 
 const limitaciones = [

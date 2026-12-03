@@ -219,7 +219,7 @@ export default function IaParaPymesPage() {
                 { num: "01", title: "Detectar (semanas 1–2)", desc: "Levantamos procesos y datos. Identificamos el cuello de botella con mayor costo y menor riesgo de intervenir." },
                 { num: "02", title: "Ordenar (semanas 3–4)", desc: "Documentamos, estandarizamos y dejamos el proceso repetible sin tecnología nueva. Si esto no se sostiene, la automatización tampoco." },
                 { num: "03", title: "Automatizar (semanas 5–10)", desc: "Sobre el proceso estable, integramos herramientas y, cuando aporta, sumamos IA para tareas repetitivas de alto volumen." },
-                { num: "04", title: "Medir (semanas 11–12)", desc: "Verificamos resultados contra el KPI definido al inicio. Si no hay ROI medible, no cobramos el último tramo." },
+                { num: "04", title: "Medir (semanas 11–12)", desc: "Verificamos resultados contra el KPI definido al inicio." },
               ].map((step) => (
                 <div key={step.num} className="flex gap-4 items-start">
                   <span className="text-2xl font-heading font-bold text-primary/20 flex-shrink-0 w-8">

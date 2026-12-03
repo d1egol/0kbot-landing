@@ -72,7 +72,7 @@ const faqs = [
   },
   {
     q: "¿Qué pasa si no vemos resultados en 12 semanas?",
-    a: "Si no hay resultado medible al final del proceso, no cobramos el último tramo. Nuestro modelo está alineado con tu éxito.",
+    a: "Definimos los indicadores antes de empezar y los medimos al final del proceso. Si no se ve mejora, revisamos juntos por qué y ajustamos el plan.",
   },
   {
     q: "¿Necesito un presupuesto grande para empezar?",
@@ -80,7 +80,7 @@ const faqs = [
   },
   {
     q: "¿Cuál es la diferencia entre 0kbot y una consultoría tradicional?",
-    a: "No dejamos un informe de 80 páginas. Dejamos procesos funcionando, herramientas configuradas y un equipo que sabe usarlas. Cobramos por resultados, no por horas.",
+    a: "No dejamos un informe de 80 páginas. Dejamos procesos funcionando, herramientas configuradas y un equipo que sabe usarlas.",
   },
 ];
 
