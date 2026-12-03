@@ -188,7 +188,7 @@ const jsonLd = {
       worksFor: { "@id": "https://0kbot.com/#business" },
       hasCredential: [
         "Ingeniero Civil Industrial, Universidad del Desarrollo",
-        "MSc Data Science, Pontificia Universidad Católica",
+        "Diplomado en Big Data y Data Science, Pontificia Universidad Católica",
         "Lean Six Sigma Green Belt",
       ],
     },

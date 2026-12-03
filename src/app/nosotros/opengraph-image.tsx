@@ -9,6 +9,6 @@ export default function OgImage() {
   return renderOgImage({
     eyebrow: "Nosotros",
     headline: "Hemos estado del otro lado",
-    tagline: "Ing. Civil Industrial UDD · MSc Data Science PUC",
+    tagline: "Ing. Civil Industrial UDD · Diplomado en Big Data y Data Science PUC",
   });
 }
