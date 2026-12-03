@@ -7,7 +7,7 @@ const pilares = [
     icon: Bot,
     titulo: "El dogfood es la demo",
     texto:
-      "0kbot corre su propia operación sobre un equipo de ~75 agentes de IA — gestión, outreach, reportería, cumplimiento. Lo que te ofrecemos es montar uno adentro de tu empresa.",
+      "0kbot corre su propia operación sobre un equipo de agentes de IA que apoyan gestión, reportería y cumplimiento. Lo que te ofrecemos es montar uno adentro de tu empresa.",
   },
   {
     icon: RefreshCw,
