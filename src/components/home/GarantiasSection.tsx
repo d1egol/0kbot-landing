@@ -17,6 +17,17 @@ const HERRAMIENTAS = [
   "Sistemas propios",
 ];
 
+// Modelos de IA con los que trabajamos (Diego, 3-dic-2026: mostrar amplitud).
+// Solo nombres, sin logos: no somos socios oficiales de ninguno.
+const MODELOS = [
+  { nombre: "Claude", de: "Anthropic" },
+  { nombre: "ChatGPT", de: "OpenAI" },
+  { nombre: "Gemini", de: "Google" },
+  { nombre: "Grok", de: "xAI" },
+  { nombre: "Microsoft Copilot", de: "Microsoft" },
+  { nombre: "Modelos locales", de: "Ollama, en tus equipos" },
+];
+
 const COMPROMISOS = [
   { icon: FileLock2, titulo: "Confidencialidad por contrato", texto: "Firmamos antes de ver un solo dato." },
   { icon: Building2, titulo: "En tus propias herramientas", texto: "Trabajamos dentro de tus cuentas y sistemas." },
@@ -36,6 +47,24 @@ export default function GarantiasSection() {
             {HERRAMIENTAS.map((h) => (
               <li key={h} className="rounded-full border border-muted bg-white px-3.5 py-1.5 text-sm font-body text-foreground/80">
                 {h}
+              </li>
+            ))}
+          </ul>
+        </MotionSection>
+
+        <MotionSection delay={0.03} className="text-center">
+          <p className="text-xs font-mono font-semibold text-primary uppercase tracking-widest mb-2">
+            Con los mejores modelos de IA
+          </p>
+          <p className="text-sm text-muted-foreground font-body mb-4 max-w-xl mx-auto">
+            No dependemos de uno solo: elegimos el modelo según la tarea y tus datos. Si son sensibles, la IA
+            corre en equipos locales, sin salir de tu empresa.
+          </p>
+          <ul className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2 sm:gap-3">
+            {MODELOS.map((m) => (
+              <li key={m.nombre} className="rounded-xl border border-muted bg-white px-3 py-3">
+                <p className="font-heading font-bold text-foreground leading-tight">{m.nombre}</p>
+                <p className="text-[11px] text-muted-foreground font-body">{m.de}</p>
               </li>
             ))}
           </ul>
