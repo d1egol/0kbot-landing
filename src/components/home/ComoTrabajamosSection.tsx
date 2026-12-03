@@ -29,7 +29,7 @@ export default function ComoTrabajamosSection() {
             Simple, a la medida y con precio cerrado.
           </h2>
           <p className="mt-4 text-base text-muted-foreground font-body leading-relaxed">
-            Ingeniería con experiencia en operaciones reales: puertos, packing, acuicultura, minería y servicios.
+            Un método estándar basado en Lean, con las mismas etapas y controles en cada proyecto, y experiencia en operaciones reales: puertos, packing, acuicultura, minería y servicios.
           </p>
         </MotionSection>
         <div className="grid md:grid-cols-3 gap-6">

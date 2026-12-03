@@ -4,6 +4,7 @@ import DemoPreviewSection from "@/components/home/DemoPreviewSection";
 import SolucionesSection from "@/components/home/SolucionesSection";
 import AntesDespuesSection from "@/components/home/AntesDespuesSection";
 import RubrosSection from "@/components/home/RubrosSection";
+import AbanicoSection from "@/components/home/AbanicoSection";
 import ServiciosSection from "@/components/home/ServiciosSection";
 import GarantiasSection from "@/components/home/GarantiasSection";
 import ComoTrabajamosSection from "@/components/home/ComoTrabajamosSection";
@@ -72,6 +73,7 @@ export default function HomePage() {
       <HeroSection />
       <SolucionesSection />
       <AntesDespuesSection />
+      <AbanicoSection />
       <RubrosSection />
       <ComoTrabajamosSection />
       <ServiciosSection />

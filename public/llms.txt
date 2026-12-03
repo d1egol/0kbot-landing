@@ -6,6 +6,8 @@ Rubros: logística y puertos, agroindustria y packing, acuicultura, minería e i
 
 Enfoque: primero sentar las bases —consolidar la información y los procesos dispersos en una fuente de verdad con permisos, trazabilidad y reglas— y sobre esa base agregar capas útiles (automatización, tableros, optimización, agentes de IA). No construir por construir.
 
+Abanico de soluciones (cada proyecto se evalúa en particular y combina lo que sirve): pronóstico de demanda, análisis de datos y tableros, video analítica (visión por computador), digitalización de procesos, agentes de IA que ejecutan tareas con aprobación humana, simulación, optimización y mejora de procesos Lean, con un método interno estándar.
+
 Método: «La IA redacta y explica. La matemática decide. El código verifica.» Las cifras las calcula código; los modelos usan solvers abiertos (HiGHS, OR-Tools); una persona del cliente aprueba antes de ejecutar. 0kbot está partiendo (2026) y no publica casos de clientes inventados: muestra demos con datos sintéticos rotulados.
 
 ## Servicios (precio neto + IVA; lanzamiento con 5 cupos hasta el 31-ene-2027)

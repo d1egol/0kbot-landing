@@ -36,8 +36,8 @@ export default function ServiciosSection() {
               Precios claros, desde el primer paso.
             </h2>
             <p className="text-base text-muted-foreground font-body leading-relaxed">
-              Puedes partir chico y crecer cuando los números lo justifiquen. Cada propuesta se cierra con
-              precio fijo; estos son valores de referencia, netos, más IVA.
+              Cada proyecto se evalúa en particular y se cierra con precio fijo. Estos son valores de
+              referencia para partir, netos, más IVA.
             </p>
             <p className="rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-body text-foreground">
               <strong>Precio de lanzamiento</strong> para los primeros {CUPOS_LANZAMIENTO} proyectos, hasta el{" "}
