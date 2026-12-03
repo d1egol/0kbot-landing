@@ -70,7 +70,7 @@ const realidades = [
 const faqItems = [
   {
     q: "¿Qué significa exactamente 'digitalizar tu pyme'?",
-    a: "Para una pyme chilena significa reemplazar procesos manuales y en papel por procesos digitales documentados, integrar las herramientas que ya usás para que funcionen juntas, y usar datos confiables para tomar mejores decisiones. No requiere tecnología sofisticada. Requiere ordenar primero el proceso.",
+    a: "Para una pyme chilena significa reemplazar procesos manuales y en papel por procesos digitales documentados, integrar las herramientas que ya usas para que funcionen juntas, y usar datos confiables para tomar mejores decisiones. No requiere tecnología sofisticada. Requiere ordenar primero el proceso.",
   },
   {
     q: "¿Por dónde empieza la digitalización de una pyme?",

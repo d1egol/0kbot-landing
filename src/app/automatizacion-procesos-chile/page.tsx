@@ -81,7 +81,7 @@ const faqItems = [
   },
   {
     q: "¿Necesito cambiar todos mis sistemas para automatizar?",
-    a: "Casi nunca. La mayoría de las automatizaciones se construyen sobre las herramientas que ya usás (Excel, WhatsApp, email, formularios). Cuando vale la pena cambiar una herramienta, lo decimos con argumentos concretos.",
+    a: "Casi nunca. La mayoría de las automatizaciones se construyen sobre las herramientas que ya usas (Excel, WhatsApp, email, formularios). Cuando vale la pena cambiar una herramienta, lo decimos con argumentos concretos.",
   },
 ];
 

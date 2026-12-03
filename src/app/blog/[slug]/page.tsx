@@ -245,7 +245,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   <p className="text-white/80 text-sm mb-6">
                     {ctaHref === "/#cta-diagnostico"
                       ? "Haz nuestro diagnóstico gratuito de 30 minutos y descubre exactamente qué procesos tienen mayor impacto en tu empresa."
-                      : "Usá nuestra calculadora gratuita de ROI para estimar el retorno de automatizar tus procesos."}
+                      : "Usa nuestra calculadora gratuita de ROI para estimar el retorno de automatizar tus procesos."}
                   </p>
                   <Link
                     href={ctaHref}
