@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
@@ -8,11 +7,12 @@ import { Menu, X } from "lucide-react";
 import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
 import OpenModalButton from "@/components/ui/OpenModalButton";
 import { trackCTAClick, trackMobileMenuOpen } from "@/lib/analytics";
+import Logo from "@/components/ui/Logo";
 
 const navItems = [
-  { label: "Problemas", href: "/#problemas" },
-  { label: "Método", href: "/#metodo" },
-  { label: "Casos", href: "/#casos" },
+  { label: "Soluciones", href: "/#abanico" },
+  { label: "Rubros", href: "/#rubros" },
+  { label: "Servicios", href: "/#servicios" },
   { label: "Blog", href: "/blog" },
 ];
 
@@ -60,14 +60,7 @@ export default function Navbar() {
           onClick={() => trackCTAClick("logo", "navbar")}
           className="group inline-flex items-center rounded-md transition-opacity hover:opacity-90"
         >
-          <Image
-            src="/brand/0kbot-logo.svg"
-            alt="0kbot"
-            width={154}
-            height={40}
-            priority
-            className="h-9 w-auto"
-          />
+          <Logo alto={30} />
         </Link>
 
         {/* Desktop nav */}
@@ -95,7 +88,7 @@ export default function Navbar() {
             location="navbar_desktop"
             className="px-5 py-2.5 bg-primary text-primary-foreground text-sm font-semibold rounded-full hover:bg-primary/90 transition-colors shadow-sm"
           >
-            Diagnóstico gratis
+            Agendar 30 min
           </OpenModalButton>
         </div>
 
@@ -143,7 +136,7 @@ export default function Navbar() {
                   location="navbar_mobile"
                   className="mt-2 px-5 py-3.5 bg-primary text-primary-foreground text-sm font-semibold rounded-xl hover:bg-primary/90 transition-colors text-center w-full shadow-sm"
                 >
-                  Diagnóstico gratis
+                  Agendar 30 min
                 </OpenModalButton>
               </div>
             </m.div>

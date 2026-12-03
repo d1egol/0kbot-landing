@@ -1,16 +1,18 @@
 import Link from "next/link";
-import Image from "next/image";
 import { Linkedin, Mail, MapPin } from "lucide-react";
-import { CALENDLY_URL, CONTACT_EMAIL } from "@/lib/constants";
+import { CONTACT_EMAIL, AGENDA_URL, WHATSAPP_URL, BROCHURE_URL } from "@/lib/constants";
+import Logo from "@/components/ui/Logo";
 
 const footerLinks = [
   {
     title: "Servicios",
     links: [
-      { label: "Automatización de Reportes", href: "/servicios#automatizacion" },
-      { label: "Gestión y Análisis de Datos", href: "/servicios#tableros" },
-      { label: "Automatización de Procesos", href: "/servicios#estandarizacion" },
-      { label: "Herramientas de Gestión a la Medida", href: "/servicios#gestion-comercial" },
+      { label: "Diagnóstico de tu operación", href: "/#servicios" },
+      { label: "Diseño de solución a medida", href: "/#servicios" },
+      { label: "Automatización de procesos", href: "/#servicios" },
+      { label: "Planificación óptima", href: "/#servicios" },
+      { label: "Simulador de cambios", href: "/#servicios" },
+      { label: "Demo: optimizador de turnos", href: "/demos/turnos" },
     ],
   },
   {
@@ -50,7 +52,9 @@ const footerLinks = [
   {
     title: "Contacto",
     links: [
-      { label: "Agendar diagnóstico gratis", href: CALENDLY_URL },
+      { label: "Agendar 30 minutos", href: AGENDA_URL },
+      { label: "WhatsApp", href: WHATSAPP_URL },
+      { label: "Brochure (PDF)", href: BROCHURE_URL },
       { label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
     ],
   },
@@ -64,16 +68,10 @@ export default function Footer() {
           {/* Brand */}
           <div>
             <h3 className="sr-only">0kbot</h3>
-            <Image
-              src="/brand/0kbot-logo-dark.svg"
-              alt="0kbot"
-              width={154}
-              height={40}
-              className="h-9 w-auto mb-4"
-            />
+            <Logo tono="oscuro" alto={30} className="mb-4" />
             <p className="text-primary-foreground/70 text-sm leading-relaxed max-w-xs mb-5">
-              Consultora de mejora de procesos para pymes en Chile. Lean, sin
-              tecnología innecesaria, con resultados en 12 semanas.
+              Ingeniería de sistemas con IA: entendemos tu operación,
+              automatizamos lo repetitivo y optimizamos tus decisiones.
             </p>
             <div className="flex items-center gap-3 text-primary-foreground/70">
               <MapPin size={14} />
@@ -121,12 +119,12 @@ export default function Footer() {
             — Respondemos en 24 hrs
           </p>
           <Link
-            href={CALENDLY_URL}
+            href={AGENDA_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="shrink-0 px-5 py-2.5 bg-accent-glow text-foreground text-sm font-bold rounded-lg hover:bg-accent-glow/90 transition-colors whitespace-nowrap"
           >
-            Agendar diagnóstico gratis
+            Agendar 30 minutos
           </Link>
         </div>
 
@@ -147,16 +145,6 @@ export default function Footer() {
               rel="noopener noreferrer"
               aria-label="LinkedIn 0kbot (empresa)"
               title="LinkedIn 0kbot"
-              className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-            >
-              <Linkedin size={18} />
-            </a>
-            <a
-              href="https://www.linkedin.com/in/diego-lopez-dinamarca/"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn de Diego López (fundador)"
-              title="LinkedIn Diego López"
               className="text-primary-foreground/70 hover:text-primary-foreground transition-colors"
             >
               <Linkedin size={18} />

@@ -19,7 +19,7 @@ export function leadConfirmationHtml(lead: LeadInput): string {
     <div style="padding: 32px;">
       <p style="color: ${C.textDark}; font-size: 16px; margin: 0 0 16px;">Hola ${firstName},</p>
       <p style="color: ${C.textMid}; font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
-        Recibimos tu solicitud. Te contactamos en <strong>menos de 24 horas</strong> para coordinar el diagnóstico gratuito.
+        Recibimos tu solicitud. Si ya elegiste una hora en la agenda, te llega la invitación aparte. Si no alcanzaste, te escribimos en <strong>menos de 24 horas hábiles</strong> para coordinar la conversación de 30 minutos.
       </p>
       <div style="background: ${C.bg}; border-radius: 6px; padding: 20px; margin: 24px 0; border-left: 4px solid ${C.accent};">
         <p style="color: ${C.textDark}; font-size: 13px; font-weight: 600; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.05em;">Lo que pasa ahora</p>

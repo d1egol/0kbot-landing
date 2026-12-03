@@ -24,8 +24,8 @@ export function BlogPreviewSection() {
               Artículos recientes
             </h2>
             <p className="text-[#666] mt-2 max-w-lg">
-              Tutoriales, guías y análisis sobre mejora de procesos y
-              automatización para pymes chilenas.
+              Guías y análisis sobre cómo ordenar los datos y procesos de una
+              empresa, automatizarlos y decidir mejor con modelos.
             </p>
           </div>
           <Link
@@ -38,9 +38,11 @@ export function BlogPreviewSection() {
         </div>
 
         {/* Posts grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="flex md:grid md:grid-cols-3 gap-4 md:gap-6 overflow-x-auto md:overflow-visible snap-x snap-mandatory -mx-4 px-4 md:mx-0 md:px-0 pb-3 md:pb-0">
           {posts.map((post) => (
-            <BlogCard key={post.slug} post={post} />
+            <div key={post.slug} className="min-w-[82%] sm:min-w-[60%] md:min-w-0 snap-start">
+              <BlogCard post={post} />
+            </div>
           ))}
         </div>
 

@@ -1,171 +1,84 @@
 import MotionSection from "@/components/ui/MotionSection";
-import TrackedLink from "@/components/ui/TrackedLink";
+import OpenModalButton from "@/components/ui/OpenModalButton";
+import { CUPOS_LANZAMIENTO, FIN_LANZAMIENTO, PUERTAS_PORTADA } from "@/lib/servicios";
+import {
+  ScanSearch,
+  PenTool,
+  MessageCircle,
+  Workflow,
+  BarChart3,
+  Sigma,
+  Boxes,
+  RefreshCw,
+  type LucideIcon,
+} from "lucide-react";
 
-type ProductoCard = {
-  slug: string;
-  orden: string;
-  nombre: string;
-  tagline: string;
-  promesa: string;
-  para: string;
-  href: string;
-  ctaLabel: string;
-  destacado?: boolean;
+const ICONOS: Record<string, LucideIcon> = {
+  radiografia: ScanSearch,
+  "diseno-a-medida": PenTool,
+  "bot-whatsapp": MessageCircle,
+  automatizacion: Workflow,
+  tablero: BarChart3,
+  optimizacion: Sigma,
+  "gemelo-de-proceso": Boxes,
+  "planificador-operado": RefreshCw,
 };
 
-const PRODUCTOS: ProductoCard[] = [
-  {
-    slug: "automatizacion-reportes",
-    orden: "P1",
-    nombre: "Automatización de Reportes",
-    tagline: '"Armo los mismos reportes a mano cada mes y me toma días."',
-    promesa:
-      "Reportes operativos y comerciales que se generan y actualizan solos. Dejas de armarlos a mano cada mes.",
-    para: "Empresas con datos regados en planillas y reportería manual recurrente.",
-    href: "/?servicio=automatizacion-reportes#cta-diagnostico",
-    ctaLabel: "Quiero mis reportes automáticos",
-    destacado: true,
-  },
-  {
-    slug: "gestion-datos",
-    orden: "P2",
-    nombre: "Gestión y Análisis de Datos",
-    tagline: '"Tengo Excels por todos lados y nadie sabe cuál es la versión buena."',
-    promesa:
-      "Ordenamos y consolidamos tus datos dispersos (Excels, formularios) en una base única, con tableros para decidir.",
-    para: "Empresas donde varias personas manejan archivos separados sin una fuente de verdad común.",
-    href: "/?servicio=gestion-datos#cta-diagnostico",
-    ctaLabel: "Ordenar mis datos",
-  },
-  {
-    slug: "automatizacion-procesos",
-    orden: "P3",
-    nombre: "Automatización de Procesos",
-    tagline: '"Hay tareas que hacemos igual todos los días y nadie ha preguntado por qué."',
-    promesa:
-      "Eliminamos tareas manuales repetitivas: captura de datos, flujos e integraciones entre las herramientas que ya usas.",
-    para: "Empresas con pasos manuales repetitivos que se podrían conectar o eliminar.",
-    href: "/?servicio=automatizacion-procesos#cta-diagnostico",
-    ctaLabel: "Eliminar mis tareas manuales",
-  },
-  {
-    slug: "herramientas-medida",
-    orden: "P4",
-    nombre: "Herramientas de Gestión a la Medida",
-    tagline: '"Necesito algo simple para seguir clientes o inventario, pero nada me calza."',
-    promesa:
-      "Sistemas livianos a la medida (seguimiento de clientes, inventario, operación) montados sobre lo que ya tienes.",
-    para: "Empresas que necesitan un sistema propio sin pagar por software que les sobra.",
-    href: "/?servicio=herramientas-medida#cta-diagnostico",
-    ctaLabel: "Quiero mi herramienta",
-  },
-];
-
+/** Lista compacta: nombre, una línea simple y precio. El detalle va en la propuesta. */
 export default function ServiciosSection() {
   return (
-    <section id="servicios" className="bg-card py-20 lg:py-32 border-y border-muted">
+    <section id="servicios" className="bg-background py-20 lg:py-28">
       <div className="container-content">
-        {/* Encabezado de sección */}
-        <MotionSection className="mb-12 max-w-3xl">
-          <p className="text-xs font-mono font-semibold text-accent uppercase tracking-widest mb-3">
-            1 motor · 4 puntos de partida
-          </p>
-          <h2 className="font-heading text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-foreground mb-4">
-            Automatizamos lo que hoy haces a mano en Excel.
-          </h2>
-          <p className="text-base text-muted-foreground font-body leading-relaxed">
-            Todos los proyectos comparten el mismo núcleo: entender el dolor
-            real, ordenar los datos y automatizar lo repetitivo. Los 4 focos de
-            abajo son los puntos de partida más comunes — no un catálogo cerrado.
-            El diagnóstico define qué construimos, y construimos lo justo para
-            tu dolor: ni más, ni menos.
-          </p>
-        </MotionSection>
-
-        {/* Grid 2×2 — 4 focos de partida */}
-        <MotionSection delay={0.05}>
-          <p className="text-sm font-medium text-muted-foreground font-body uppercase tracking-wide mb-5">
-            Los 4 focos más comunes — el tuyo puede ser uno de estos o una combinación
-          </p>
-          <div className="grid md:grid-cols-2 gap-5">
-            {PRODUCTOS.map((p, idx) => (
-              <MotionSection key={p.slug} delay={idx * 0.06}>
-                <div
-                  className={`bg-background rounded-xl border ${
-                    p.destacado
-                      ? "border-primary/40 shadow-card"
-                      : "border-muted"
-                  } p-6 space-y-3 hover:border-primary/40 transition-colors flex flex-col h-full`}
-                >
-                  {/* Header */}
-                  <div className="flex items-start justify-between gap-3">
-                    <div className="space-y-1.5">
-                      <div className="flex items-center gap-2 flex-wrap">
-                        <span className="text-xs font-mono font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">
-                          {p.orden}
-                        </span>
-                        {p.destacado && (
-                          <span className="text-xs font-mono font-semibold text-primary bg-primary/10 px-2 py-0.5 rounded-full">
-                            Más solicitado
-                          </span>
-                        )}
-                      </div>
-                      <h3 className="font-heading text-lg font-bold text-foreground">
-                        {p.nombre}
-                      </h3>
-                    </div>
-                  </div>
-
-                  {/* Tagline — dolor del cliente */}
-                  <p className="text-xs text-muted-foreground font-body italic leading-relaxed border-l-2 border-primary/30 pl-3">
-                    {p.tagline}
-                  </p>
-
-                  {/* Promesa */}
-                  <p className="text-sm text-foreground font-body leading-relaxed">
-                    {p.promesa}
-                  </p>
-
-                  {/* Para quién */}
-                  <p className="text-xs text-muted-foreground font-body leading-relaxed">
-                    <span className="font-medium text-foreground">Para:</span>{" "}
-                    {p.para}
-                  </p>
-
-                  {/* CTA */}
-                  <div className="pt-3 mt-auto border-t border-muted">
-                    <TrackedLink
-                      href={p.href}
-                      ctaName={p.ctaLabel}
-                      location={`servicios_${p.slug}`}
-                      className="inline-flex items-center gap-1.5 px-3 py-2 border border-primary text-primary rounded-md font-medium font-body text-xs hover:bg-primary hover:text-primary-foreground transition-colors"
-                    >
-                      {p.ctaLabel} →
-                    </TrackedLink>
-                  </div>
-                </div>
-              </MotionSection>
-            ))}
-          </div>
-        </MotionSection>
-
-        {/* CTA base de sección */}
-        <MotionSection delay={0.15} className="mt-12 pt-8 border-t border-muted">
-          <div className="text-center max-w-xl mx-auto space-y-4">
-            <p className="text-sm text-muted-foreground font-body italic">
-              ¿No sabes cuál te calza? El diagnóstico inicial de 30 minutos es
-              gratuito. Lo definimos ahí, sin compromiso.
+        <div className="grid lg:grid-cols-[1fr_1.6fr] gap-10 lg:gap-14">
+          <MotionSection className="space-y-5 lg:sticky lg:top-28 self-start">
+            <p className="text-xs font-mono font-semibold text-primary uppercase tracking-widest">Servicios</p>
+            <h2 className="font-heading text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-foreground">
+              Precios claros, desde el primer paso.
+            </h2>
+            <p className="text-base text-muted-foreground font-body leading-relaxed">
+              Cada proyecto se evalúa en particular y se cierra con precio fijo. Estos son valores de
+              referencia para partir, netos, más IVA.
             </p>
-            <TrackedLink
-              href="/#cta-diagnostico"
-              ctaName="Agendar diagnóstico gratuito"
-              location="servicios_footer"
-              className="inline-flex items-center gap-2 px-5 py-3 bg-primary text-primary-foreground rounded-md font-semibold font-body text-sm hover:bg-primary/90 transition-colors"
+            <p className="rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-body text-foreground">
+              <strong>Precio de lanzamiento</strong> para los primeros {CUPOS_LANZAMIENTO} proyectos, hasta el{" "}
+              {FIN_LANZAMIENTO}. El caso puede quedar confidencial.
+            </p>
+            <OpenModalButton
+              location="servicios"
+              className="inline-flex items-center justify-center px-5 py-3 bg-primary text-primary-foreground rounded-md font-semibold font-body text-sm hover:bg-primary/90 transition-colors"
             >
-              Agendar diagnóstico gratuito →
-            </TrackedLink>
-          </div>
-        </MotionSection>
+              Conversemos 30 minutos →
+            </OpenModalButton>
+          </MotionSection>
+
+          <MotionSection delay={0.05}>
+            <ul className="divide-y divide-muted rounded-2xl border border-muted bg-white">
+              {PUERTAS_PORTADA.map((s, i) => {
+                const Icon = ICONOS[s.icono] ?? Sigma;
+                return (
+                  <li key={s.nombre} className="flex items-center gap-4 p-4 sm:p-5">
+                    <span
+                      className={`w-11 h-11 shrink-0 rounded-xl flex items-center justify-center ${
+                        i === 0 ? "bg-primary text-white" : "bg-primary/10 text-primary"
+                      }`}
+                    >
+                      <Icon className="w-5 h-5" aria-hidden />
+                    </span>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-heading font-bold text-foreground leading-snug">{s.nombre}</p>
+                      <p className="text-sm text-muted-foreground font-body">{s.corto}</p>
+                    </div>
+                    <div className="text-right shrink-0 font-body">
+                      <p className="text-[10px] uppercase tracking-wide text-muted-foreground">desde</p>
+                      <p className="font-semibold text-primary whitespace-nowrap">{s.desde}</p>
+                      <p className="text-[11px] text-muted-foreground whitespace-nowrap">{s.plazo}</p>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </MotionSection>
+        </div>
       </div>
     </section>
   );

@@ -3,10 +3,10 @@ import MotionSection from "@/components/ui/MotionSection";
 import { Shield, BarChart3, Briefcase, Users, CheckCircle } from "lucide-react";
 
 const capacidades = [
-  { icon: Shield, label: "Metodología Lean Six Sigma", sub: "Mejora continua comprobada" },
-  { icon: BarChart3, label: "Decisiones con datos", sub: "Data science aplicada a operaciones" },
-  { icon: Briefcase, label: "8+ años en operaciones", sub: "Plantas, puertos, distribución" },
-  { icon: Users, label: "Transferencia real", sub: "Tu equipo aprende, no dependes de nosotros" },
+  { icon: Shield, label: "Lean Six Sigma Green Belt", sub: "Procesos, desperdicios y cuellos de botella" },
+  { icon: BarChart3, label: "Modelos y datos", sub: "Optimización, simulación y data science" },
+  { icon: Briefcase, label: "Operación real", sub: "Puertos y EDI, acuicultura, minería, agro" },
+  { icon: Users, label: "IA empresarial", sub: "Power Platform, Copilot Studio, agentes" },
 ];
 
 export default function CredencialesSection() {
@@ -33,7 +33,7 @@ export default function CredencialesSection() {
                   <div className="mb-4">
                     <p className="font-heading font-bold text-xl text-foreground">Diego López</p>
                     <p className="text-sm text-muted-foreground mt-0.5">
-                      Fundador · Ing. Civil Industrial + Diplomado en Data Science
+                      Fundador · Ing. Civil Industrial + Diplomado en Big Data y Data Science (PUC)
                     </p>
                   </div>
 
@@ -67,33 +67,31 @@ export default function CredencialesSection() {
           <MotionSection delay={0.1}>
             <div className="space-y-6">
               <h2 className="font-heading text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-foreground">
-                Hemos estado del otro lado
+                Ingeniería que ya estuvo en la operación
               </h2>
               <div className="space-y-4 text-muted-foreground font-body text-base leading-relaxed">
                 <p>
-                  Antes de consultar, operamos. 8 años en plantas de producción,
-                  puertos, centros de distribución. Sabemos cómo se siente cuando
-                  alguien de afuera llega con teorías que no funcionan en la
-                  realidad.
+                  Diego López lideró el área funcional de un sistema portuario de comunidad con
+                  mensajería EDI para los puertos de Valparaíso y San Antonio, trabajó en
+                  operaciones portuarias, acuicultura y minería, y fue cofundador de una empresa de
+                  bots de WhatsApp.
                 </p>
                 <p>
-                  Por eso 0kbot no hace teorías. Hacemos que el lunes sea más
-                  fácil.
+                  Como consultor senior de IA diseñó de punta a punta una aplicación de gestión de
+                  seguridad laboral para una minera grande —documento técnico-funcional, historias
+                  de usuario, maquetas, modelo de datos y hoja de ruta— y trabajó en la planificación
+                  de programas comerciales de agroexportación.
                 </p>
                 <p>
-                  No somos la consultora que te vende IA porque está de moda. Somos
-                  los que te dicen{" "}
-                  <em className="text-foreground">
-                    &ldquo;esto no necesita código, necesita orden&rdquo;
-                  </em>{" "}
-                  cuando es verdad.
+                  Hoy dirige una fábrica propia de agentes de IA que se revisan entre ellos, para
+                  entregar en semanas lo que antes tomaba meses, sin perder el control humano.
                 </p>
               </div>
 
               {/* Proof points */}
               <div className="space-y-2.5 pt-2">
                 {[
-                  "Diagnóstico honesto antes de cualquier propuesta",
+                  "Te decimos cuándo no conviene automatizar ni construir",
                   "Sin vender tecnología que no necesitas",
                   "Indicadores definidos antes de empezar y medidos al cierre",
                 ].map((point) => (
@@ -107,9 +105,8 @@ export default function CredencialesSection() {
               <p
                 className="text-sm text-muted-foreground font-body border-l-4 border-primary pl-4 italic"
               >
-                Si llegaste hasta aquí, probablemente sospechas que algo está
-                más roto de lo que admites. Tienes razón. Agendemos 30 minutos
-                y te confirmamos dónde.
+                Sin casos inventados: 0kbot está partiendo. Lo que mostramos son
+                demos con datos de ejemplo y la trayectoria real de quien hace el trabajo.
               </p>
 
               <div className="pt-6 mt-2 border-t border-muted">

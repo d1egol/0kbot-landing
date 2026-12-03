@@ -78,6 +78,7 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
     }
 
     setSubmitting(true);
+    let saved = false;
 
     // Intentar guardar el lead antes de redirigir (timeout 10s para no bloquear
     // al usuario). Con los emails movidos a after() en el server, la respuesta
@@ -101,6 +102,7 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
         signal: controller.signal,
       });
       clearTimeout(timeout);
+      saved = res.ok;
       if (!res.ok) {
         console.warn("[ContactModal] /api/leads respondió", res.status);
         trackLeadSaveFailed("modal", "server_error");
@@ -114,7 +116,9 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
       trackLeadSaveFailed("modal", reason);
     }
 
-    trackLeadCapture("modal");
+    // Solo cuenta como lead si quedó guardado (en la base o en el correo de
+    // respaldo). La agenda se abre igual: reservar también deja los datos.
+    if (saved) trackLeadCapture("modal");
 
     // Redirect to Calendly with prefilled data
     const params = new URLSearchParams({
@@ -143,14 +147,14 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
         onClick={onClose}
       />
 
-      <div className="relative bg-white rounded-lg shadow-metric w-full max-w-md">
+      <div className="relative bg-white rounded-lg shadow-metric w-full max-w-md max-h-[90vh] overflow-y-auto">
         <div className="flex items-start justify-between p-6 pb-4 border-b border-muted">
           <div>
             <h2
               id="modal-title"
               className="font-display text-xl font-bold text-foreground"
             >
-              Agenda tu diagnóstico gratis
+              Agenda 30 minutos
             </h2>
             <p className="text-sm text-muted-foreground font-sans mt-1">
               Datos mínimos para reservar. Empresa y tamaño son opcionales — nos ayudan a preparar mejor la llamada.
@@ -158,7 +162,7 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
           </div>
           <button
             onClick={onClose}
-            className="text-muted-foreground hover:text-foreground transition-colors ml-4 mt-0.5"
+            className="text-muted-foreground hover:text-foreground transition-colors ml-2 -mt-1 -mr-2 p-2 rounded-md"
             aria-label="Cerrar"
           >
             <X size={20} />
@@ -168,10 +172,14 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
         <div className="p-6">
           <form onSubmit={handleSubmit} noValidate className="space-y-4">
             <div>
-              <label className="block text-sm font-medium text-foreground mb-1.5 font-sans">
+              <label htmlFor="cm-nombre" className="block text-sm font-medium text-foreground mb-1.5 font-sans">
                 Nombre completo <span className="text-destructive">*</span>
               </label>
               <input
+                id="cm-nombre"
+                autoComplete="name"
+                aria-invalid={Boolean(errors.nombre)}
+                aria-describedby={errors.nombre ? "cm-nombre-error" : undefined}
                 type="text"
                 value={nombre}
                 onChange={(e) => {
@@ -183,17 +191,21 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
                 disabled={submitting}
               />
               {errors.nombre && (
-                <p className="text-xs text-destructive mt-1 font-sans">
+                <p id="cm-nombre-error" className="text-xs text-destructive mt-1 font-sans">
                   {errors.nombre}
                 </p>
               )}
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-foreground mb-1.5 font-sans">
+              <label htmlFor="cm-email" className="block text-sm font-medium text-foreground mb-1.5 font-sans">
                 Email <span className="text-destructive">*</span>
               </label>
               <input
+                id="cm-email"
+                autoComplete="email"
+                aria-invalid={Boolean(errors.email)}
+                aria-describedby={errors.email ? "cm-email-error" : undefined}
                 type="email"
                 value={email}
                 onChange={(e) => {
@@ -205,7 +217,7 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
                 disabled={submitting}
               />
               {errors.email && (
-                <p className="text-xs text-destructive mt-1 font-sans">
+                <p id="cm-email-error" className="text-xs text-destructive mt-1 font-sans">
                   {errors.email}
                 </p>
               )}

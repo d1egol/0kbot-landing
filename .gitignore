@@ -55,3 +55,7 @@ graphify-out/
 
 # Screenshots efímeros de auditorías UX (no versionar)
 .audit-shots/
+
+# WebAssembly de HiGHS (se copia en prebuild/predev)
+public/demos/highs.wasm
+public/demos/highs.js

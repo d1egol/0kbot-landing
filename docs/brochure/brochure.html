@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>0kbot · Ingeniería de sistemas con IA</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+@page { size: A4; margin: 0; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+:root { --navy:#1E40AF; --glow:#93C5FD; --ink:#0A0A0A; --gray:#525252; --line:#E5E2DB; --bg:#FAFAF7; }
+body { font-family: Inter, system-ui, sans-serif; color: var(--ink); font-size: 9.6pt; line-height: 1.45; }
+.page { width: 210mm; height: 297mm; padding: 13mm 15mm 12mm; position: relative; overflow: hidden; page-break-after: always; background: var(--bg); }
+.page:last-child { page-break-after: auto; }
+.top { display:flex; justify-content:space-between; align-items:center; font-size:8pt; color:var(--gray); margin-bottom:6mm; }
+.brand { font-family:'Roboto Slab',serif; font-weight:800; font-size:15pt; color:var(--ink); letter-spacing:-.3px; }
+.brand b { color:var(--navy); }
+.eyebrow { font-family:'JetBrains Mono',monospace; font-size:7.5pt; letter-spacing:.12em; text-transform:uppercase; color:var(--navy); }
+h1 { font-family:'Roboto Slab',serif; font-size:26pt; line-height:1.07; margin:2mm 0 3mm; }
+h1 em { color:var(--navy); font-style:normal; }
+h2 { font-family:'Roboto Slab',serif; font-size:14pt; margin:0 0 3mm; }
+.lead { font-size:10.5pt; color:var(--gray); max-width:170mm; }
+.hero { width:100%; height:104mm; object-fit:contain; mix-blend-mode:multiply; margin:3mm 0 4mm; }
+.sol { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; }
+.sol div { background:#fff; border:1px solid var(--line); border-radius:3mm; padding:3mm 3.5mm; }
+.sol s { display:block; color:#8a8a8a; font-size:7.8pt; text-decoration-color:#bbb; margin-bottom:1mm; }
+.sol b { font-family:'Roboto Slab',serif; font-size:10pt; line-height:1.25; }
+.rub { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin-bottom:6mm; }
+.rub div { background:#fff; border:1px solid var(--line); border-radius:3mm; overflow:hidden; }
+.rub img { width:100%; height:30mm; object-fit:contain; background:var(--bg); mix-blend-mode:multiply; display:block; }
+.rub p { font-family:'Roboto Slab',serif; font-weight:700; font-size:9.5pt; padding:2mm 3mm 2.5mm; }
+.pasos { display:grid; grid-template-columns:repeat(3,1fr); gap:3mm; margin-bottom:6mm; }
+.pasos div { background:#fff; border:1px solid var(--line); border-radius:3mm; padding:3.5mm; }
+.pasos span { display:inline-block; width:6mm; height:6mm; border-radius:50%; background:var(--navy); color:#fff; font-size:8pt; font-weight:700; text-align:center; line-height:6mm; margin-bottom:1.5mm; }
+.pasos b { display:block; font-family:'Roboto Slab',serif; font-size:10.5pt; }
+.pasos p { color:var(--gray); font-size:8.5pt; }
+table { width:100%; border-collapse:collapse; font-size:8.6pt; background:#fff; border:1px solid var(--line); margin-bottom:2mm; }
+td { border-top:1px solid var(--line); padding:2mm 3mm; color:var(--gray); }
+tr:first-child td { border-top:none; }
+td b { color:var(--ink); }
+td.p { text-align:right; white-space:nowrap; color:var(--navy); font-weight:700; }
+.note { font-size:7.8pt; color:var(--gray); margin-bottom:5mm; }
+.contact { background:var(--navy); color:#fff; border-radius:3mm; padding:5mm 6mm; display:grid; grid-template-columns:1.3fr 1fr; gap:6mm; align-items:center; }
+.contact .big { font-family:'Roboto Slab',serif; font-size:14pt; font-weight:700; margin-bottom:1.5mm; }
+.contact p { color:#DBEAFE; font-size:9pt; }
+.contact .ch { font-size:10pt; line-height:1.8; }
+.contact .ch b { color:var(--glow); font-weight:600; }
+.foot { position:absolute; left:15mm; right:15mm; bottom:7mm; font-size:7.2pt; color:#8a8a8a; display:flex; justify-content:space-between; }
+</style>
+</head>
+<body>
+
+<!-- ===================== PÁGINA 1 ===================== -->
+<section class="page">
+  <div class="top"><div class="brand">0k<b>bot</b></div><div>Ingeniería de sistemas con IA · 0kbot.com</div></div>
+  <div class="eyebrow">Soluciones a medida para empresas que operan</div>
+  <h1>Entiende tu operación.<br>Automatiza lo repetitivo.<br><em>Decide con mejores datos.</em></h1>
+  <p class="lead">Ordenamos la información de tu empresa, automatizamos lo que hoy se hace a mano y te ayudamos a decidir mejor. Primero sentamos las bases; después construimos encima lo que tu operación necesita.</p>
+
+  <img class="hero" src="img/hero.jpg" alt="">
+
+  <h2>Qué solucionamos</h2>
+  <div class="sol">
+    <div><s>La información está repartida en planillas y correos</s><b>Una sola base, ordenada y al día</b></div>
+    <div><s>Alguien arma los reportes a mano cada semana</s><b>Tableros que se actualizan solos</b></div>
+    <div><s>Tareas repetidas que se comen el día</s><b>Procesos que avanzan solos, con tu visto bueno</b></div>
+    <div><s>Turnos y planificación hechos al ojo</s><b>Planes que cuadran demanda y costo</b></div>
+    <div><s>Mensajes y pedidos que nadie alcanza a responder</s><b>Atención y agenda que funcionan 24/7</b></div>
+    <div><s>Sistemas que no se hablan entre sí</s><b>Ventas, bodega, terreno y finanzas conectados</b></div>
+  </div>
+
+  <div class="foot"><span>0KBOT CONSULTING SPA · RUT 78.389.758-K · Santiago, Chile</span><span>1 / 2</span></div>
+</section>
+
+<!-- ===================== PÁGINA 2 ===================== -->
+<section class="page">
+  <div class="top"><div class="brand">0k<b>bot</b></div><div>Para cada rubro · cómo trabajamos · contacto</div></div>
+
+  <h2>Cada empresa es distinta. La solución también.</h2>
+  <div class="rub">
+    <div><img src="img/logistica.jpg" alt=""><p>Logística y puertos</p></div>
+    <div><img src="img/agro.jpg" alt=""><p>Agroindustria y packing</p></div>
+    <div><img src="img/acuicultura.jpg" alt=""><p>Acuicultura</p></div>
+    <div><img src="img/mineria.jpg" alt=""><p>Minería e industria</p></div>
+    <div><img src="img/comercio.jpg" alt=""><p>Comercio y retail</p></div>
+    <div><img src="img/servicios.jpg" alt=""><p>Servicios y salud</p></div>
+  </div>
+
+  <h2>Cómo trabajamos</h2>
+  <div class="pasos">
+    <div><span>1</span><b>Conversamos</b><p>30 minutos para entender tu operación. Sin costo.</p></div>
+    <div><span>2</span><b>Diseñamos a tu medida</b><p>Solución, plazo y precio cerrado. Tú decides.</p></div>
+    <div><span>3</span><b>Lo dejamos andando</b><p>Construimos, probamos con tu equipo y es tuyo.</p></div>
+  </div>
+
+  <h2>Servicios</h2>
+  <table>
+    <tr><td><b>Diagnóstico de tu operación</b> · qué mejorar primero</td><td class="p">desde $290.000</td></tr>
+    <tr><td><b>Diseño de solución a medida</b> · el plano completo, listo para construir</td><td class="p">desde 20 UF</td></tr>
+    <tr><td><b>Automatización de un proceso</b> · bot de WhatsApp, flujos o tableros</td><td class="p">desde $390.000</td></tr>
+    <tr><td><b>Planificación y optimización</b> · turnos, rutas o producción</td><td class="p">desde 30 UF</td></tr>
+    <tr><td><b>Simulación de tu proceso</b> · prueba cambios antes de hacerlos</td><td class="p">desde 55 UF</td></tr>
+  </table>
+  <p class="note">Valores netos más IVA, precio de lanzamiento (5 cupos hasta el 31 de enero de 2027). Cada proyecto se evalúa en particular.<br><b style="color:#0A0A0A">IA que usamos:</b> Claude, ChatGPT, Gemini, Grok, Microsoft Copilot y modelos locales en tus equipos cuando los datos son sensibles.</p>
+
+  <div class="contact">
+    <div>
+      <div class="big">Conversemos 30 minutos sobre tu operación</div>
+      <p>Cuéntanos qué te está costando horas. Si no vemos algo que valga la pena, te lo decimos directo.</p>
+    </div>
+    <div class="ch">
+      <b>WhatsApp</b> +56 9 9872 7835<br>
+      <b>Correo</b> hola@0kbot.com<br>
+      <b>Web</b> 0kbot.com
+    </div>
+  </div>
+
+  <div class="foot"><span>0KBOT CONSULTING SPA · RUT 78.389.758-K · Santiago, Chile</span><span>2 / 2</span></div>
+</section>
+</body>
+</html>

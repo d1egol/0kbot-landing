@@ -2,15 +2,16 @@
 
 ## ¿Qué es este proyecto?
 
-Landing page generalista de **0kbot** — consultora automatizada de mejora de procesos y automatización para pymes chilenas (vertical principal de la home), con **vertical especializada en ciberseguridad y cumplimiento normativo** que vive en el subdominio `seguridad.0kbot.com` (repo `0kbot-seguridad`). El objetivo de cada decisión de código es maximizar conversiones (leads → diagnósticos → clientes) y derivar al subdominio a los visitantes de sectores regulados.
+Sitio de **0kbot · Ingeniería de sistemas con IA** (0KBOT CONSULTING SPA). Desde el 3-dic-2026 (encargo #575 del director, aprobado por Diego) la home vende tres pasos: **entender** (análisis de sistemas y diseño de solución a medida), **automatizar** (flujos con IA y revisión humana) y **optimizar y simular** (modelos con función objetivo y restricciones, gemelo de proceso). Método: «La IA redacta. La matemática decide. El código verifica.»
 
-**Foco home `0kbot.com`:** Mejora de procesos + automatización para pymes 20-150 personas, metodología Lean en 12 semanas.
-**Vertical seguridad `seguridad.0kbot.com`:** Diagnósticos de seguridad accionables. Centinela (motor regulatorio que mapea NIST CSF ↔ Ley 21.663/21.719/ANCI) es uno de los productos que se venden ahí, no la propuesta de la home.
-**Fundador:** Diego López — Ing. Civil Industrial + Diplomado en Big Data y Data Science (PUC).
-**Audiencia home generalista:** Pymes operativas de 20-150 personas en Chile (distribución, manufactura, retail, servicios, salud, gastronomía, etc.).
-**Audiencia vertical seguridad:** OIVs designadas por ANCI, sectores regulados (Ley 21.663/21.719), proveedores de grandes empresas con exigencias contractuales de cumplimiento.
+**Catálogo:** `src/lib/servicios.ts` es la única fuente de precios (lista y lanzamiento, + IVA, 5 cupos hasta el 31-ene-2027). El brochure (`docs/brochure/brochure.html` → `public/0kbot-brochure.pdf`) y `public/llms.txt` repiten esos precios: si cambian, actualizar los tres.
+**Demo:** `/demos/turnos` resuelve un modelo de programación lineal entera con HiGHS (WebAssembly) en el navegador; el modelo está en `src/lib/demos/turnos.ts` con pruebas. `scripts/copy-highs-wasm.mjs` copia el wasm a `public/demos/` en `predev` y `prebuild` (está en `.gitignore`).
+**Contacto:** `AGENDA_URL` (hoy apunta a Calendly; pendiente cambiar a la página de citas de Google Calendar de hola@0kbot.com), `WHATSAPP_URL` (número personal de Diego, decisión del 3-dic) y `CONTACT_EMAIL`, todos en `constants.ts`.
+**Fundador:** Diego López — Ing. Civil Industrial + Diplomado en Big Data y Data Science (PUC) + Lean Six Sigma Green Belt.
+**Imágenes:** `public/hero/ecosistema-integrado.webp` (hero) y `public/hero/antes-y-despues.webp` (sección de bases) se generaron con GPT Image vía Codex el 3-dic-2026; originales y prompts en `C:\tmp\otros\2026-12-03-0kbot-2027\imagenes\`. No llevan texto: los rótulos van en HTML.
+**La vertical de seguridad (`seguridad.0kbot.com`) está pausada** y sin puentes desde esta home (Ola 0, 3-dic-2026).
 
-> Este repo es el funnel de intake generalista (landing + form → Supabase leads). El motor regulatorio Centinela, SKUs y modelo de negocio de la vertical seguridad están en `0kbot-seguridad/`. La sección `VerticalesSection` de la home + el panel post-completion del `DiagnosticoWizard` (cuando el sector es regulado) son los puentes hacia el subdominio.
+> Lo que sigue más abajo sobre «mejora de procesos para pymes en 12 semanas», el hero «No vendemos IA» y el orden de secciones es **histórico** (rediseño v2 de abril-2026). Manda lo de arriba.
 
 ---
 
@@ -86,11 +87,11 @@ Nunca importar directamente de `@supabase/supabase-js` en API routes.
 1. Rate limit (`checkRateLimit`) → return 429 si `!allowed`
 2. Parse JSON → return 400 si falla
 3. Validar con Zod `safeParse` → return 422 si `!success`
-4. Insert Supabase → return 500 si `dbError` (no continuar si falla)
+4. Insert Supabase → si falla, en `/api/leads` se manda el aviso a hola@ como respaldo (200 con `leadSaved:false, notified:true`); si también falla el correo, 500. Las otras rutas siguen devolviendo 500 (override documentado el 3-dic-2026: el lead no debe perderse).
 5. Emails con `Promise.allSettled` (no bloquean la respuesta)
 
-### Fonts — self-hosteadas via next/font/google
-No agregar `@import` de Google Fonts en CSS. Todos los fonts se cargan en `layout.tsx` con `next/font/google`.
+### Fonts — locales con next/font/local (desde el 3-dic-2026)
+Los woff2 variables (latin) están en `src/app/fonts/` y se cargan en `layout.tsx` con `next/font/local`. No volver a `next/font/google`: su descarga en el build falló varias veces y tumbó la CI y un despliegue. No agregar `@import` de Google Fonts en CSS.
 
 ### Blog — featured posts
 `regularPosts` filtra por slug, no por el flag `featured`:
@@ -238,14 +239,14 @@ Monocromo + 1 acento. Paleta aplicada en branch `refresh/brand-v1-1`.
 
 - No agregar `recharts` u otras dependencias sin justificación (fue eliminada)
 - No crear funciones `getAdminClient()` locales en API routes
-- No retornar 200 cuando un insert de Supabase falla (`dbError` truthy → 500)
+- No retornar 200 cuando un insert de Supabase falla, salvo `/api/leads` con correo de respaldo confirmado (ver patrón de API routes)
 - No usar `allPosts.filter((p) => !p.featured)` en blog — usar filtro por slug
 - No hardcodear la URL de Calendly ni el email de contacto fuera de `constants.ts`
-- No agregar `@import` de Google Fonts en CSS
+- No agregar `@import` de Google Fonts en CSS ni volver a `next/font/google`
 - No saltarse `npm run lint` antes de dar trabajo por terminado
 - **No duplicar copy de casos**: los escenarios por industria viven en `src/lib/casos.ts` como única fuente de verdad. La homepage (`CasosSection.tsx`) consume de ahí y mantiene sólo `uiMeta` (iconos, colores, métrica destacada) por `slug`. Nunca reintroducir copy inline ahí.
 - **No confiar en `npm run build` local en Windows**: `@vercel/og` falla al resolver paths de fonts con `fileURLToPath` (prerender error en rutas `/blog/[slug]/opengraph-image`). El CI en Linux sí pasa y Vercel deploya bien. Verificar con `npm run lint` local + CI de GitHub, no con build local.
-- **No commitear sin `eol=lf` en `.gitattributes`**: repo Windows con `autocrlf=true` rompe SRI integrity hash en producción Vercel/Linux (los assets se sirven con CRLF en local pero LF en build remoto, y el hash inline no matchea). Si trabajás con SRI, computar hashes desde el blob git (`git hash-object` + lectura de blob), no desde el archivo en disco.
+- **No commitear sin `eol=lf` en `.gitattributes`**: repo Windows con `autocrlf=true` rompe SRI integrity hash en producción Vercel/Linux (los assets se sirven con CRLF en local pero LF en build remoto, y el hash inline no matchea). Si trabajas con SRI, computar hashes desde el blob git (`git hash-object` + lectura de blob), no desde el archivo en disco.
 - **No duplicar la lógica del ROI estimator**: `ROIEstimatorSection.tsx` es la versión simple embebida en home (3 inputs, costo mensual+anual). `src/app/calculadora-roi/CalculadoraROI.tsx` es la versión completa (5 inputs, ROI 12m + payback + inversión). La sección embebida linkea a la página completa al final — no convertir el embebido en duplicado de la calculadora.
 
 ---

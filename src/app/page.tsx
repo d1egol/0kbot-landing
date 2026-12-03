@@ -1,32 +1,30 @@
 import type { Metadata } from "next";
 import HeroSection from "@/components/home/HeroSection";
-import PainPointsSection from "@/components/home/PainPointsSection";
-import MetodoSection from "@/components/home/MetodoSection";
+import DemoPreviewSection from "@/components/home/DemoPreviewSection";
+import SolucionesSection from "@/components/home/SolucionesSection";
+import AntesDespuesSection from "@/components/home/AntesDespuesSection";
+import RubrosSection from "@/components/home/RubrosSection";
+import AbanicoSection from "@/components/home/AbanicoSection";
 import ServiciosSection from "@/components/home/ServiciosSection";
-import ROIEstimatorSection from "@/components/home/ROIEstimatorSection";
-import NoSomosSoftwareSection from "@/components/home/NoSomosSoftwareSection";
-import CasosSection from "@/components/home/CasosSection";
-import CredencialesSection from "@/components/home/CredencialesSection";
+import GarantiasSection from "@/components/home/GarantiasSection";
+import ComoTrabajamosSection from "@/components/home/ComoTrabajamosSection";
 import FAQSection from "@/components/home/FAQSection";
-import DiagnosticoSection from "@/components/home/DiagnosticoSection";
-import AgentesSection from "@/components/home/AgentesSection";
 import CTAFinalSection from "@/components/home/CTAFinalSection";
-import { BlogPreviewSection } from "@/components/home/BlogPreviewSection";
 import FloatingCTA from "@/components/ui/FloatingCTA";
+import { FAQ_HOME } from "@/lib/faq-home";
+import { SERVICIOS } from "@/lib/servicios";
+
+const TITULO = "0kbot — Ingeniería de sistemas con IA: automatización y optimización en Chile";
+const DESCRIPCION =
+  "Ordenamos la información de tu empresa, automatizamos lo que hoy se hace a mano y te ayudamos a decidir mejor. Soluciones a medida para cada rubro, con precio cerrado.";
 
 export const metadata: Metadata = {
-  title: {
-    absolute:
-      "0kbot — Mejora de Procesos y Automatización para Pymes Chile",
-  },
-  description:
-    "Mejora de procesos y automatización para pymes chilenas con metodología Lean. También vertical especializada en ciberseguridad y cumplimiento normativo. Diagnóstico gratuito.",
+  title: { absolute: TITULO },
+  description: DESCRIPCION,
   alternates: { canonical: "https://0kbot.com" },
   openGraph: {
-    title:
-      "0kbot — Consultoría en Mejora de Procesos y Automatización para Pymes Chile",
-    description:
-      "Detectamos dónde se va tu tiempo y tu plata, y lo arreglamos con cambios concretos. También vertical especializada en ciberseguridad y cumplimiento normativo.",
+    title: TITULO,
+    description: DESCRIPCION,
     url: "https://0kbot.com",
     siteName: "0kbot",
     locale: "es_CL",
@@ -34,87 +32,54 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title:
-      "0kbot — Mejora de Procesos y Automatización para Pymes Chile",
-    description:
-      "Detectamos dónde se va tu tiempo y tu plata, y lo arreglamos con cambios concretos. Resultados medibles en 12 semanas.",
+    title: TITULO,
+    description: DESCRIPCION,
   },
 };
 
 const faqJsonLd = {
   "@context": "https://schema.org",
   "@type": "FAQPage",
-  mainEntity: [
-    {
-      "@type": "Question",
-      name: "¿Me van a querer vender un software caro?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. Muchas veces el problema no es el software, sino el proceso. Si se resuelve con orden, estandarización o una herramienta simple, esa será la recomendación.",
-      },
+  mainEntity: FAQ_HOME.map((p) => ({
+    "@type": "Question",
+    name: p.pregunta,
+    acceptedAnswer: { "@type": "Answer", text: p.respuesta },
+  })),
+};
+
+const serviciosJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "Servicios de 0kbot",
+  itemListElement: SERVICIOS.map((s, i) => ({
+    "@type": "ListItem",
+    position: i + 1,
+    item: {
+      "@type": "Service",
+      name: s.nombre,
+      description: s.queTeLlevas,
+      provider: { "@id": "https://0kbot.com/#business" },
+      areaServed: "CL",
+      url: `https://0kbot.com/#servicio-${s.slug}`,
     },
-    {
-      "@type": "Question",
-      name: "¿Cuánto cuesta un proyecto de mejora de procesos?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "El diagnóstico inicial es gratuito y dura 30 minutos. Para servicios acotados con precio fijo, los rangos parten desde 10 UF y suben según alcance — mapeo de procesos, auditoría de herramientas, plan de acción priorizado, entre otros. Cuando el problema es más grande, lo cotizamos al cierre del diagnóstico inicial. Si no vemos retorno claro, te lo decimos directo y no avanzamos.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "¿Tengo que parar mi operación para esto?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "No. El análisis y la implementación se diseñan para convivir con la operación, no para frenarla.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "¿Y si el problema es mi gente, no los procesos?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "En la mayoría de los casos, el problema no parte por las personas, sino por procesos mal diseñados, información dispersa y roles poco claros.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "¿Usan IA en la consultoría de procesos?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Sí, pero solo cuando ayuda de verdad. No se implementa IA por moda, sino cuando reduce trabajo manual, errores o tiempos de respuesta.",
-      },
-    },
-    {
-      "@type": "Question",
-      name: "¿Cuánto se demoran en verse resultados de la mejora de procesos?",
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: "Muchas mejoras muestran impacto en las primeras semanas, sobre todo cuando el cuello de botella está claro. El programa completo dura 12 semanas.",
-      },
-    },
-  ],
+  })),
 };
 
 export default function HomePage() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviciosJsonLd) }} />
       <HeroSection />
-      <PainPointsSection />
-      <MetodoSection />
+      <SolucionesSection />
+      <AntesDespuesSection />
+      <AbanicoSection />
+      <RubrosSection />
+      <ComoTrabajamosSection />
       <ServiciosSection />
-      <ROIEstimatorSection />
-      <NoSomosSoftwareSection />
-      <AgentesSection />
-      <CasosSection />
-      <CredencialesSection />
+      <GarantiasSection />
+      <DemoPreviewSection />
       <FAQSection />
-      <DiagnosticoSection />
-      <BlogPreviewSection />
       <CTAFinalSection />
       <FloatingCTA />
     </>

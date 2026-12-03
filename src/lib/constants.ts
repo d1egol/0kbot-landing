@@ -28,6 +28,20 @@ export type LeadEstado = (typeof LEAD_ESTADOS)[keyof typeof LEAD_ESTADOS];
 export const CALENDLY_URL =
   "https://calendly.com/hola-0kbot/diagnostico-gratuito-0kbot";
 
+// WhatsApp de Diego (decisión del 3-dic-2026: número personal para la red y el sitio)
+export const WHATSAPP_NUMBER = "56998727835";
+export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  "Hola, vi 0kbot.com y quiero conversar sobre un proceso de mi empresa."
+)}`;
+export const WHATSAPP_DISPLAY = "+56 9 9872 7835";
+
+// Agenda de 30 minutos. Pendiente: reemplazar por la página de citas de Google
+// Calendar de hola@0kbot.com cuando Diego la active (decisión del 3-dic-2026).
+export const AGENDA_URL = CALENDLY_URL;
+
+// Brochure descargable (PDF de 2 páginas)
+export const BROCHURE_URL = "/0kbot-brochure.pdf";
+
 // Contact email — single source of truth
 export const CONTACT_EMAIL = "hola@0kbot.com";
 
@@ -54,6 +68,10 @@ export const ANALYTICS_EVENTS = {
   CENTINELA_CTA_CLICK: "centinela_cta_click",
   CROSS_DOMAIN_REFERRAL: "cross_domain_referral",
   REGULATED_SECTOR_DETECTED: "regulated_sector_detected",
+  DEMO_OPEN: "demo_open",
+  DEMO_RUN: "demo_run",
+  WHATSAPP_CLICK: "whatsapp_click",
+  BROCHURE_DOWNLOAD: "brochure_download",
 } as const;
 
 // Enum canónico de tamaño de empresa — el valor que se persiste en Supabase

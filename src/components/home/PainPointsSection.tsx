@@ -63,9 +63,9 @@ const cards = [
 
 export default function PainPointsSection() {
   return (
-    <section id="problemas" className="bg-background py-20 lg:py-32">
+    <section id="problemas" className="bg-background py-16 lg:py-28">
       <div className="container-content">
-        <MotionSection className="text-center mb-14">
+        <MotionSection className="text-center mb-10 lg:mb-14">
           <h2 className="font-heading text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-foreground">
             El síndrome del héroe operativo
           </h2>
@@ -75,32 +75,32 @@ export default function PainPointsSection() {
           </p>
         </MotionSection>
 
-        <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-6">
           {cards.map((card, i) => {
             const Icon = card.Icon;
             return (
               <MotionSection key={card.titulo} delay={i * 0.06}>
-                <div className="relative bg-card border border-border rounded-xl p-6 shadow-card hover:shadow-card-hover hover:border-primary/40 transition-all h-full overflow-hidden">
-                  <div className="flex items-start gap-3 mb-4">
+                <div className="relative bg-card border border-border rounded-xl p-4 sm:p-6 shadow-card hover:shadow-card-hover hover:border-primary/40 transition-all h-full overflow-hidden">
+                  <div className="flex flex-col sm:flex-row items-start gap-2 sm:gap-3 mb-2 sm:mb-4">
                     <div className="flex items-center justify-center w-11 h-11 rounded-xl shrink-0 bg-primary/8 ring-1 ring-primary/15">
                       <Icon className="w-5 h-5 text-primary" />
                     </div>
-                    <h3 className="font-heading font-semibold text-base text-foreground pt-2">
+                    <h3 className="font-heading font-semibold text-sm sm:text-base text-foreground sm:pt-2">
                       {card.titulo}
                     </h3>
                   </div>
 
                   <div className="space-y-2.5">
-                    <p className="text-sm text-foreground font-body leading-relaxed">
+                    <p className="text-xs sm:text-sm text-muted-foreground sm:text-foreground font-body leading-relaxed">
                       {card.dolor}
                     </p>
-                    <p className="text-xs text-muted-foreground font-body leading-relaxed">
+                    <p className="hidden sm:block text-xs text-muted-foreground font-body leading-relaxed">
                       <span className="font-semibold text-foreground/70">
                         Costo oculto:
                       </span>{" "}
                       {card.costo}
                     </p>
-                    <p className="text-xs font-body leading-relaxed pt-1.5 border-t border-muted/60">
+                    <p className="hidden sm:block text-xs font-body leading-relaxed pt-1.5 border-t border-muted/60">
                       <span className="font-semibold text-primary">
                         0kbot:
                       </span>{" "}
