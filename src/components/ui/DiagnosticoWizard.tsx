@@ -3,10 +3,7 @@
 import { useState, useEffect, FormEvent } from "react";
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { Shield, ArrowUpRight } from "lucide-react";
 import {
-  trackCentinelaCtaClick,
-  trackCrossDomainReferral,
   trackDiagnosticoCompleted,
   trackDiagnosticoStep,
   trackLeadSaveFailed,
@@ -16,7 +13,6 @@ import {
   CALENDLY_URL,
   CONTACT_EMAIL,
   REGULATED_SECTORS,
-  SEGURIDAD_URL,
   SERVICIO_SLUGS,
   TAMANO_OPTIONS,
   type TamanoValue,
@@ -398,46 +394,6 @@ export default function DiagnosticoWizard() {
             </a>
           </p>
         </div>
-
-        {isRegulatedSector && (
-          <div className="mt-6 p-6 bg-foreground text-background rounded-lg border border-foreground/10">
-            <div className="flex items-start gap-3 mb-3">
-              <div className="flex items-center justify-center w-9 h-9 rounded-lg bg-accent-glow/15 border border-accent-glow/30 shrink-0">
-                <Shield className="w-4 h-4 text-accent-glow" aria-hidden="true" />
-              </div>
-              <div>
-                <p className="font-display font-semibold text-base leading-snug">
-                  Tu sector tiene exigencias regulatorias específicas
-                </p>
-                <p className="text-xs text-background/60 font-sans mt-0.5">
-                  {data.industria}
-                </p>
-              </div>
-            </div>
-            <p className="text-sm font-sans leading-relaxed text-background/85 mb-4">
-              Para empresas en {data.industria.toLowerCase()}, además del
-              diagnóstico operativo tenemos una vertical dedicada a
-              ciberseguridad y cumplimiento normativo.
-            </p>
-            <a
-              href={SEGURIDAD_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => {
-                trackCentinelaCtaClick("wizard_post_completion");
-                trackCrossDomainReferral(
-                  "seguridad.0kbot.com",
-                  "wizard_post_completion"
-                );
-              }}
-              className="inline-flex items-center gap-2 px-5 py-3 bg-accent-glow text-foreground rounded-md font-semibold font-sans text-sm hover:bg-accent-glow/90 transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent-glow"
-              aria-label="Ir a seguridad.0kbot.com — abre en nueva pestaña"
-            >
-              Solicitar diagnóstico de seguridad
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </a>
-          </div>
-        )}
       </div>
     );
   }

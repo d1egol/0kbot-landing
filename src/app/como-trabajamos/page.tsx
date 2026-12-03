@@ -113,7 +113,7 @@ const pasos = [
     title: "Medición y seguimiento",
     desc: "Verificamos que los cambios generen los resultados esperados. Ajustamos lo que haga falta. Mismo indicador, mismo período — la diferencia es tu ROI.",
     detail:
-      "Si no se ve resultado medible, no cobramos el último tramo. La mejora es continua, y seguimos acompañando para asegurar que todo funcione.",
+      "Dejamos documentado el resultado frente al punto de partida. La mejora es continua, y seguimos acompañando para asegurar que todo funcione.",
   },
 ];
 

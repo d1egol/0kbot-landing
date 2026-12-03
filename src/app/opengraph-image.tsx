@@ -166,7 +166,7 @@ export default function OgImage() {
               }}
             >
               <span style={{ fontSize: "13px", fontWeight: "700", color: "#1A1A1A", fontFamily: "sans-serif" }}>
-                Diagnóstico típico
+                Ejemplo ilustrativo
               </span>
               <span
                 style={{
@@ -180,7 +180,7 @@ export default function OgImage() {
                   fontFamily: "sans-serif",
                 }}
               >
-                12 semanas
+                No es un caso real
               </span>
             </div>
 
@@ -253,7 +253,7 @@ export default function OgImage() {
                 borderTop: "1px solid #F0EDE8",
               }}
             >
-              <span style={{ fontSize: "11px", color: "#999", fontFamily: "sans-serif" }}>Ahorro estimado</span>
+              <span style={{ fontSize: "11px", color: "#999", fontFamily: "sans-serif" }}>Ahorro objetivo del ejemplo</span>
               <span style={{ fontSize: "18px", fontWeight: "700", color: "#1E40AF", fontFamily: "sans-serif" }}>
                 ~14 hrs/sem
               </span>

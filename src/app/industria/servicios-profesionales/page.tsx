@@ -221,7 +221,7 @@ export default function ServiciosProfesionalesPage() {
                 { num: "01", title: "Diagnóstico (semanas 1–2)", desc: "Mapeamos ciclo comercial, operación de proyecto y cierre. Entrevistamos a socios y equipo." },
                 { num: "02", title: "Priorización (semanas 3–4)", desc: "Elegimos palanca de mayor impacto: suele ser time tracking + facturación o estructura de pipeline." },
                 { num: "03", title: "Implementación (semanas 5–10)", desc: "Configuramos herramientas, migramos data activa, armamos plantillas y capacitamos equipo." },
-                { num: "04", title: "Medición (semanas 11–12)", desc: "Medimos horas recuperadas, margen por proyecto y predictibilidad de pipeline. Sin ROI medible, no cobramos el último tramo." },
+                { num: "04", title: "Medición (semanas 11–12)", desc: "Medimos horas recuperadas, margen por proyecto y predictibilidad de pipeline." },
               ].map((step) => (
                 <div key={step.num} className="flex gap-4 items-start">
                   <span className="text-2xl font-heading font-bold text-primary/20 flex-shrink-0 w-8">

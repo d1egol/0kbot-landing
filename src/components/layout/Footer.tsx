@@ -18,7 +18,7 @@ const footerLinks = [
     links: [
       { label: "Sobre nosotros", href: "/nosotros" },
       { label: "Cómo trabajamos", href: "/como-trabajamos" },
-      { label: "Casos y resultados", href: "/casos" },
+      { label: "Escenarios y soluciones", href: "/casos" },
       { label: "Recursos", href: "/recursos" },
       { label: "Calculadora ROI", href: "/calculadora-roi" },
       { label: "Comparativas", href: "/comparar" },
@@ -132,7 +132,7 @@ export default function Footer() {
 
         <div className="mt-8 pt-8 border-t border-primary-foreground/10 flex flex-col sm:flex-row justify-between items-center gap-4">
           <p className="text-xs text-primary-foreground/70">
-            © {new Date().getFullYear()} 0kbot. Todos los derechos reservados.
+            © {new Date().getFullYear()} 0KBOT CONSULTING SPA (RUT 78.389.758-K). Todos los derechos reservados.
           </p>
           <div className="flex items-center gap-4">
             <Link href="/privacidad" className="text-xs text-primary-foreground/70 hover:text-primary-foreground transition-colors">

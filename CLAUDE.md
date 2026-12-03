@@ -6,7 +6,7 @@ Landing page generalista de **0kbot** — consultora automatizada de mejora de p
 
 **Foco home `0kbot.com`:** Mejora de procesos + automatización para pymes 20-150 personas, metodología Lean en 12 semanas.
 **Vertical seguridad `seguridad.0kbot.com`:** Diagnósticos de seguridad accionables. Centinela (motor regulatorio que mapea NIST CSF ↔ Ley 21.663/21.719/ANCI) es uno de los productos que se venden ahí, no la propuesta de la home.
-**Fundador:** Diego López — Ing. Civil Industrial + MSc Data Science + Lead Pentester.
+**Fundador:** Diego López — Ing. Civil Industrial + Diplomado en Big Data y Data Science (PUC).
 **Audiencia home generalista:** Pymes operativas de 20-150 personas en Chile (distribución, manufactura, retail, servicios, salud, gastronomía, etc.).
 **Audiencia vertical seguridad:** OIVs designadas por ANCI, sectores regulados (Ley 21.663/21.719), proveedores de grandes empresas con exigencias contractuales de cumplimiento.
 

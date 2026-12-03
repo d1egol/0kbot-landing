@@ -66,7 +66,7 @@ export default function OgImage() {
             marginBottom: "28px",
           }}
         >
-          Resultados reales en pymes chilenas
+          Escenarios y soluciones para pymes chilenas
         </div>
 
         <div

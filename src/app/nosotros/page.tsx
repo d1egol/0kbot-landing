@@ -6,7 +6,7 @@ import { ArrowRight, Target, Lightbulb, Users, Linkedin } from "lucide-react";
 export const metadata: Metadata = {
   title: "Consultora de procesos para pymes en Chile | Diego López — 0kbot",
   description:
-    "Somos una consultora de mejora de procesos y automatización para pymes chilenas. Fundada por Diego López, Ingeniero Civil Industrial UDD, MSc Data Science PUC, Lean Six Sigma Green Belt, con 8+ años en operaciones reales.",
+    "Somos una consultora de mejora de procesos y automatización para pymes chilenas. Fundada por Diego López, Ingeniero Civil Industrial UDD, Diplomado en Big Data y Data Science PUC, Lean Six Sigma Green Belt, con 8+ años en operaciones reales.",
   keywords: [
     "consultora procesos Chile",
     "consultora automatización pymes Santiago",
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Consultora de Procesos para Pymes en Chile | Diego López — 0kbot",
     description:
-      "Fundada por Diego López, Ing. Civil Industrial UDD, MSc Data Science PUC, Lean Six Sigma Green Belt. 8+ años en operaciones reales.",
+      "Fundada por Diego López, Ing. Civil Industrial UDD, Diplomado en Big Data y Data Science PUC, Lean Six Sigma Green Belt. 8+ años en operaciones reales.",
     url: "https://0kbot.com/nosotros",
     siteName: "0kbot",
     locale: "es_CL",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Consultora de Procesos para Pymes en Chile | Diego López — 0kbot",
     description:
-      "Fundada por Diego López, Ing. Civil Industrial UDD, MSc Data Science PUC, Lean Six Sigma Green Belt.",
+      "Fundada por Diego López, Ing. Civil Industrial UDD, Diplomado en Big Data y Data Science PUC, Lean Six Sigma Green Belt.",
   },
 };
 
@@ -52,7 +52,7 @@ const valores = [
 
 const badges = [
   "Ingeniero Civil Industrial, UDD",
-  "MSc Data Science, PUC",
+  "Diplomado en Big Data y Data Science, PUC",
   "Lean Six Sigma Green Belt",
   "8+ años en operaciones",
 ];

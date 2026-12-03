@@ -64,7 +64,7 @@ const dimensiones = [
   },
   {
     criterio: "Riesgo para la pyme",
-    izquierda: "Bajo: sin cobro si no hay ROI medible al cierre",
+    izquierda: "Bajo: indicadores definidos antes de empezar y medidos al cierre",
     derecha: "Alto: se paga igual aunque las recomendaciones no se implementen",
   },
   {

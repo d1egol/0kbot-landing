@@ -6,7 +6,6 @@ import ServiciosSection from "@/components/home/ServiciosSection";
 import ROIEstimatorSection from "@/components/home/ROIEstimatorSection";
 import NoSomosSoftwareSection from "@/components/home/NoSomosSoftwareSection";
 import CasosSection from "@/components/home/CasosSection";
-import VerticalesSection from "@/components/home/VerticalesSection";
 import CredencialesSection from "@/components/home/CredencialesSection";
 import FAQSection from "@/components/home/FAQSection";
 import DiagnosticoSection from "@/components/home/DiagnosticoSection";
@@ -112,7 +111,6 @@ export default function HomePage() {
       <NoSomosSoftwareSection />
       <AgentesSection />
       <CasosSection />
-      <VerticalesSection />
       <CredencialesSection />
       <FAQSection />
       <DiagnosticoSection />

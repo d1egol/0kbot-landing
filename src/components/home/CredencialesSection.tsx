@@ -33,7 +33,7 @@ export default function CredencialesSection() {
                   <div className="mb-4">
                     <p className="font-heading font-bold text-xl text-foreground">Diego López</p>
                     <p className="text-sm text-muted-foreground mt-0.5">
-                      Fundador · Ing. Civil Industrial + MSc Data Science
+                      Fundador · Ing. Civil Industrial + Diplomado en Data Science
                     </p>
                   </div>
 
@@ -95,7 +95,7 @@ export default function CredencialesSection() {
                 {[
                   "Diagnóstico honesto antes de cualquier propuesta",
                   "Sin vender tecnología que no necesitas",
-                  "Resultados medibles o te devolvemos el tiempo",
+                  "Indicadores definidos antes de empezar y medidos al cierre",
                 ].map((point) => (
                   <div key={point} className="flex items-start gap-2.5">
                     <CheckCircle className="w-4 h-4 text-primary shrink-0 mt-0.5" />
@@ -114,8 +114,8 @@ export default function CredencialesSection() {
 
               <div className="pt-6 mt-2 border-t border-muted">
                 <p className="text-sm text-muted-foreground font-body mb-3">
-                  Diego López lidera 0kbot — Ingeniero Civil Industrial (UDD), MSc en
-                  Data Science (PUC) y Lean Six Sigma — con un equipo de agentes que
+                  Diego López lidera 0kbot — Ingeniero Civil Industrial (UDD), Diplomado en Big
+                  Data y Data Science (PUC) y Lean Six Sigma — con un equipo de agentes que
                   opera cada proceso. El foco siempre es tu operación.
                 </p>
                 <a

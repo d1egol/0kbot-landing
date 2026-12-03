@@ -87,7 +87,7 @@ const fases = [
   { num: "01", title: "Diagnóstico (sem. 1–2)", desc: "Entendemos qué datos manejas hoy, dónde están y quién los necesita. A veces el problema no es la herramienta, es que nadie definió responsables." },
   { num: "02", title: "Diseño (sem. 3–4)", desc: "Modelamos la base: tablas, relaciones, campos, vistas y permisos. Un buen modelo al inicio ahorra meses de desorden." },
   { num: "03", title: "Implementación (sem. 5–10)", desc: "Creamos la base, cargamos datos iniciales, configuramos automatizaciones propias de Airtable, integramos con el resto del stack y capacitamos al equipo." },
-  { num: "04", title: "Medición (sem. 11–12)", desc: "Revisamos adopción real: cuánta gente registra, cuántos datos faltan, qué procesos quedaron en la base. Si no hay uso medible, no cobramos el último tramo." },
+  { num: "04", title: "Medición (sem. 11–12)", desc: "Revisamos adopción real: cuánta gente registra, cuántos datos faltan, qué procesos quedaron en la base." },
 ];
 
 const limitaciones = [

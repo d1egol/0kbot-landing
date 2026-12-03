@@ -87,7 +87,7 @@ const fases = [
   { num: "01", title: "Diagnóstico (sem. 1–2)", desc: "Mapeamos procesos y decidimos si n8n es la herramienta correcta o si hay algo más simple. No forzamos la solución." },
   { num: "02", title: "Diseño (sem. 3–4)", desc: "Priorizamos 2–3 workflows con mayor ROI. Dibujamos el flujo, definimos credenciales, accesos e infra (cloud vs self-host)." },
   { num: "03", title: "Implementación (sem. 5–10)", desc: "Construimos los workflows, conectamos APIs (WhatsApp Business, Bsale, Sheets, CRM), probamos con datos reales y capacitamos al equipo." },
-  { num: "04", title: "Medición (sem. 11–12)", desc: "Medimos horas ahorradas y errores evitados. Si no hay ROI medible, no cobramos el último tramo." },
+  { num: "04", title: "Medición (sem. 11–12)", desc: "Medimos horas ahorradas y errores evitados." },
 ];
 
 const limitaciones = [

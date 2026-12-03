@@ -213,7 +213,7 @@ export default function LogisticaPage() {
                 { num: "01", title: "Diagnóstico (semanas 1–2)", desc: "Acompañamos ruta, mapeamos flujo de pedido, despacho, entrega y liquidación. Medimos tiempos reales." },
                 { num: "02", title: "Priorización (semanas 3–4)", desc: "Elegimos palanca: suele ser POD digital + track & trace, o liquidación a proveedores." },
                 { num: "03", title: "Implementación (semanas 5–10)", desc: "Configuramos ruteador, app de conductor, notificaciones automáticas y tablero operacional." },
-                { num: "04", title: "Medición (semanas 11–12)", desc: "Medimos cumplimiento, ciclo de cobro e incidencias. Sin ROI medible, no cobramos el último tramo." },
+                { num: "04", title: "Medición (semanas 11–12)", desc: "Medimos cumplimiento, ciclo de cobro e incidencias." },
               ].map((step) => (
                 <div key={step.num} className="flex gap-4 items-start">
                   <span className="text-2xl font-heading font-bold text-primary/20 flex-shrink-0 w-8">

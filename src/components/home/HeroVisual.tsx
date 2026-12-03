@@ -1,6 +1,5 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
 import { LazyMotion, domAnimation, m } from "framer-motion";
 import { MessageCircle, Table, Mail, Cloud } from "lucide-react";
 
@@ -9,7 +8,7 @@ type Phase = "ordenado" | "automatizando" | "medido";
 const phaseStyles: Record<Phase, { label: string; mark: string; bg: string; fg: string; ring: string }> = {
   ordenado: { label: "Ordenado", mark: "○", bg: "bg-[#E8F0FA]", fg: "text-[#1E40AF]", ring: "ring-[#1E40AF]/15" },
   automatizando: { label: "Automatizando", mark: "⏳", bg: "bg-[#EFF6FF]", fg: "text-[#1D4ED8]", ring: "ring-[#1E40AF]/20" },
-  medido: { label: "Medido", mark: "✓", bg: "bg-emerald-50", fg: "text-emerald-700", ring: "ring-emerald-500/20" },
+  medido: { label: "Meta", mark: "◎", bg: "bg-emerald-50", fg: "text-emerald-700", ring: "ring-emerald-500/20" },
 };
 
 const diagnosisRows: Array<{
@@ -68,48 +67,7 @@ const diagnosisRows: Array<{
 
 const TOTAL_HOURS = 14;
 
-function useCounterOnVisible(target: number, durationMs: number = 1500) {
-  const [value, setValue] = useState(0);
-  const ref = useRef<HTMLSpanElement | null>(null);
-  const triggered = useRef(false);
-
-  useEffect(() => {
-    const node = ref.current;
-    if (!node) return;
-    const reduced = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    if (reduced) {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- accessibility shortcut: prefers-reduced-motion salta animación, una sola actualización síncrona
-      setValue(target);
-      return;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        if (entries[0]?.isIntersecting && !triggered.current) {
-          triggered.current = true;
-          const start = performance.now();
-          const tick = (now: number) => {
-            const elapsed = now - start;
-            const t = Math.min(elapsed / durationMs, 1);
-            // easeOutCubic
-            const eased = 1 - Math.pow(1 - t, 3);
-            setValue(Math.round(target * eased));
-            if (t < 1) requestAnimationFrame(tick);
-          };
-          requestAnimationFrame(tick);
-        }
-      },
-      { threshold: 0.4 }
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, [target, durationMs]);
-
-  return { ref, value };
-}
-
 export default function HeroVisual() {
-  const { ref: counterRef, value: hoursSaved } = useCounterOnVisible(TOTAL_HOURS);
-
   return (
     <LazyMotion features={domAnimation}>
     <div className="lg:col-span-2 relative">
@@ -129,14 +87,14 @@ export default function HeroVisual() {
                 <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75" />
                 <span className="relative inline-flex rounded-full h-2 w-2 bg-emerald-500" />
               </span>
-              <span className="text-xs font-semibold text-[#1A1A1A]">Diagnóstico típico</span>
+              <span className="text-xs font-semibold text-[#1A1A1A]">Ejemplo ilustrativo (no es un caso real)</span>
             </div>
             <span className="text-[10px] font-medium text-emerald-600 bg-emerald-50 border border-emerald-200 px-2 py-0.5 rounded-full">
-              12 semanas
+              Ejemplo
             </span>
           </div>
 
-          {/* Fuentes conectadas — refuerza "sistema real que ingiere lo que ya usás" */}
+          {/* Fuentes conectadas — refuerza "sistema real que ingiere lo que ya usas" */}
           <m.div
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
@@ -158,7 +116,7 @@ export default function HeroVisual() {
               ))}
             </div>
             <span className="text-[8.5px] text-muted-foreground ml-auto shrink-0 text-right leading-tight">
-              lo que ya usás
+              lo que ya usas
             </span>
           </m.div>
 
@@ -203,7 +161,7 @@ export default function HeroVisual() {
                       <span className="text-[9px] text-muted-foreground tabular-nums w-14 shrink-0 text-right line-through">{row.before}</span>
                     </div>
                     <div className="flex items-center gap-2">
-                      <span className="text-[8.5px] font-semibold text-emerald-700 w-10 shrink-0 uppercase tracking-wider">Hoy</span>
+                      <span className="text-[8.5px] font-semibold text-emerald-700 w-10 shrink-0 uppercase tracking-wider">Meta</span>
                       <div className="flex-1 h-1.5 rounded-full bg-[#E5E2DB] overflow-hidden">
                         <m.div
                           className="h-full rounded-full bg-emerald-500"
@@ -227,9 +185,9 @@ export default function HeroVisual() {
             transition={{ delay: 1.2 }}
             className="mt-3 pt-3 border-t border-[#F0EDE8] flex items-center justify-between"
           >
-            <span className="text-[10px] text-muted-foreground">Ahorro estimado</span>
+            <span className="text-[10px] text-muted-foreground">Ahorro objetivo del ejemplo</span>
             <span className="text-sm font-bold text-emerald-600 tabular-nums">
-              ~<span ref={counterRef}>{hoursSaved}</span> hrs / semana
+              ~{TOTAL_HOURS} hrs / semana
             </span>
           </m.div>
         </div>
