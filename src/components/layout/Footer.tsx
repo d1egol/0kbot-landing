@@ -18,7 +18,7 @@ const footerLinks = [
   {
     title: "Empresa",
     links: [
-      { label: "Sobre nosotros", href: "/nosotros" },
+      { label: "Cómo trabajamos", href: "/#como-trabajamos" },
       { label: "Cómo trabajamos", href: "/como-trabajamos" },
       { label: "Escenarios y soluciones", href: "/casos" },
       { label: "Recursos", href: "/recursos" },

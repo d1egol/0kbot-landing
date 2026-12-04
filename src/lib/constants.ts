@@ -33,7 +33,6 @@ export const WHATSAPP_NUMBER = "56998727835";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   "Hola, vi 0kbot.com y quiero conversar sobre un proceso de mi empresa."
 )}`;
-export const WHATSAPP_DISPLAY = "+56 9 9872 7835";
 
 // Agenda de 30 minutos. Pendiente: reemplazar por la página de citas de Google
 // Calendar de hola@0kbot.com cuando Diego la active (decisión del 3-dic-2026).

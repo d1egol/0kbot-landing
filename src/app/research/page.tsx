@@ -8,7 +8,7 @@ export const revalidate = 3600;
 export const metadata: Metadata = {
   title: "AI Research | 0kbot — Benchmarks MCP, Agentes y Automatización Avanzada",
   description:
-    "Investigación técnica sobre MCP, agentes de IA, benchmarks de automatización y tecnología de punta. Por Diego López, Diplomado en Big Data y Data Science (PUC).",
+    "Investigación técnica sobre MCP, agentes de IA, benchmarks de automatización y tecnología de punta.",
   keywords: [
     "AI research automatización",
     "MCP benchmark agentes",

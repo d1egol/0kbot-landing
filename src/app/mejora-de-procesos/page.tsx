@@ -84,7 +84,7 @@ const faqItems = [
   },
   {
     q: "¿Qué metodología usan para mejorar procesos?",
-    a: "Usamos principalmente Lean Manufacturing adaptado a servicios y pymes, y elementos de Six Sigma para análisis de calidad cuando el proyecto lo requiere. Diego López, el fundador, es Lean Six Sigma Green Belt con 8+ años de experiencia en operaciones reales.",
+    a: "Usamos principalmente Lean Manufacturing adaptado a servicios y pymes, y elementos de Six Sigma para análisis de calidad cuando el proyecto lo requiere. El equipo tiene formación Lean Six Sigma y experiencia en operaciones reales.",
   },
   {
     q: "¿Cuánto tiempo toma ver resultados de la mejora de procesos?",
@@ -147,10 +147,10 @@ export default function MejoraDeProcesosPage() {
               Diagnóstico gratuito <ArrowRight size={16} />
             </Link>
             <Link
-              href="/nosotros"
+              href="/#como-trabajamos"
               className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white rounded-lg font-semibold font-body text-sm hover:bg-white/20 transition-colors"
             >
-              Conocer al equipo →
+              Cómo trabajamos →
             </Link>
           </div>
         </div>

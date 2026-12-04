@@ -53,6 +53,8 @@ const nextConfig = {
   },
   async redirects() {
     return [
+      // Sin información personal del fundador (Diego, 3-dic-2026)
+      { source: "/nosotros", destination: "/#como-trabajamos", permanent: true },
       {
         source: "/blog/caso-real-distribuidora-ahorro-5-8-millones",
         destination: "/blog",

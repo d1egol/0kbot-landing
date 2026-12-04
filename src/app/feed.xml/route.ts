@@ -29,8 +29,8 @@ export async function GET() {
     <atom:link href="${baseUrl}/feed.xml" rel="self" type="application/rss+xml"/>
     <language>es-CL</language>
     <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
-    <managingEditor>hola@0kbot.com (Diego López)</managingEditor>
-    <webMaster>hola@0kbot.com (Diego López)</webMaster>
+    <managingEditor>hola@0kbot.com (0kbot)</managingEditor>
+    <webMaster>hola@0kbot.com (0kbot)</webMaster>
     <image>
       <url>${baseUrl}/opengraph-image</url>
       <title>0kbot</title>
