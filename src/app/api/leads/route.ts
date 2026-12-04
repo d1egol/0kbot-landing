@@ -46,8 +46,19 @@ export async function POST(request: NextRequest) {
     // Si también falla, 500 para que el cliente muestre el error y el correo.
     try {
       await sendTransactionalEmail("lead", "notification", lead);
-      logInfo("Lead enviado por correo de respaldo", { ...ctx, email: lead.email, result: "ok", errorCode: "lead_via_correo_respaldo" });
-      // El visitante igual recibe su confirmación (no crítico, después de responder).
+    } catch (mailErr) {
+      logError("Falló también el correo de respaldo", {
+        ...ctx,
+        result: "fail",
+        errorCode: "lead_lost",
+        err: describirError(mailErr),
+      });
+      return NextResponse.json({ error: "Error interno al guardar el lead" }, { status: 500 });
+    }
+    logInfo("Lead enviado por correo de respaldo", { ...ctx, email: lead.email, result: "ok", errorCode: "lead_via_correo_respaldo" });
+    // El aviso interno ya salió: el lead está recibido y la respuesta es 200 pase
+    // lo que pase con la confirmación al visitante (no crítica, después de responder).
+    try {
       after(async () => {
         try {
           await sendTransactionalEmail("lead", "confirmation", lead);
@@ -59,19 +70,17 @@ export async function POST(request: NextRequest) {
           });
         }
       });
-      return NextResponse.json(
-        { success: true, leadSaved: false, notified: true },
-        { status: 200 }
-      );
-    } catch (mailErr) {
-      logError("Falló también el correo de respaldo", {
+    } catch (programarErr) {
+      logError("No se pudo programar la confirmación (respaldo)", {
         ...ctx,
-        result: "fail",
-        errorCode: "lead_lost",
-        err: describirError(mailErr),
+        errorCode: "email_confirmation_not_scheduled",
+        reason: describirError(programarErr),
       });
-      return NextResponse.json({ error: "Error interno al guardar el lead" }, { status: 500 });
     }
+    return NextResponse.json(
+      { success: true, leadSaved: false, notified: true },
+      { status: 200 }
+    );
   }
 
   // 2. Enviar emails (no crítico) — DESPUÉS de responder vía after(), fuera del
@@ -88,14 +97,14 @@ export async function POST(request: NextRequest) {
       logError("Error email confirmación", {
         ...ctx,
         errorCode: "email_confirmation_failed",
-        reason: String(confirmResult.reason),
+        reason: describirError(confirmResult.reason),
       });
     }
     if (notifResult.status === "rejected") {
       logError("Error email notificación", {
         ...ctx,
         errorCode: "email_notification_failed",
-        reason: String(notifResult.reason),
+        reason: describirError(notifResult.reason),
       });
     }
   });

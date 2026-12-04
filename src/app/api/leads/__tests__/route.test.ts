@@ -15,11 +15,23 @@ vi.mock("@/lib/email", () => ({
   sendTransactionalEmail: (...args: unknown[]) => sendMock(...args),
 }));
 
-// `after()` corre fuera de una request real: lo ejecutamos en línea.
+// `after()` corre fuera de una request real: guardamos los callbacks para
+// ejecutarlos cuando la prueba lo decida (después de la respuesta).
+const h = vi.hoisted(() => ({ pendientes: [] as Array<() => unknown>, afterFalla: false }));
 vi.mock("next/server", async (orig) => {
   const mod = await orig<typeof import("next/server")>();
-  return { ...mod, after: (fn: () => unknown) => void fn() };
+  return {
+    ...mod,
+    after: (fn: () => unknown) => {
+      if (h.afterFalla) throw new Error("sin waitUntil");
+      h.pendientes.push(fn);
+    },
+  };
 });
+async function correrPendientes() {
+  const fns = h.pendientes.splice(0);
+  for (const fn of fns) await fn();
+}
 
 const { POST } = await import("../route");
 
@@ -45,6 +57,8 @@ describe("POST /api/leads", () => {
   beforeEach(() => {
     insertMock.mockReset();
     sendMock.mockReset();
+    h.pendientes.length = 0;
+    h.afterFalla = false;
   });
 
   it("guarda el lead y responde 200 cuando Supabase funciona", async () => {
@@ -67,13 +81,36 @@ describe("POST /api/leads", () => {
     expect(sendMock).toHaveBeenCalledWith("lead", "notification", expect.objectContaining({ email: "ana@example.com" }));
   });
 
-  it("con el respaldo activo, igual confirma al visitante por correo", async () => {
-    insertMock.mockResolvedValue({ error: { message: "paused", code: "PGRST000" } });
+  it("con el respaldo activo, responde tras el aviso interno y confirma después", async () => {
+    insertMock.mockResolvedValue({ error: { message: "TypeError: fetch failed", code: "" } });
     sendMock.mockResolvedValue({ ok: true });
     const res = await POST(buildRequest(leadValido));
     expect(res.status).toBe(200);
-    await new Promise((r) => setTimeout(r, 0));
-    expect(sendMock).toHaveBeenCalledWith("lead", "confirmation", expect.objectContaining({ email: "ana@example.com" }));
+    // Al responder, solo salió el aviso interno.
+    expect(sendMock).toHaveBeenCalledTimes(1);
+    expect(sendMock).toHaveBeenCalledWith("lead", "notification", expect.objectContaining({ email: "ana@example.com" }));
+    await correrPendientes();
+    const confirmaciones = sendMock.mock.calls.filter((c) => c[1] === "confirmation");
+    expect(confirmaciones).toHaveLength(1);
+  });
+
+  it("si no se puede programar la confirmación, igual responde 200 (el lead ya se recibió)", async () => {
+    insertMock.mockResolvedValue({ error: { message: "TypeError: fetch failed", code: "" } });
+    sendMock.mockResolvedValue({ ok: true });
+    h.afterFalla = true;
+    const res = await POST(buildRequest(leadValido));
+    expect(res.status).toBe(200);
+    expect((await res.json()).notified).toBe(true);
+  });
+
+  it("si falla la confirmación con el respaldo activo, la respuesta sigue en 200", async () => {
+    insertMock.mockResolvedValue({ error: { message: "TypeError: fetch failed", code: "" } });
+    sendMock.mockImplementation((_f: string, kind: string) =>
+      kind === "confirmation" ? Promise.reject(new Error("resend caido")) : Promise.resolve({ ok: true })
+    );
+    const res = await POST(buildRequest(leadValido));
+    expect(res.status).toBe(200);
+    await expect(correrPendientes()).resolves.toBeUndefined();
   });
 
   it("si fallan Supabase y el correo, responde 500 para que el cliente muestre el error", async () => {

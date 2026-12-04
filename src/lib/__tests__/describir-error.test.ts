@@ -1,22 +1,43 @@
 import { describe, it, expect } from "vitest";
 import { describirError } from "../describir-error";
 
+const MARCA = "dato-privado-123@example.com";
+
 describe("describirError", () => {
-  it("muestra los campos de un error de Supabase (objeto plano, no Error)", () => {
-    const pg = { message: "relation \"leads\" does not exist", code: "42P01", details: null, hint: "revisa el esquema" };
-    const txt = describirError(pg);
-    expect(txt).toContain("42P01");
-    expect(txt).toContain("relation");
-    expect(txt).toContain("revisa el esquema");
-    expect(txt).not.toContain("[object Object]");
+  it("conserva el código de PostgreSQL y deja fuera el contenido de la fila", () => {
+    const err = {
+      code: "23502",
+      message: `null value in column "empresa" ${MARCA}`,
+      details: `Failing row contains (${MARCA}, +56911111111)`,
+      hint: MARCA,
+      otroCampo: MARCA,
+    };
+    const out = describirError(err);
+    expect(out).toContain("code=23502");
+    expect(out).toContain("falta un dato obligatorio");
+    expect(out).not.toContain(MARCA);
+    expect(out).not.toContain("56911111111");
   });
 
-  it("usa el mensaje de un Error normal", () => {
-    expect(describirError(new Error("fetch failed"))).toContain("fetch failed");
+  it("clasifica un fallo de red (Supabase pausado) sin copiar el mensaje", () => {
+    const out = describirError({ message: `TypeError: fetch failed ${MARCA}`, details: MARCA, code: "" });
+    expect(out).toContain("categoria=red");
+    expect(out).not.toContain(MARCA);
   });
 
-  it("no se cae con valores raros", () => {
-    expect(describirError(undefined)).toBe("undefined");
-    expect(describirError("texto")).toBe("texto");
+  it("de un Error registra la clase, no el mensaje", () => {
+    const out = describirError(new Error(`resend caido ${MARCA}`));
+    expect(out).toContain("clase=Error");
+    expect(out).not.toContain(MARCA);
+  });
+
+  it("ignora códigos con formato inesperado", () => {
+    const out = describirError({ code: MARCA, name: `x ${MARCA}` });
+    expect(out).toBe("tipo=desconocido");
+  });
+
+  it("valores que no son objeto quedan como desconocidos", () => {
+    expect(describirError(MARCA)).toBe("tipo=desconocido");
+    expect(describirError(null)).toBe("tipo=desconocido");
   });
 });
