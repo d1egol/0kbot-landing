@@ -641,3 +641,16 @@ Gates: lint OK, typecheck OK, CI Linux (Lint & Build + Secret Scan) verde, Verce
 **Bloqueos:** ninguno. **Próximo paso:** en ~2 días revisar el dashboard Vercel Analytics/Speed Insights y tirar los primeros números p75 por ruta (Hero, DiagnosticoWizard) junto al pulse de GA4. Pendientes de landing de la sesión anterior (navbar dropdown, CTA primario único, rutas deprecadas, crop foto) siguen abiertos.
 
 ---
+
+## 2026-12-03 21:30 — @claude
+
+**Status:** Relanzamiento completo de 0kbot.com como «Ingeniería de sistemas con IA», publicado en producción.
+- PR #32 (Ola 0, copy veraz: Diplomado en vez de MSc, sin métricas inventadas, tuteo, razón social y RUT) → merge `c8cf2e0`. El primer despliegue falló por `next/font` (Google Fonts) y se reintentó.
+- PR #33 (portada 2027) → merge `cd1eea4`: hero con imagen generada (GPT Image vía Codex), qué solucionamos, enfoque antes/después, abanico de 8 soluciones, 6 rubros con imágenes, 3 pasos, 5 puertas de entrada con plazo y precio «desde», bloque de confianza (herramientas, modelos de IA, 4 compromisos de datos), demo `/demos/turnos` (HiGHS en el navegador), FAQ, contacto (agenda, WhatsApp, correo, brochure). Logo nuevo «red conectada» (`src/components/ui/Logo.tsx`, cero dibujado). Lead con correo de respaldo si falla Supabase. Fuentes locales (`next/font/local`). Auditorías R1 y R3 con Codex, Gemini y Grok.
+- PR #34 (sin información personal del fundador) → merge `388a6d8`: metadatos y JSON-LD a nombre de 0kbot, `/nosotros` → 308 a `/#como-trabajamos`, foto eliminada, artículos firmados «Equipo 0kbot».
+- DNS: `www.0kbot.com` corregido (CNAME a `cname.vercel-dns.com`), 308 a `0kbot.com`.
+**Necesito:** nada para el sitio. Las decisiones comerciales están firmadas en el encargo #576 del director.
+**Bloqueos:** ninguno. Nota: el enlace de WhatsApp (wa.me) lleva el número de Diego; no se muestra en pantalla.
+**Próximo paso:** semana 1 del motor comercial (CRM, lista de 30 empresas, mensajes a la red, generador de propuestas, LinkedIn). Pendientes del sitio: páginas por rubro, medir embudo completo, revisar páginas SEO viejas («12 semanas», paquetes en UF), `AGENDA_URL` a Google Calendar cuando Diego active las citas.
+
+---
