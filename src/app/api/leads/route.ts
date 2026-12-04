@@ -4,6 +4,7 @@ import { leadSchema } from "@/lib/validations";
 import { sendTransactionalEmail } from "@/lib/email";
 import { rateLimitParseValidate } from "@/lib/api-handler";
 import { logInfo, logError, newRequestId } from "@/lib/logger";
+import { describirError } from "@/lib/describir-error";
 
 export async function POST(request: NextRequest) {
   const requestId = newRequestId();
@@ -38,7 +39,7 @@ export async function POST(request: NextRequest) {
       ...ctx,
       result: "fail",
       errorCode: "supabase_insert_failed",
-      err: String(err),
+      err: describirError(err),
     });
     // Respaldo: si la base falla, el aviso a hola@ lleva todos los datos del
     // lead. Si ese correo sale, el lead no se pierde y el visitante ve éxito.
@@ -46,6 +47,18 @@ export async function POST(request: NextRequest) {
     try {
       await sendTransactionalEmail("lead", "notification", lead);
       logInfo("Lead enviado por correo de respaldo", { ...ctx, email: lead.email, result: "ok", errorCode: "lead_via_correo_respaldo" });
+      // El visitante igual recibe su confirmación (no crítico, después de responder).
+      after(async () => {
+        try {
+          await sendTransactionalEmail("lead", "confirmation", lead);
+        } catch (confErr) {
+          logError("Error email confirmación (respaldo)", {
+            ...ctx,
+            errorCode: "email_confirmation_failed",
+            reason: describirError(confErr),
+          });
+        }
+      });
       return NextResponse.json(
         { success: true, leadSaved: false, notified: true },
         { status: 200 }
@@ -55,7 +68,7 @@ export async function POST(request: NextRequest) {
         ...ctx,
         result: "fail",
         errorCode: "lead_lost",
-        err: String(mailErr),
+        err: describirError(mailErr),
       });
       return NextResponse.json({ error: "Error interno al guardar el lead" }, { status: 500 });
     }

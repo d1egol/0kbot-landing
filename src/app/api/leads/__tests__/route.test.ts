@@ -67,6 +67,15 @@ describe("POST /api/leads", () => {
     expect(sendMock).toHaveBeenCalledWith("lead", "notification", expect.objectContaining({ email: "ana@example.com" }));
   });
 
+  it("con el respaldo activo, igual confirma al visitante por correo", async () => {
+    insertMock.mockResolvedValue({ error: { message: "paused", code: "PGRST000" } });
+    sendMock.mockResolvedValue({ ok: true });
+    const res = await POST(buildRequest(leadValido));
+    expect(res.status).toBe(200);
+    await new Promise((r) => setTimeout(r, 0));
+    expect(sendMock).toHaveBeenCalledWith("lead", "confirmation", expect.objectContaining({ email: "ana@example.com" }));
+  });
+
   it("si fallan Supabase y el correo, responde 500 para que el cliente muestre el error", async () => {
     insertMock.mockResolvedValue({ error: new Error("supabase caido") });
     sendMock.mockRejectedValue(new Error("resend caido"));

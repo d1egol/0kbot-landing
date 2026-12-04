@@ -5,6 +5,7 @@ import { LEAD_SOURCES, LEAD_ESTADOS, ONBOARDING_TAMANO_MAP } from "@/lib/constan
 import { sendTransactionalEmail } from "@/lib/email";
 import { rateLimitParseValidate } from "@/lib/api-handler";
 import { logInfo, logError, newRequestId } from "@/lib/logger";
+import { describirError } from "@/lib/describir-error";
 
 export async function POST(request: NextRequest) {
   const requestId = newRequestId();
@@ -45,7 +46,7 @@ export async function POST(request: NextRequest) {
       ...ctx,
       result: "fail",
       errorCode: "supabase_insert_failed",
-      err: String(err),
+      err: describirError(err),
     });
     return NextResponse.json(
       { error: "Error al guardar el formulario. Por favor intenta de nuevo." },
