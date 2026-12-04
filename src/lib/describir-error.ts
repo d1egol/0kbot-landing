@@ -15,8 +15,53 @@ const CODIGOS: Record<string, string> = {
   PGRST301: "token invalido o vencido",
 };
 
-const CODIGO_VALIDO = /^(?:[0-9A-Z]{5}|PGRST\d{3})$/;
-const NOMBRE_VALIDO = /^[A-Za-z_]{1,40}$/;
+// Listas cerradas: ningún valor del error se copia al log si no está aquí.
+const CLASES = new Set([
+  "Error",
+  "TypeError",
+  "RangeError",
+  "SyntaxError",
+  "AbortError",
+  "TimeoutError",
+  "PostgrestError",
+  "AuthApiError",
+  "AuthError",
+  "StorageError",
+  "FunctionsHttpError",
+  "ResendNotConfiguredError",
+  "ResendSendError",
+]);
+
+// Identificadores estructurados de Resend (campo `name` de su error).
+const CATEGORIAS_ENVIO = new Set([
+  "rate_limit_exceeded",
+  "daily_quota_exceeded",
+  "monthly_quota_exceeded",
+  "validation_error",
+  "missing_api_key",
+  "invalid_api_key",
+  "restricted_api_key",
+  "invalid_from_address",
+  "invalid_access",
+  "not_found",
+  "application_error",
+  "internal_server_error",
+  "dominio_sin_verificar",
+]);
+
+/** Categoría fija de un error de Resend, derivada de su identificador estructurado. */
+export function categoriaEnvioResend(error: unknown): string {
+  if (!error || typeof error !== "object") return "otro";
+  const e = error as Record<string, unknown>;
+  const nombre = typeof e.name === "string" ? e.name : "";
+  if (!CATEGORIAS_ENVIO.has(nombre)) return "otro";
+  // El dominio sin verificar llega como validation_error: se separa por el
+  // texto solo para elegir la categoría; el texto nunca se registra.
+  if (nombre === "validation_error" && typeof e.message === "string" && /domain.*not verified|not verified/i.test(e.message)) {
+    return "dominio_sin_verificar";
+  }
+  return nombre;
+}
 
 // Categorías por patrón del mensaje: se registra la categoría, nunca el mensaje.
 const PATRONES: Array<[RegExp, string]> = [
@@ -30,11 +75,17 @@ export function describirError(err: unknown): string {
   const o = err as Record<string, unknown>;
   const partes: string[] = [];
 
-  if (typeof o.code === "string" && CODIGO_VALIDO.test(o.code)) {
-    partes.push(`code=${o.code}`, `tipo=${CODIGOS[o.code] ?? "error de base de datos"}`);
+  if (typeof o.code === "string" && o.code !== "") {
+    if (Object.hasOwn(CODIGOS, o.code)) partes.push(`code=${o.code}`, `tipo=${CODIGOS[o.code]}`);
+    else partes.push("code=otro");
   }
-  if (typeof o.status === "number") partes.push(`status=${o.status}`);
-  if (typeof o.name === "string" && NOMBRE_VALIDO.test(o.name)) partes.push(`clase=${o.name}`);
+  if (typeof o.status === "number") {
+    partes.push(Number.isInteger(o.status) && o.status >= 100 && o.status <= 599 ? `status=${o.status}` : "status=otro");
+  }
+  if (typeof o.name === "string") partes.push(`clase=${CLASES.has(o.name) ? o.name : "otro"}`);
+  if (typeof o.categoriaEnvio === "string") {
+    partes.push(`envio=${CATEGORIAS_ENVIO.has(o.categoriaEnvio) ? o.categoriaEnvio : "otro"}`);
+  }
 
   const mensaje = typeof o.message === "string" ? o.message : "";
   const categoria = PATRONES.find(([re]) => re.test(mensaje))?.[1];

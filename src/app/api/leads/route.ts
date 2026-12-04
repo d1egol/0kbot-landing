@@ -14,7 +14,7 @@ export async function POST(request: NextRequest) {
   if (guard instanceof NextResponse) return guard;
 
   const lead = guard.data;
-  logInfo("Guardando lead", { ...ctx, email: lead.email });
+  logInfo("Guardando lead", ctx);
 
   // 1. Guardar en Supabase (crítico — si falla, retornamos 500)
   // El insert aplica defaults para columnas con NOT NULL; los emails reciben
@@ -33,7 +33,7 @@ export async function POST(request: NextRequest) {
       estado: lead.estado,
     });
     if (error) throw error;
-    logInfo("Lead guardado en Supabase", { ...ctx, email: lead.email, result: "ok" });
+    logInfo("Lead guardado en Supabase", { ...ctx, result: "ok" });
   } catch (err) {
     logError("Error guardando en Supabase", {
       ...ctx,
@@ -55,7 +55,7 @@ export async function POST(request: NextRequest) {
       });
       return NextResponse.json({ error: "Error interno al guardar el lead" }, { status: 500 });
     }
-    logInfo("Lead enviado por correo de respaldo", { ...ctx, email: lead.email, result: "ok", errorCode: "lead_via_correo_respaldo" });
+    logInfo("Lead enviado por correo de respaldo", { ...ctx, result: "ok", errorCode: "lead_via_correo_respaldo" });
     // El aviso interno ya salió: el lead está recibido y la respuesta es 200 pase
     // lo que pase con la confirmación al visitante (no crítica, después de responder).
     try {

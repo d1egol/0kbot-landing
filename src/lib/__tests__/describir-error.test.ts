@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-import { describirError } from "../describir-error";
+import { describirError, categoriaEnvioResend } from "../describir-error";
 
 const MARCA = "dato-privado-123@example.com";
 
@@ -33,11 +33,58 @@ describe("describirError", () => {
 
   it("ignora códigos con formato inesperado", () => {
     const out = describirError({ code: MARCA, name: `x ${MARCA}` });
-    expect(out).toBe("tipo=desconocido");
+    expect(out).toBe("code=otro · clase=otro");
+    expect(out).not.toContain(MARCA);
   });
 
   it("valores que no son objeto quedan como desconocidos", () => {
     expect(describirError(MARCA)).toBe("tipo=desconocido");
     expect(describirError(null)).toBe("tipo=desconocido");
+  });
+
+  it("clase solo acepta nombres de una lista conocida", () => {
+    const e = new Error("x");
+    e.name = "SINTETICO";
+    expect(describirError(e)).toBe("clase=otro");
+    expect(describirError(new TypeError("x"))).toBe("clase=TypeError");
+  });
+
+  it("code solo acepta códigos conocidos, no cualquier cadena con forma válida", () => {
+    const out = describirError({ code: "PILAR" });
+    expect(out).not.toContain("PILAR");
+    expect(out).toContain("code=otro");
+  });
+
+  it("status solo acepta enteros HTTP entre 100 y 599", () => {
+    expect(describirError({ status: 12345678 })).not.toContain("12345678");
+    expect(describirError({ status: 12345678 })).toContain("status=otro");
+    expect(describirError({ status: 42.5 })).toContain("status=otro");
+    expect(describirError({ status: 503 })).toContain("status=503");
+  });
+
+  it("distingue límite de envíos de dominio sin verificar con una categoría fija", () => {
+    const limite = describirError({ name: "Error", categoriaEnvio: "rate_limit_exceeded" });
+    const dominio = describirError({ name: "Error", categoriaEnvio: "dominio_sin_verificar" });
+    expect(limite).toContain("envio=rate_limit_exceeded");
+    expect(dominio).toContain("envio=dominio_sin_verificar");
+    expect(describirError({ categoriaEnvio: MARCA })).toContain("envio=otro");
+    expect(describirError({ categoriaEnvio: MARCA })).not.toContain(MARCA);
+  });
+});
+
+describe("categoriaEnvioResend", () => {
+  it("usa el identificador estructurado de Resend", () => {
+    expect(categoriaEnvioResend({ name: "rate_limit_exceeded", message: "x" })).toBe("rate_limit_exceeded");
+    expect(categoriaEnvioResend({ name: "daily_quota_exceeded" })).toBe("daily_quota_exceeded");
+  });
+  it("detecta dominio sin verificar dentro de validation_error", () => {
+    expect(categoriaEnvioResend({ name: "validation_error", message: "The 0kbot.com domain is not verified." })).toBe(
+      "dominio_sin_verificar"
+    );
+    expect(categoriaEnvioResend({ name: "validation_error", message: `otra cosa ${MARCA}` })).toBe("validation_error");
+  });
+  it("lo desconocido queda como otro", () => {
+    expect(categoriaEnvioResend({ name: MARCA, message: MARCA })).toBe("otro");
+    expect(categoriaEnvioResend(null)).toBe("otro");
   });
 });

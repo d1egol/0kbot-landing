@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from "vitest";
+import { describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { NextRequest } from "next/server";
 
 // Mocks: Supabase y Resend se controlan por prueba.
@@ -118,5 +118,55 @@ describe("POST /api/leads", () => {
     sendMock.mockRejectedValue(new Error("resend caido"));
     const res = await POST(buildRequest(leadValido));
     expect(res.status).toBe(500);
+  });
+
+  describe("logs sin datos del visitante", () => {
+    const MARCAS = ["ana@example.com", "Ana Prueba", "Empresa de prueba"];
+    let salida: string[];
+
+    beforeEach(() => {
+      salida = [];
+      vi.stubEnv("NODE_ENV", "production");
+      const captura = (...a: unknown[]) => void salida.push(a.map(String).join(" "));
+      vi.spyOn(console, "log").mockImplementation(captura);
+      vi.spyOn(console, "warn").mockImplementation(captura);
+      vi.spyOn(console, "error").mockImplementation(captura);
+    });
+    afterEach(() => {
+      vi.unstubAllEnvs();
+      vi.restoreAllMocks();
+    });
+
+    function revisar() {
+      const eventos = salida.map((l) => JSON.parse(l) as Record<string, unknown>);
+      expect(eventos.length).toBeGreaterThan(0);
+      for (const e of eventos) {
+        expect(typeof e.requestId).toBe("string");
+        expect(e).not.toHaveProperty("email");
+      }
+      const crudo = salida.join("\n");
+      for (const m of MARCAS) expect(crudo).not.toContain(m);
+      return eventos;
+    }
+
+    it("en éxito, el JSON del logger trae requestId y ninguna marca del visitante", async () => {
+      insertMock.mockResolvedValue({ error: null });
+      sendMock.mockResolvedValue({ ok: true });
+      await POST(buildRequest(leadValido));
+      await correrPendientes();
+      const eventos = revisar();
+      expect(new Set(eventos.map((e) => e.requestId)).size).toBe(1);
+    });
+
+    it("en respaldo, trae requestId, la causa operativa y ninguna marca del visitante", async () => {
+      insertMock.mockResolvedValue({ error: { message: "TypeError: fetch failed", code: "" } });
+      sendMock.mockResolvedValue({ ok: true });
+      await POST(buildRequest(leadValido));
+      await correrPendientes();
+      const eventos = revisar();
+      expect(eventos.some((e) => e.errorCode === "supabase_insert_failed")).toBe(true);
+      expect(eventos.some((e) => e.errorCode === "lead_via_correo_respaldo")).toBe(true);
+      expect(salida.join("\n")).toContain("categoria=red");
+    });
   });
 });
