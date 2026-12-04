@@ -172,7 +172,7 @@ export default async function OgImage({ params }: { params: Promise<{ slug: stri
               </div>
               <div style={{ display: "flex", flexDirection: "column" }}>
                 <span style={{ fontSize: "14px", fontWeight: "600", color: "#1A1A1A" }}>
-                  Diego López
+                  Equipo 0kbot
                 </span>
                 <span style={{ fontSize: "12px", color: "#888" }}>
                   0kbot.com · {readingTime} de lectura

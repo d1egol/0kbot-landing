@@ -88,8 +88,8 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "https://0kbot.com",
   },
-  authors: [{ name: "Diego López", url: "https://0kbot.com/nosotros" }],
-  creator: "Diego López",
+  authors: [{ name: "0kbot", url: "https://0kbot.com" }],
+  creator: "0kbot",
   publisher: "0kbot",
   category: "Ingeniería de sistemas y optimización",
   verification: {
@@ -178,22 +178,8 @@ const jsonLd = {
         "@type": "ContactPoint",
         contactType: "customer service",
         email: "hola@0kbot.com",
-        telephone: "+56998727835",
         availableLanguage: "Spanish",
       },
-    },
-    {
-      "@type": "Person",
-      "@id": "https://0kbot.com/#founder",
-      name: "Diego López",
-      jobTitle: "Fundador",
-      sameAs: "https://www.linkedin.com/in/diego-lopez-dinamarca/",
-      worksFor: { "@id": "https://0kbot.com/#business" },
-      hasCredential: [
-        "Ingeniero Civil Industrial, Universidad del Desarrollo",
-        "Diplomado en Big Data y Data Science, Pontificia Universidad Católica",
-        "Lean Six Sigma Green Belt",
-      ],
     },
     {
       "@type": "WebSite",

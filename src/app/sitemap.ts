@@ -38,7 +38,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/blog", priority: 0.8, changeFrequency: "weekly" },
     { path: "/como-trabajamos", priority: 0.8, changeFrequency: "monthly" },
     { path: "/casos", priority: 0.8, changeFrequency: "monthly" },
-    { path: "/nosotros", priority: 0.7, changeFrequency: "monthly" },
     { path: "/recursos", priority: 0.7, changeFrequency: "weekly" },
     { path: "/contacto", priority: 0.9, changeFrequency: "monthly" },
     { path: "/privacidad", priority: 0.3, changeFrequency: "yearly" },

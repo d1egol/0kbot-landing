@@ -99,9 +99,9 @@ export default async function BlogPostPage({ params }: PageProps) {
     keywords: post.tags.join(", "),
     image: post.coverImage ? `${baseUrl}${post.coverImage}` : `${baseUrl}/brand/0kbot-mark.svg`,
     author: {
-      "@type": "Person",
-      name: post.author,
-      url: "https://www.linkedin.com/in/diego-lopez-dinamarca",
+      "@type": "Organization",
+      name: "0kbot",
+      url: "https://0kbot.com",
     },
     publisher: {
       "@type": "Organization",
