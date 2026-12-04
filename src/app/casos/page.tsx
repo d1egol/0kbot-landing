@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
 import OpenModalButton from "@/components/ui/OpenModalButton";
-import { escenarios } from "@/lib/casos";
+import { escenariosVigentes } from "@/lib/casos";
 
 export const metadata: Metadata = {
   title: "Problemas operativos típicos en pymes chilenas",
@@ -70,7 +70,7 @@ export default function CasosPage() {
       <section className="section-padding bg-background">
         <div className="container-wide">
           <div className="space-y-12">
-            {escenarios.map((e, i) => (
+            {escenariosVigentes.map((e, i) => (
               <MotionSection key={e.industria} delay={i * 0.04}>
                 <div className="bg-card border border-muted rounded-xl overflow-hidden shadow-card">
                   <div className="bg-primary px-6 py-4 flex items-center justify-between">

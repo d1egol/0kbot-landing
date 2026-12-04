@@ -2,9 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
 import {
-  ShoppingBag,
   Factory,
-  Briefcase,
   Stethoscope,
   Truck,
   ArrowRight,
@@ -46,22 +44,10 @@ export const metadata: Metadata = {
 
 const industrias = [
   {
-    slug: "retail",
-    icon: ShoppingBag,
-    title: "Retail y comercio",
-    desc: "Inventario, múltiples canales y reposición manual. Sincronizamos Bsale, Shopify, Mercado Libre y WhatsApp.",
-  },
-  {
     slug: "manufactura",
     icon: Factory,
     title: "Manufactura y producción",
     desc: "Órdenes de trabajo en papel, trazabilidad de lote y mermas. Llevamos planta a tableros con datos reales.",
-  },
-  {
-    slug: "servicios-profesionales",
-    icon: Briefcase,
-    title: "Servicios profesionales",
-    desc: "Time tracking, facturación por proyecto y pipeline comercial. Menos planillas, más visibilidad.",
   },
   {
     slug: "salud",

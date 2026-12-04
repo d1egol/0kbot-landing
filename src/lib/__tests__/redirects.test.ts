@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import { FUENTES_REDIRIGIDAS, REDIRECCIONES, SLUGS_RECURSOS } from "@/lib/redirects.mjs";
 import sitemap from "@/app/sitemap";
 import robots from "@/app/robots";
+import { getAllPosts, getPostBySlug, postHref } from "@/lib/blog";
 
 const RAIZ = process.cwd();
 const origen = (r: { source: string }) => r.source;
@@ -50,32 +51,58 @@ describe("tabla de redirecciones 308", () => {
     expect(fuentes.has("/industria/manufactura")).toBe(false);
   });
 
-  it("cada alias /recursos/<slug> va directo al destino final (un solo salto)", () => {
+  it("comprueba los destinos de artículos y alias contra la auditoría", () => {
+    const esperados: Record<string, string> = {
+      "3-herramientas-gratuitas-pyme": "/blog/3-herramientas-gratuitas-pyme",
+      "5-senales-operacion-sangrando-plata": "/mejora-de-procesos",
+      "automatizacion-whatsapp-pymes": "/blog/automatizacion-whatsapp-pymes",
+      "checklist-pyme-lista-para-automatizar": "/blog/checklist-pyme-lista-para-automatizar",
+      "comprar-software-no-arregla-proceso-roto": "/blog/comprar-software-no-arregla-proceso-roto",
+      "cuanto-cuesta-automatizar-pyme-chile": "/blog/cuanto-cuesta-automatizar-pyme-chile",
+      "erp-vs-mejora-procesos-cual-primero": "/blog/erp-vs-mejora-procesos-cual-primero",
+      "herramientas-ia-chile": "/blog/herramientas-ia-chile",
+      "ia-para-pymes-chile": "/blog/ia-para-pymes-chile",
+      "ia-para-pymes-lo-que-realmente-sirve": "/blog/ia-para-pymes-chile",
+      "mcp-atlas-tool-use-benchmark-latam-2026-W21": "/research/mcp-atlas-tool-use-benchmark-latam-2026-W21",
+      "mejora-de-procesos-pymes-chilenas": "/mejora-de-procesos",
+      "por-que-tu-empresa-vive-en-whatsapp": "/blog/por-que-tu-empresa-vive-en-whatsapp",
+      "reducir-horas-extras-automatizacion": "/blog/reducir-horas-extras-automatizacion",
+      "roi-automatizacion-procesos-pyme": "/blog/roi-automatizacion-procesos-pyme",
+    };
     const mapa = new Map(REDIRECCIONES.map((r) => [r.source, r.destination]));
-    expect(SLUGS_RECURSOS).toHaveLength(15);
-    for (const slug of SLUGS_RECURSOS) {
-      const dest = mapa.get(`/recursos/${slug}`);
-      expect(dest, slug).toBeDefined();
-      // Si el artículo se retiró o movió, /recursos/<slug> debe ir al mismo destino que /blog/<slug>.
-      const viaBlog = mapa.get(`/blog/${slug}`);
-      expect(dest).toBe(viaBlog ?? `/blog/${slug}`);
+    expect([...SLUGS_RECURSOS].sort()).toEqual(Object.keys(esperados).sort());
+    for (const [slug, destino] of Object.entries(esperados)) {
+      expect(mapa.get(`/recursos/${slug}`), slug).toBe(destino);
+      if (destino !== `/blog/${slug}`) expect(mapa.get(`/blog/${slug}`), slug).toBe(destino);
     }
   });
 
-  it("los destinos internos apuntan a archivos que existen (página o artículo)", () => {
+  it("los destinos existen y los fragmentos de portada están presentes", () => {
+    const posts = new Set(getAllPosts().map(postHref));
+    const portada = fs.readFileSync(path.join(RAIZ, "src/app/page.tsx"), "utf8");
+    const secciones = ["ServiciosSection", "ComoTrabajamosSection", "SolucionesSection", "RubrosSection"];
+    const contenidoPortada = portada + secciones.map((nombre) =>
+      fs.readFileSync(path.join(RAIZ, "src/components/home", `${nombre}.tsx`), "utf8"),
+    ).join("");
     for (const r of REDIRECCIONES) {
-      const ruta = rutaDe(r.destination);
-      if (ruta === "/") continue;
-      const blog = ruta.match(/^\/(?:blog|research)\/(.+)$/);
-      if (blog) {
-        const hay = ["mdx", "md"].some((ext) =>
-          fs.existsSync(path.join(RAIZ, "src/content/blog", `${blog[1]}.${ext}`)),
-        );
-        expect(hay, `${r.source} -> ${r.destination}`).toBe(true);
+      const [ruta, fragmento] = r.destination.split("#");
+      if (ruta === "/") {
+        expect(fragmento, r.source).toBeTruthy();
+        expect(contenidoPortada, r.destination).toContain(`id="${fragmento}"`);
+      } else if (/^\/(blog|research)\//.test(ruta)) {
+        expect(posts.has(ruta), `${r.source} -> ${r.destination}`).toBe(true);
       } else {
-        const tienePagina = fs.existsSync(path.join(RAIZ, "src/app", ruta, "page.tsx"));
-        expect(tienePagina || ruta === "/blog", `${r.source} -> ${r.destination}`).toBe(true);
+        expect(fs.existsSync(path.join(RAIZ, "src/app", ruta, "page.tsx")), r.destination).toBe(true);
       }
+    }
+  });
+
+  it("no redirige ni publica un slug desconocido", () => {
+    const slug = "slug-desconocido-control-seo";
+    expect(getPostBySlug(slug)).toBeNull();
+    for (const prefijo of ["/blog/", "/recursos/", "/research/"]) {
+      expect(FUENTES_REDIRIGIDAS.has(`${prefijo}${slug}`)).toBe(false);
+      expect(sitemap().some((e) => new URL(e.url).pathname === `${prefijo}${slug}`)).toBe(false);
     }
   });
 

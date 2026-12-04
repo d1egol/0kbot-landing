@@ -251,7 +251,6 @@ export default function IaParaPymesPage() {
           <div className="space-y-3">
             {[
               { href: "/blog/ia-para-pymes-chile", label: "IA para pymes en 2026: lo que necesitas saber antes de empezar" },
-              { href: "/blog/ia-para-pymes-chile", label: "IA en pymes: lo que realmente sirve (sin el hype)" },
               { href: "/blog/herramientas-ia-chile", label: "Herramientas para ordenar y automatizar procesos en Chile" },
               { href: "/blog/3-herramientas-gratuitas-pyme", label: "3 herramientas gratuitas para empezar a ordenar tu operación" },
             ].map((post) => (

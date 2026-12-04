@@ -37,28 +37,18 @@ export const metadata: Metadata = {
 
 const comparaciones = [
   {
-    slug: "0kbot-vs-consultoras-tradicionales",
-    titulo: "0kbot vs consultoras tradicionales",
-    resumen:
-      "Ejecución en 12 semanas y cambios implementados frente a proyectos de 6-12 meses con entregables en PowerPoint.",
-  },
-  {
     slug: "automatizar-vs-contratar-mas-gente",
+    href: "/comparar/automatizar-vs-contratar-mas-gente",
     titulo: "Automatizar vs contratar más gente",
     resumen:
       "Cuándo conviene invertir en automatización y cuándo sumar una persona es la decisión correcta.",
   },
   {
     slug: "software-erp-vs-mejora-de-procesos",
+    href: "/blog/erp-vs-mejora-procesos-cual-primero",
     titulo: "Software ERP vs mejora de procesos",
     resumen:
       "Primero ordenas el proceso, después eliges el software. Cuándo un ERP es prematuro para tu pyme.",
-  },
-  {
-    slug: "hacerlo-interno-vs-consultora-externa",
-    titulo: "Hacerlo interno vs consultora externa",
-    resumen:
-      "Costo oportunidad del equipo, velocidad y objetividad. Cuándo hacerlo tú y cuándo traer ayuda afuera.",
   },
 ];
 
@@ -100,7 +90,7 @@ export default function CompararPage() {
           {comparaciones.map((c, i) => (
             <MotionSection key={c.slug} delay={i * 0.07}>
               <Link
-                href={`/comparar/${c.slug}`}
+                href={c.href}
                 className="group block bg-card border border-[#E5E2DB] rounded-xl p-6 hover:border-primary/40 transition-colors h-full"
               >
                 <div className="flex items-start gap-4">

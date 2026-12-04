@@ -3,7 +3,7 @@ import { notFound } from "next/navigation";
 import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
 import OpenModalButton from "@/components/ui/OpenModalButton";
-import { escenarios, getEscenarioBySlug } from "@/lib/casos";
+import { escenariosVigentes, getEscenarioBySlug } from "@/lib/casos";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
@@ -12,7 +12,7 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  return escenarios.map((e) => ({ industry: e.slug }));
+  return escenariosVigentes.map((e) => ({ industry: e.slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
@@ -233,7 +233,7 @@ export default async function CasoIndustriaPage({ params }: PageProps) {
             Otras situaciones típicas
           </h2>
           <div className="grid grid-cols-2 md:grid-cols-3 gap-3">
-            {escenarios
+            {escenariosVigentes
               .filter((e) => e.slug !== industry)
               .map((e) => (
                 <Link

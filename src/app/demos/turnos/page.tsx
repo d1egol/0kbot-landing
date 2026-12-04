@@ -4,7 +4,7 @@ import TrackedLink from "@/components/ui/TrackedLink";
 import { AGENDA_URL, WHATSAPP_URL } from "@/lib/constants";
 import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
-const TITULO = "Optimizador de turnos 42 horas (demo gratis) — 0kbot";
+const TITULO = "Optimizador de turnos de 40 horas (demo gratis) — 0kbot";
 const DESCRIPCION =
   "Prueba un modelo de optimización real en el navegador: cuántas personas necesitas por turno y qué días libres darles, al menor costo, con datos de ejemplo.";
 
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
   description: DESCRIPCION,
   keywords: [
     "optimización de turnos",
-    "malla de turnos 42 horas",
+    "malla de turnos 40 horas",
     "dotación por turno",
     "programación lineal entera",
     "investigación de operaciones Chile",

@@ -1,3 +1,5 @@
+import { FUENTES_REDIRIGIDAS } from "@/lib/redirects.mjs";
+
 export interface Escenario {
   slug: string;
   industria: string;
@@ -182,3 +184,6 @@ export const escenarios: Escenario[] = [
 export function getEscenarioBySlug(slug: string): Escenario | undefined {
   return escenarios.find((e) => e.slug === slug);
 }
+
+/** Fichas publicadas que no tienen redirección. */
+export const escenariosVigentes = escenarios.filter((e) => !FUENTES_REDIRIGIDAS.has(`/casos/${e.slug}`));
