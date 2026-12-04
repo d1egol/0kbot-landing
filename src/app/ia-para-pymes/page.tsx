@@ -4,7 +4,7 @@ import MotionSection from "@/components/ui/MotionSection";
 import { ArrowRight, XCircle, Workflow, FileText, BarChart3, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "IA para Pymes en Chile: cuándo aporta y cuándo es gasto",
+  title: "IA para pymes en Chile: cuándo aporta y cuándo no",
   description:
     "La IA es una herramienta del método, no el método. Te explicamos cuándo automatizar con IA aporta a una pyme chilena, cuándo no, y por qué primero ordenamos el proceso.",
   keywords: [
@@ -233,7 +233,7 @@ export default function IaParaPymesPage() {
               ))}
             </div>
             <Link
-              href="/como-trabajamos"
+              href="/#como-trabajamos"
               className="inline-flex items-center gap-2 text-primary font-medium font-body hover:gap-3 transition-all"
             >
               Ver metodología completa <ArrowRight size={16} />
@@ -251,7 +251,7 @@ export default function IaParaPymesPage() {
           <div className="space-y-3">
             {[
               { href: "/blog/ia-para-pymes-chile", label: "IA para pymes en 2026: lo que necesitas saber antes de empezar" },
-              { href: "/blog/ia-para-pymes-lo-que-realmente-sirve", label: "IA en pymes: lo que realmente sirve (sin el hype)" },
+              { href: "/blog/ia-para-pymes-chile", label: "IA en pymes: lo que realmente sirve (sin el hype)" },
               { href: "/blog/herramientas-ia-chile", label: "Herramientas para ordenar y automatizar procesos en Chile" },
               { href: "/blog/3-herramientas-gratuitas-pyme", label: "3 herramientas gratuitas para empezar a ordenar tu operación" },
             ].map((post) => (

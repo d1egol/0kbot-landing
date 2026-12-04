@@ -19,9 +19,7 @@ const footerLinks = [
     title: "Empresa",
     links: [
       { label: "Cómo trabajamos", href: "/#como-trabajamos" },
-      { label: "Cómo trabajamos", href: "/como-trabajamos" },
       { label: "Escenarios y soluciones", href: "/casos" },
-      { label: "Recursos", href: "/recursos" },
       { label: "Calculadora ROI", href: "/calculadora-roi" },
       { label: "Comparativas", href: "/comparar" },
       { label: "Herramientas", href: "/herramientas" },
@@ -34,14 +32,12 @@ const footerLinks = [
       { label: "Mejora de procesos pymes", href: "/mejora-de-procesos" },
       { label: "Cuándo conviene IA en tu pyme", href: "/ia-para-pymes" },
       { label: "Automatización de procesos", href: "/automatizacion-procesos-chile" },
-      { label: "Digitalizar tu operación paso a paso", href: "/transformacion-digital-pymes" },
     ],
   },
   {
     title: "Blog",
     links: [
       { label: "IA para pymes Chile 2026", href: "/blog/ia-para-pymes-chile" },
-      { label: "Señales de ineficiencia operativa", href: "/blog/5-senales-operacion-sangrando-plata" },
       { label: "Automatizar WhatsApp en pymes", href: "/blog/automatizacion-whatsapp-pymes" },
       { label: "Herramientas IA para empresas chilenas", href: "/blog/herramientas-ia-chile" },
       { label: "Reducir horas extras con automatización", href: "/blog/reducir-horas-extras-automatizacion" },

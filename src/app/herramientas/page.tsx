@@ -3,9 +3,10 @@ import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
 import { ArrowRight, Workflow, Layers, Database, Mail } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/constants";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Herramientas que implementamos para pymes chilenas | 0kbot",
+  title: "Herramientas que implementamos para pymes chilenas",
   description:
     "n8n, Make, Airtable y Google Workspace: las herramientas que usamos para automatizar y ordenar pymes en Chile. No vendemos licencias, las implementamos como parte del proyecto Lean.",
   keywords: [
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://0kbot.com/herramientas" },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Herramientas que implementamos para pymes chilenas | 0kbot",
     description:
       "n8n, Make, Airtable y Google Workspace: herramientas probadas en pymes chilenas. Implementadas dentro del método Lean de 12 semanas.",

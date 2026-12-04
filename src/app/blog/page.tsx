@@ -5,11 +5,12 @@ import { getAllPosts, getFeaturedPost, CATEGORIES } from "@/lib/blog";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { BlogGrid } from "@/components/blog/BlogGrid";
 import { Rss } from "lucide-react";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const revalidate = 3600; // regenerar cada hora
 
 export const metadata: Metadata = {
-  title: "Blog | 0kbot — Automatización de Procesos e IA para Pymes Chile",
+  title: "Blog de automatización e IA para pymes en Chile",
   description:
     "Artículos prácticos sobre automatización de procesos, IA para pymes y transformación digital en Chile. Sin teoría, con ejemplos reales.",
   keywords: [
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     "mejora procesos blog",
   ],
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Blog 0kbot — Automatización e IA para Pymes Chile",
     description:
       "Artículos prácticos sobre automatización de procesos, IA y transformación digital para pymes chilenas.",

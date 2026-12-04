@@ -204,7 +204,7 @@ export default function MejoraDeProcesosPage() {
             ))}
           </div>
           <div className="mt-8">
-            <Link href="/como-trabajamos" className="inline-flex items-center gap-2 text-primary font-medium font-body hover:gap-3 transition-all">
+            <Link href="/#como-trabajamos" className="inline-flex items-center gap-2 text-primary font-medium font-body hover:gap-3 transition-all">
               Ver proceso detallado en 12 semanas <ArrowRight size={16} />
             </Link>
           </div>

@@ -8,7 +8,7 @@ import type { BlogPost, BlogPostMeta } from "./blog-utils";
 // server existentes de `@/lib/blog`. Los componentes del grafo cliente deben
 // importar directamente desde `@/lib/blog-utils` (no desde acá, que arrastra `fs`).
 export type { BlogPost, BlogPostMeta, Category } from "./blog-utils";
-export { CATEGORIES, formatDate } from "./blog-utils";
+export { CATEGORIES, formatDate, postHref } from "./blog-utils";
 
 const BLOG_DIR = path.join(process.cwd(), "src/content/blog");
 
@@ -51,6 +51,7 @@ export function getAllPosts(): BlogPostMeta[] {
     return [{
       slug,
       title: data.title || "",
+      seoTitle: data.seo_title || undefined,
       excerpt,
       date: data.date ? String(data.date) : "",
       author: data.author || "Equipo 0kbot",
@@ -92,6 +93,7 @@ export function getPostBySlug(slug: string): BlogPost | null {
   return {
     slug,
     title: data.title || "",
+    seoTitle: data.seo_title || undefined,
     excerpt,
     date: data.date ? String(data.date) : "",
     author: data.author || "Equipo 0kbot",

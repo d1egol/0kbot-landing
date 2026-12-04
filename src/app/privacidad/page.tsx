@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
-  title: "Política de Privacidad · 0kbot",
+  title: "Política de Privacidad",
   description: "Política de privacidad de 0kbot. Cómo recopilamos, usamos y protegemos tus datos personales conforme a la ley chilena.",
-  robots: { index: false },
+  alternates: { canonical: "https://0kbot.com/privacidad" },
+  robots: { index: false, follow: true },
 };
 
 export default function PrivacidadPage() {

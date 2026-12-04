@@ -8,6 +8,8 @@
 export interface BlogPost {
   slug: string;
   title: string;
+  /** Título corto para <title> (máx. 52 caracteres + « — 0kbot»). Si falta, se usa `title`. */
+  seoTitle?: string;
   excerpt: string;
   date: string;
   author: string;
@@ -20,6 +22,11 @@ export interface BlogPost {
 }
 
 export interface BlogPostMeta extends Omit<BlogPost, "content"> {}
+
+/** Ruta pública definitiva de un artículo: la investigación vive en /research, el resto en /blog. */
+export function postHref(post: { slug: string; category: string }): string {
+  return post.category === "AI Research" ? `/research/${post.slug}` : `/blog/${post.slug}`;
+}
 
 export const CATEGORIES = [
   "Todos",

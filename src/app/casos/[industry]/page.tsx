@@ -5,6 +5,7 @@ import MotionSection from "@/components/ui/MotionSection";
 import OpenModalButton from "@/components/ui/OpenModalButton";
 import { escenarios, getEscenarioBySlug } from "@/lib/casos";
 import { ArrowRight, ChevronRight } from "lucide-react";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ industry: string }>;
@@ -27,6 +28,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     keywords: escenario.keywords,
     alternates: { canonical: `${baseUrl}/casos/${industry}` },
     openGraph: {
+    images: OG_DEFAULT_IMAGES,
       title: escenario.metaTitle,
       description: escenario.metaDescription,
       url: `${baseUrl}/casos/${industry}`,
@@ -200,14 +202,14 @@ export default async function CasoIndustriaPage({ params }: PageProps) {
               </Link>
             )}
             <Link
-              href="/como-trabajamos"
+              href="/#como-trabajamos"
               className="flex items-center gap-2 text-sm text-primary hover:gap-3 transition-all font-body"
             >
               <ArrowRight size={14} className="flex-shrink-0" />
               Ver nuestra metodología de 12 semanas
             </Link>
             <Link
-              href="/servicios"
+              href="/#servicios"
               className="flex items-center gap-2 text-sm text-primary hover:gap-3 transition-all font-body"
             >
               <ArrowRight size={14} className="flex-shrink-0" />

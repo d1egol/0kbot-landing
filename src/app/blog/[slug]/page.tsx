@@ -20,7 +20,8 @@ interface PageProps {
 }
 
 export async function generateStaticParams() {
-  const posts = getAllPosts();
+  // Los artículos de investigación viven en /research (el /blog/<slug> redirige con 308).
+  const posts = getAllPosts().filter((post) => post.category !== "AI Research");
   return posts.map((post) => ({ slug: post.slug }));
 }
 
@@ -32,7 +33,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://0kbot.com";
 
   return {
-    title: `${post.title} | Blog 0kbot`,
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
     keywords: post.tags,
     alternates: {

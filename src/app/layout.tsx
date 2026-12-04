@@ -85,9 +85,8 @@ export const metadata: Metadata = {
       follow: true,
     },
   },
-  alternates: {
-    canonical: "https://0kbot.com",
-  },
+  // Sin `alternates.canonical` global: lo heredaban las páginas sin canonical propio
+  // (p. ej. /privacidad y /terminos apuntaban a la portada). Cada página declara el suyo.
   authors: [{ name: "0kbot", url: "https://0kbot.com" }],
   creator: "0kbot",
   publisher: "0kbot",

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
 import { ArrowRight, Scale } from "lucide-react";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Comparaciones honestas para decidir | 0kbot",
+  title: "Comparaciones honestas para decidir",
   description:
     "Compara 0kbot contra alternativas reales: consultoras tradicionales, contratar personal, ERP o hacerlo interno. Sin marketing, con criterios concretos.",
   keywords: [
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://0kbot.com/comparar" },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Comparaciones honestas para decidir | 0kbot",
     description:
       "0kbot comparado contra consultoras tradicionales, contratar personal, ERP y hacerlo interno. Criterios concretos, sin hype.",

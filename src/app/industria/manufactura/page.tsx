@@ -11,9 +11,10 @@ import {
   GaugeCircle,
   ArrowRight,
 } from "lucide-react";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Consultoría de procesos para manufactura en Chile — 0kbot",
+  title: "Consultoría de procesos para manufactura en Chile",
   description:
     "Mejora de procesos para pymes manufactureras en Chile: órdenes de trabajo digitales, trazabilidad de lote, KPIs de planta. Método Lean de 12 semanas.",
   keywords: [
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://0kbot.com/industria/manufactura" },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Consultoría de procesos para manufactura en Chile | 0kbot",
     description:
       "OT digitales, trazabilidad de lote y KPIs de planta para pymes manufactureras chilenas.",

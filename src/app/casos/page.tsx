@@ -5,7 +5,7 @@ import OpenModalButton from "@/components/ui/OpenModalButton";
 import { escenarios } from "@/lib/casos";
 
 export const metadata: Metadata = {
-  title: "Problemas operativos típicos en pymes chilenas | 0kbot",
+  title: "Problemas operativos típicos en pymes chilenas",
   description:
     "Situaciones operativas recurrentes en pymes chilenas y cómo las abordamos: distribuidoras, servicios técnicos, clínicas, constructoras, bodegas y más. Enfoque con metodología Lean.",
   keywords: [

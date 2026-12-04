@@ -10,9 +10,10 @@ import {
   ArrowRight,
   Building2,
 } from "lucide-react";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Consultoría de procesos por industria — 0kbot",
+  title: "Consultoría de procesos por industria",
   description:
     "Mejora de procesos y automatización para pymes chilenas por sector: retail, manufactura, servicios profesionales, salud y logística. Metodología de 12 semanas.",
   keywords: [
@@ -26,6 +27,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://0kbot.com/industria" },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Consultoría de procesos por industria | 0kbot",
     description:
       "Mismo método Lean de 12 semanas, adaptado a los dolores y herramientas de cada sector.",

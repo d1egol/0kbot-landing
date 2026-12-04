@@ -3,9 +3,10 @@ import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
 import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/constants";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Google Workspace para pymes en Chile — implementación con 0kbot",
+  title: "Google Workspace para pymes en Chile: implementación",
   description:
     "Sacarle el jugo a Gmail, Drive, Sheets y Apps Script. Formularios de captura, dashboards livianos y automatizaciones para pymes chilenas sin pagar extra.",
   keywords: [
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://0kbot.com/herramientas/google-workspace" },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Google Workspace para pymes en Chile — implementación con 0kbot",
     description:
       "Formularios, dashboards y automatizaciones con las herramientas que tu pyme ya tiene. Método Lean de 12 semanas.",
@@ -214,7 +216,7 @@ export default function GoogleWorkspacePage() {
               ))}
             </div>
             <Link
-              href="/como-trabajamos"
+              href="/#como-trabajamos"
               className="inline-flex items-center gap-2 text-primary font-medium font-body hover:gap-3 transition-all"
             >
               Ver metodología completa <ArrowRight size={16} />
