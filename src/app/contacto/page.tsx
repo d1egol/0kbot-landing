@@ -64,6 +64,22 @@ export default function ContactoPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
       />
+      {/* El H1 va fuera del Suspense: ContactoClient lee ?dolor= y sin esto el HTML inicial salía sin H1. */}
+      <section className="hero-gradient text-primary-foreground py-20 md:py-28">
+        <div className="container-wide">
+          <span className="text-sm font-medium text-primary-foreground/60 uppercase tracking-wider">
+            Contacto
+          </span>
+          <h1 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold mt-3 mb-4 max-w-3xl">
+            Agenda tu diagnóstico gratuito de procesos
+          </h1>
+          <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
+            30 minutos para entender dónde pierde tiempo y dinero tu empresa.
+            Sin compromiso. Sin teoría.
+          </p>
+        </div>
+      </section>
+
       <Suspense>
         <ContactoClient />
       </Suspense>

@@ -2,11 +2,12 @@ import { Metadata } from "next";
 import Link from "next/link";
 import { getResearchPosts, formatDate } from "@/lib/blog";
 import { BlogCard } from "@/components/blog/BlogCard";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const revalidate = 3600;
 
 export const metadata: Metadata = {
-  title: "AI Research | 0kbot — Benchmarks MCP, Agentes y Automatización Avanzada",
+  title: "AI Research: benchmarks de MCP y agentes",
   description:
     "Investigación técnica sobre MCP, agentes de IA, benchmarks de automatización y tecnología de punta.",
   keywords: [
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     "automatización avanzada benchmark",
   ],
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "0kbot Research — AI, MCP y Agentes",
     description:
       "Investigación técnica sobre MCP, agentes de IA y benchmarks de automatización por el equipo 0kbot.",

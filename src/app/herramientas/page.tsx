@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
-import { ArrowRight, Workflow, Layers, Database, Mail } from "lucide-react";
+import { ArrowRight, Workflow, Mail } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/constants";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Herramientas que implementamos para pymes chilenas | 0kbot",
+  title: "Herramientas que implementamos para pymes chilenas",
   description:
     "n8n, Make, Airtable y Google Workspace: las herramientas que usamos para automatizar y ordenar pymes en Chile. No vendemos licencias, las implementamos como parte del proyecto Lean.",
   keywords: [
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://0kbot.com/herramientas" },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Herramientas que implementamos para pymes chilenas | 0kbot",
     description:
       "n8n, Make, Airtable y Google Workspace: herramientas probadas en pymes chilenas. Implementadas dentro del método Lean de 12 semanas.",
@@ -42,20 +44,6 @@ const tools = [
     title: "n8n",
     tagline: "Automatización open-source, sin lock-in.",
     desc: "Workflows visuales que conectan WhatsApp, Sheets, CRMs y sistemas de facturación. Self-host o cloud.",
-  },
-  {
-    slug: "make",
-    icon: Layers,
-    title: "Make (ex Integromat)",
-    tagline: "Low-code con 1.000+ integraciones listas.",
-    desc: "Conecta Shopify, Bsale, Mailchimp y cientos más. Ideal cuando necesitas partir rápido con integraciones comunes.",
-  },
-  {
-    slug: "airtable",
-    icon: Database,
-    title: "Airtable",
-    tagline: "Base de datos que se ve como planilla.",
-    desc: "Pipeline comercial, inventario, gestión de proyectos. El equipo operativo lo aprende en días, no meses.",
   },
   {
     slug: "google-workspace",
@@ -132,7 +120,7 @@ export default function HerramientasPage() {
               </p>
               <p>
                 En la mayoría de los proyectos terminamos usando alguna
-                combinación de las 4 herramientas de abajo. Son las que han
+                combinación de herramientas como las de abajo. Son las que han
                 probado funcionar en pymes chilenas de 10 a 200 personas, con
                 presupuestos acotados y equipos que no son técnicos.
               </p>

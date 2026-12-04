@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { type BlogPostMeta, formatDate } from "@/lib/blog-utils";
+import { type BlogPostMeta, formatDate, postHref } from "@/lib/blog-utils";
 import { CategoryBadge } from "./CategoryBadge";
 import { ArrowRight, Calendar } from "lucide-react";
 
@@ -19,7 +19,7 @@ export function RelatedPosts({ posts }: RelatedPostsProps) {
         {posts.map((post) => (
           <Link
             key={post.slug}
-            href={`/blog/${post.slug}`}
+            href={postHref(post)}
             className="group block"
           >
             <article className="rounded-xl border border-[#E5E2DB] bg-white p-5 hover:border-[#1E40AF]/30 hover:shadow-md transition-all duration-200 h-full flex flex-col">

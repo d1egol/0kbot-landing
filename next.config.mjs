@@ -1,6 +1,7 @@
 import withBundleAnalyzer from "@next/bundle-analyzer";
 import { fileURLToPath } from "node:url";
 import { dirname } from "node:path";
+import { REDIRECCIONES } from "./src/lib/redirects.mjs";
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 
@@ -51,26 +52,9 @@ const nextConfig = {
       },
     ];
   },
+  // 308 permanentes. La tabla vive en src/lib/redirects.mjs (la comparten sitemap, RSS y pruebas).
   async redirects() {
-    return [
-      // Sin información personal del fundador (Diego, 3-dic-2026)
-      { source: "/nosotros", destination: "/#como-trabajamos", permanent: true },
-      {
-        source: "/blog/caso-real-distribuidora-ahorro-5-8-millones",
-        destination: "/blog",
-        permanent: true,
-      },
-      {
-        source: "/blog/casos-exito-automatizacion",
-        destination: "/blog",
-        permanent: true,
-      },
-      {
-        source: "/blog/ia-para-pymes-2025",
-        destination: "/blog/ia-para-pymes-chile",
-        permanent: true,
-      },
-    ];
+    return REDIRECCIONES;
   },
 };
 
