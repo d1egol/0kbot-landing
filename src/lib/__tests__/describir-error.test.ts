@@ -70,6 +70,23 @@ describe("describirError", () => {
     expect(describirError({ categoriaEnvio: MARCA })).toContain("envio=otro");
     expect(describirError({ categoriaEnvio: MARCA })).not.toContain(MARCA);
   });
+
+  it("conserva códigos legítimos como 23503", () => {
+    expect(describirError({ code: "23503" })).toContain("code=23503");
+  });
+
+  it("lee cada propiedad una sola vez (getter que cambia entre lecturas)", () => {
+    let n = 0;
+    const err = {
+      get code() {
+        n += 1;
+        return n === 1 ? "23502" : MARCA;
+      },
+    };
+    const out = describirError(err);
+    expect(out).not.toContain(MARCA);
+    expect(n).toBe(1);
+  });
 });
 
 describe("categoriaEnvioResend", () => {

@@ -15,7 +15,7 @@ export async function POST(request: NextRequest) {
   if (guard instanceof NextResponse) return guard;
 
   const data = guard.data;
-  logInfo("Guardando onboarding", { ...ctx, email: data.email });
+  logInfo("Guardando onboarding", ctx);
 
   // 1. Guardar en Supabase (crítico)
   try {
@@ -40,7 +40,7 @@ export async function POST(request: NextRequest) {
     });
 
     if (dbError) throw dbError;
-    logInfo("Onboarding guardado", { ...ctx, email: data.email, result: "ok" });
+    logInfo("Onboarding guardado", { ...ctx, result: "ok" });
   } catch (err) {
     logError("Supabase insert error", {
       ...ctx,
@@ -66,14 +66,14 @@ export async function POST(request: NextRequest) {
       logError("Error email confirmación", {
         ...ctx,
         errorCode: "email_confirmation_failed",
-        reason: String(confirmResult.reason),
+        reason: describirError(confirmResult.reason),
       });
     }
     if (notifResult.status === "rejected") {
       logError("Error email notificación", {
         ...ctx,
         errorCode: "email_notification_failed",
-        reason: String(notifResult.reason),
+        reason: describirError(notifResult.reason),
       });
     }
   });

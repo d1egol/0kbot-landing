@@ -5,6 +5,7 @@
 
 const CODIGOS: Record<string, string> = {
   "23502": "falta un dato obligatorio",
+  "23503": "referencia a un registro que no existe",
   "23505": "registro duplicado",
   "23514": "no cumple una restriccion",
   "22001": "texto mas largo que la columna",
@@ -75,19 +76,27 @@ export function describirError(err: unknown): string {
   const o = err as Record<string, unknown>;
   const partes: string[] = [];
 
-  if (typeof o.code === "string" && o.code !== "") {
-    if (Object.hasOwn(CODIGOS, o.code)) partes.push(`code=${o.code}`, `tipo=${CODIGOS[o.code]}`);
+  // Cada propiedad se lee una sola vez: lo que se valida es lo que se formatea
+  // (un getter podria devolver valores distintos entre lecturas).
+  const code = o.code;
+  const status = o.status;
+  const name = o.name;
+  const categoriaEnvio = o.categoriaEnvio;
+  const msg = o.message;
+
+  if (typeof code === "string" && code !== "") {
+    if (Object.hasOwn(CODIGOS, code)) partes.push(`code=${code}`, `tipo=${CODIGOS[code]}`);
     else partes.push("code=otro");
   }
-  if (typeof o.status === "number") {
-    partes.push(Number.isInteger(o.status) && o.status >= 100 && o.status <= 599 ? `status=${o.status}` : "status=otro");
+  if (typeof status === "number") {
+    partes.push(Number.isInteger(status) && status >= 100 && status <= 599 ? `status=${status}` : "status=otro");
   }
-  if (typeof o.name === "string") partes.push(`clase=${CLASES.has(o.name) ? o.name : "otro"}`);
-  if (typeof o.categoriaEnvio === "string") {
-    partes.push(`envio=${CATEGORIAS_ENVIO.has(o.categoriaEnvio) ? o.categoriaEnvio : "otro"}`);
+  if (typeof name === "string") partes.push(`clase=${CLASES.has(name) ? name : "otro"}`);
+  if (typeof categoriaEnvio === "string") {
+    partes.push(`envio=${CATEGORIAS_ENVIO.has(categoriaEnvio) ? categoriaEnvio : "otro"}`);
   }
 
-  const mensaje = typeof o.message === "string" ? o.message : "";
+  const mensaje = typeof msg === "string" ? msg : "";
   const categoria = PATRONES.find(([re]) => re.test(mensaje))?.[1];
   if (categoria) partes.push(`categoria=${categoria}`);
 
