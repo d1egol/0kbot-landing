@@ -5,6 +5,7 @@ import { LEAD_SOURCES, LEAD_ESTADOS, REGULATED_SECTORS } from "@/lib/constants";
 import { sendTransactionalEmail } from "@/lib/email";
 import { rateLimitParseValidate } from "@/lib/api-handler";
 import { logInfo, logError, newRequestId } from "@/lib/logger";
+import { describirError } from "@/lib/describir-error";
 
 export async function POST(request: NextRequest) {
   const requestId = newRequestId();
@@ -14,7 +15,7 @@ export async function POST(request: NextRequest) {
   if (guard instanceof NextResponse) return guard;
 
   const d = guard.data;
-  logInfo("Guardando diagnóstico", { ...ctx, email: d.email });
+  logInfo("Guardando diagnóstico", ctx);
 
   // 1. Guardar en Supabase (crítico)
   try {
@@ -41,13 +42,13 @@ export async function POST(request: NextRequest) {
       },
     });
     if (error) throw error;
-    logInfo("Lead diagnóstico guardado", { ...ctx, email: d.email, result: "ok" });
+    logInfo("Lead diagnóstico guardado", { ...ctx, result: "ok" });
   } catch (err) {
     logError("Error en Supabase", {
       ...ctx,
       result: "fail",
       errorCode: "supabase_insert_failed",
-      err: String(err),
+      err: describirError(err),
     });
     return NextResponse.json({ error: "Error interno al guardar el diagnóstico" }, { status: 500 });
   }
@@ -65,14 +66,14 @@ export async function POST(request: NextRequest) {
       logError("Error email confirmación", {
         ...ctx,
         errorCode: "email_confirmation_failed",
-        reason: String(confirmResult.reason),
+        reason: describirError(confirmResult.reason),
       });
     }
     if (notifResult.status === "rejected") {
       logError("Error email notificación", {
         ...ctx,
         errorCode: "email_notification_failed",
-        reason: String(notifResult.reason),
+        reason: describirError(notifResult.reason),
       });
     }
   });

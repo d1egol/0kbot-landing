@@ -5,6 +5,7 @@ import { LEAD_SOURCES, LEAD_ESTADOS, ONBOARDING_TAMANO_MAP } from "@/lib/constan
 import { sendTransactionalEmail } from "@/lib/email";
 import { rateLimitParseValidate } from "@/lib/api-handler";
 import { logInfo, logError, newRequestId } from "@/lib/logger";
+import { describirError } from "@/lib/describir-error";
 
 export async function POST(request: NextRequest) {
   const requestId = newRequestId();
@@ -14,7 +15,7 @@ export async function POST(request: NextRequest) {
   if (guard instanceof NextResponse) return guard;
 
   const data = guard.data;
-  logInfo("Guardando onboarding", { ...ctx, email: data.email });
+  logInfo("Guardando onboarding", ctx);
 
   // 1. Guardar en Supabase (crítico)
   try {
@@ -39,13 +40,13 @@ export async function POST(request: NextRequest) {
     });
 
     if (dbError) throw dbError;
-    logInfo("Onboarding guardado", { ...ctx, email: data.email, result: "ok" });
+    logInfo("Onboarding guardado", { ...ctx, result: "ok" });
   } catch (err) {
     logError("Supabase insert error", {
       ...ctx,
       result: "fail",
       errorCode: "supabase_insert_failed",
-      err: String(err),
+      err: describirError(err),
     });
     return NextResponse.json(
       { error: "Error al guardar el formulario. Por favor intenta de nuevo." },
@@ -65,14 +66,14 @@ export async function POST(request: NextRequest) {
       logError("Error email confirmación", {
         ...ctx,
         errorCode: "email_confirmation_failed",
-        reason: String(confirmResult.reason),
+        reason: describirError(confirmResult.reason),
       });
     }
     if (notifResult.status === "rejected") {
       logError("Error email notificación", {
         ...ctx,
         errorCode: "email_notification_failed",
-        reason: String(notifResult.reason),
+        reason: describirError(notifResult.reason),
       });
     }
   });

@@ -9,6 +9,7 @@ Sitio de **0kbot · Ingeniería de sistemas con IA** (0KBOT CONSULTING SPA). Des
 **Contacto:** `AGENDA_URL` (hoy apunta a Calendly; pendiente cambiar a la página de citas de Google Calendar de hola@0kbot.com), `WHATSAPP_URL` (número personal de Diego, decisión del 3-dic) y `CONTACT_EMAIL`, todos en `constants.ts`.
 **Fundador:** Diego López — Ing. Civil Industrial + Diplomado en Big Data y Data Science (PUC) + Lean Six Sigma Green Belt.
 **Imágenes:** `public/hero/ecosistema-integrado.webp` (hero) y `public/hero/antes-y-despues.webp` (sección de bases) se generaron con GPT Image vía Codex el 3-dic-2026; originales y prompts en `C:\tmp\otros\2026-12-03-0kbot-2027\imagenes\`. No llevan texto: los rótulos van en HTML.
+**Latido de Supabase:** `/api/latido` (cron diario en `vercel.json`, protegido con `CRON_SECRET` como Bearer) hace un `select id limit 1` sobre `leads` para que el proyecto gratis no se pause por inactividad. Sin `CRON_SECRET` en Vercel responde 401 y el cron no sirve.
 **La vertical de seguridad (`seguridad.0kbot.com`) está pausada** y sin puentes desde esta home (Ola 0, 3-dic-2026).
 
 > Lo que sigue más abajo sobre «mejora de procesos para pymes en 12 semanas», el hero «No vendemos IA» y el orden de secciones es **histórico** (rediseño v2 de abril-2026). Manda lo de arriba.

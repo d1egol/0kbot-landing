@@ -1,6 +1,7 @@
 import { Resend } from "resend";
 import type { LeadInput, DiagnosticoInput, OnboardingInput } from "@/lib/validations";
 import { CONTACT_EMAIL } from "@/lib/constants";
+import { categoriaEnvioResend } from "@/lib/describir-error";
 import { TIMELINE_LABELS } from "@/lib/email-templates/shared";
 import { leadConfirmationHtml } from "@/lib/email-templates/lead-confirmation";
 import { leadNotificationHtml } from "@/lib/email-templates/lead-notification";
@@ -13,6 +14,17 @@ class ResendNotConfiguredError extends Error {
   constructor() {
     super("RESEND_API_KEY no está definido — email omitido");
     this.name = "ResendNotConfiguredError";
+  }
+}
+
+class ResendSendError extends Error {
+  // Categoría fija (lista cerrada) para distinguir, por ejemplo, un límite de
+  // envíos de un dominio sin verificar sin registrar el mensaje de Resend.
+  categoriaEnvio: string;
+  constructor(message: string, categoriaEnvio: string) {
+    super(message);
+    this.name = "ResendSendError";
+    this.categoriaEnvio = categoriaEnvio;
   }
 }
 
@@ -113,6 +125,9 @@ export async function sendTransactionalEmail<F extends EmailFlow>(
     html: variant.html(payload),
   });
   if (result?.error) {
-    throw new Error(`Resend: ${result.error.message ?? String(result.error)}`);
+    throw new ResendSendError(
+      `Resend: ${result.error.message ?? String(result.error)}`,
+      categoriaEnvioResend(result.error)
+    );
   }
 }
