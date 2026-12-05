@@ -28,8 +28,8 @@ export type LeadEstado = (typeof LEAD_ESTADOS)[keyof typeof LEAD_ESTADOS];
 export const CALENDLY_URL =
   "https://calendly.com/hola-0kbot/diagnostico-gratuito-0kbot";
 
-// WhatsApp de Diego (decisión del 3-dic-2026: número personal para la red y el sitio)
-export const WHATSAPP_NUMBER = "56998727835";
+// WhatsApp Business de 0kbot (5-dic-2026: línea comercial propia; reemplaza al número personal de Diego)
+export const WHATSAPP_NUMBER = "56940829815";
 export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
   "Hola, vi 0kbot.com y quiero conversar sobre un proceso de mi empresa."
 )}`;
