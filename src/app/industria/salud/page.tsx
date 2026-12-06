@@ -231,10 +231,10 @@ export default function SaludPage() {
             </p>
             <div className="space-y-4">
               {[
-                { num: "01", title: "Diagnóstico (semanas 1–2)", desc: "Mapeamos flujo de paciente, agenda, cobros y reportes. Identificamos la mayor fuga de tiempo y plata." },
-                { num: "02", title: "Priorización (semanas 3–4)", desc: "Elegimos palanca inicial: recordatorios automáticos, registro estructurado o cobros a convenios." },
-                { num: "03", title: "Implementación (semanas 5–10)", desc: "Configuramos integraciones con la agenda, flujos de WhatsApp y tablero de ocupación." },
-                { num: "04", title: "Medición (semanas 11–12)", desc: "Medimos no-show, ocupación de box y ciclo de cobro." },
+                { num: "01", title: "Diagnóstico", desc: "Mapeamos flujo de paciente, agenda, cobros y reportes. Identificamos la mayor fuga de tiempo y plata." },
+                { num: "02", title: "Priorización", desc: "Elegimos palanca inicial: recordatorios automáticos, registro estructurado o cobros a convenios." },
+                { num: "03", title: "Implementación", desc: "Configuramos integraciones con la agenda, flujos de WhatsApp y tablero de ocupación." },
+                { num: "04", title: "Medición", desc: "Medimos no-show, ocupación de box y ciclo de cobro." },
               ].map((step) => (
                 <div key={step.num} className="flex gap-4 items-start">
                   <span className="text-2xl font-heading font-bold text-primary/20 flex-shrink-0 w-8">

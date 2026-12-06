@@ -6,6 +6,7 @@ import { FAQ_HOME } from "../faq-home";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import ServiciosSection from "../../components/home/ServiciosSection";
+import { serviciosJsonLd } from "../servicios-jsonld";
 
 const ROOT = resolve(__dirname, "../../..");
 const leer = (rel: string) => readFileSync(resolve(ROOT, rel), "utf8");
@@ -46,9 +47,16 @@ describe("alineación comercial PR #2 (4-dic / salida 7-dic)", () => {
     }
   });
 
-  it("ServiciosSection expone anclas #servicio-<slug> consistentes con JSON-LD de page.tsx", () => {
-    const src = leer("src/components/home/ServiciosSection.tsx");
-    expect(src).toMatch(/id=\{`servicio-\$\{/);
+  it("JSON-LD: cada servicio apunta a un #servicio-<slug> distinto que existe en la sección renderizada", () => {
+    const urls = serviciosJsonLd.itemListElement.map((e) => e.item.url);
+    expect(urls.length).toBe(serviciosMod.PUERTAS_PORTADA.length);
+    expect(new Set(urls).size).toBe(urls.length);
+    const html = renderToStaticMarkup(createElement(ServiciosSection));
+    for (const u of urls) {
+      const ancla = u.split("#")[1];
+      expect(ancla, u).toMatch(/^servicio-/);
+      expect(html, u).toContain(`id="${ancla}"`);
+    }
   });
 
   it("page.tsx ubica DemoPreviewSection antes de ServiciosSection y sin JSON-LD con anclas huérfanas", () => {
@@ -87,9 +95,22 @@ describe("alineación comercial PR #2 (4-dic / salida 7-dic)", () => {
       "src/app/contacto/page.tsx",
       "src/app/automatizacion-procesos-chile/page.tsx",
       "src/content/blog/reducir-horas-extras-automatizacion.mdx",
+      "src/content/blog/cuanto-cuesta-automatizar-pyme-chile.mdx",
+      "src/app/contacto/ContactoClient.tsx",
+      "src/app/calculadora-roi/page.tsx",
+      "src/app/casos/page.tsx",
+      "src/app/casos/[industry]/page.tsx",
+      "src/app/industria/page.tsx",
+      "src/app/ia-para-pymes/page.tsx",
+      "src/app/industria/logistica/page.tsx",
+      "src/app/industria/manufactura/page.tsx",
+      "src/app/industria/salud/page.tsx",
+      "src/app/herramientas/n8n/page.tsx",
+      "src/app/herramientas/google-workspace/page.tsx",
+      "src/components/home/SolucionSection.tsx",
     ]) {
       const t = leer(f);
-      expect(t, f).not.toMatch(/diagnóstico gratuito|diagnostico gratuito|12 semanas|plan de implementación gratis/i);
+      expect(t, f).not.toMatch(/diagnóstico gratuito|diagnostico gratuito|diagnóstico gratis|diagnóstico inicial es gratuito|12 semanas|doce semanas|semanas 11|sem\. 11|plan de implementación gratis|en\s+60 minutos/i);
     }
   });
 

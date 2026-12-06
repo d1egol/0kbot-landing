@@ -201,7 +201,7 @@ export default function IaParaPymesPage() {
         </div>
       </section>
 
-      {/* Método 12 semanas */}
+      {/* Método en cuatro fases */}
       <section className="section-padding bg-background">
         <div className="container-narrow">
           <MotionSection>
@@ -216,10 +216,10 @@ export default function IaParaPymesPage() {
             </p>
             <div className="space-y-4 mb-8">
               {[
-                { num: "01", title: "Detectar (semanas 1–2)", desc: "Levantamos procesos y datos. Identificamos el cuello de botella con mayor costo y menor riesgo de intervenir." },
-                { num: "02", title: "Ordenar (semanas 3–4)", desc: "Documentamos, estandarizamos y dejamos el proceso repetible sin tecnología nueva. Si esto no se sostiene, la automatización tampoco." },
-                { num: "03", title: "Automatizar (semanas 5–10)", desc: "Sobre el proceso estable, integramos herramientas y, cuando aporta, sumamos IA para tareas repetitivas de alto volumen." },
-                { num: "04", title: "Medir (semanas 11–12)", desc: "Verificamos resultados contra el KPI definido al inicio." },
+                { num: "01", title: "Detectar", desc: "Levantamos procesos y datos. Identificamos el cuello de botella con mayor costo y menor riesgo de intervenir." },
+                { num: "02", title: "Ordenar", desc: "Documentamos, estandarizamos y dejamos el proceso repetible sin tecnología nueva. Si esto no se sostiene, la automatización tampoco." },
+                { num: "03", title: "Automatizar", desc: "Sobre el proceso estable, integramos herramientas y, cuando aporta, sumamos IA para tareas repetitivas de alto volumen." },
+                { num: "04", title: "Medir", desc: "Verificamos resultados contra el KPI definido al inicio." },
               ].map((step) => (
                 <div key={step.num} className="flex gap-4 items-start">
                   <span className="text-2xl font-heading font-bold text-primary/20 flex-shrink-0 w-8">
@@ -298,8 +298,7 @@ export default function IaParaPymesPage() {
           </h2>
           <p className="text-white/75 font-body mb-8 max-w-xl mx-auto">
             El primer paso es entender cuál es el proceso con mayor impacto y si está
-            listo para automatizar. Nuestra conversación inicial de 30 minutos sin costo te orienta en
-            60 minutos.
+            listo para automatizar. Nuestra conversación inicial de 30 minutos sin costo te orienta.
           </p>
           <Link
             href="/contacto"

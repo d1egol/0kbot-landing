@@ -129,7 +129,7 @@ export const PUERTAS_PORTADA: Puerta[] = [
     nombre: "Diagnóstico de tu operación",
     corto: "Un proceso mapeado, al menos 3 frentes de ahorro en pesos y propuesta a precio cerrado.",
     detalle:
-      "100 % descontable si avanzas en 30 días. Garantía: si a la fecha pactada falta algún entregable comprometido, no cobramos el saldo y devolvemos el anticipo.",
+      "El valor del diagnóstico es 100 % descontable si avanzas con el proyecto dentro de 30 días. Garantía: si a la fecha pactada falta algún entregable comprometido, no cobramos el saldo y devolvemos el anticipo.",
     plazo: "5 a 7 días hábiles",
     desde: "$290.000",
     precioFijo: true,

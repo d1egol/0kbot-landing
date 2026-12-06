@@ -12,7 +12,7 @@ import FAQSection from "@/components/home/FAQSection";
 import CTAFinalSection from "@/components/home/CTAFinalSection";
 import FloatingCTA from "@/components/ui/FloatingCTA";
 import { FAQ_HOME } from "@/lib/faq-home";
-import { PUERTAS_PORTADA } from "@/lib/servicios";
+import { serviciosJsonLd } from "@/lib/servicios-jsonld";
 
 const TITULO = "0kbot — Ingeniería de sistemas e IA para empresas en Chile";
 const DESCRIPCION =
@@ -47,23 +47,6 @@ const faqJsonLd = {
   })),
 };
 
-const serviciosJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "Servicios de 0kbot",
-  itemListElement: PUERTAS_PORTADA.map((s, i) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    item: {
-      "@type": "Service",
-      name: s.nombre,
-      description: `${s.corto} ${s.detalle}`,
-      provider: { "@id": "https://0kbot.com/#business" },
-      areaServed: "CL",
-      url: "https://0kbot.com/#servicios",
-    },
-  })),
-};
 
 export default function HomePage() {
   return (

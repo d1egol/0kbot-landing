@@ -212,10 +212,10 @@ export default function LogisticaPage() {
             </p>
             <div className="space-y-4">
               {[
-                { num: "01", title: "Diagnóstico (semanas 1–2)", desc: "Acompañamos ruta, mapeamos flujo de pedido, despacho, entrega y liquidación. Medimos tiempos reales." },
-                { num: "02", title: "Priorización (semanas 3–4)", desc: "Elegimos palanca: suele ser POD digital + track & trace, o liquidación a proveedores." },
-                { num: "03", title: "Implementación (semanas 5–10)", desc: "Configuramos ruteador, app de conductor, notificaciones automáticas y tablero operacional." },
-                { num: "04", title: "Medición (semanas 11–12)", desc: "Medimos cumplimiento, ciclo de cobro e incidencias." },
+                { num: "01", title: "Diagnóstico", desc: "Acompañamos ruta, mapeamos flujo de pedido, despacho, entrega y liquidación. Medimos tiempos reales." },
+                { num: "02", title: "Priorización", desc: "Elegimos palanca: suele ser POD digital + track & trace, o liquidación a proveedores." },
+                { num: "03", title: "Implementación", desc: "Configuramos ruteador, app de conductor, notificaciones automáticas y tablero operacional." },
+                { num: "04", title: "Medición", desc: "Medimos cumplimiento, ciclo de cobro e incidencias." },
               ].map((step) => (
                 <div key={step.num} className="flex gap-4 items-start">
                   <span className="text-2xl font-heading font-bold text-primary/20 flex-shrink-0 w-8">

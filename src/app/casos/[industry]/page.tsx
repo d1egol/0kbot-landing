@@ -258,7 +258,7 @@ export default async function CasoIndustriaPage({ params }: PageProps) {
             Agendemos 30 minutos para revisar tu operación. Sin compromiso.
           </p>
           <OpenModalButton location="casos_industry" className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-[#1A1A1A] rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors">
-            Agendar diagnóstico gratis →
+            Agendar 30 minutos sin costo →
           </OpenModalButton>
         </div>
       </section>

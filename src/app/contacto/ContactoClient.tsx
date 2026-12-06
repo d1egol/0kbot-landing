@@ -7,8 +7,8 @@ import OpenModalButton from "@/components/ui/OpenModalButton";
 const pasos = [
   "Agendas una llamada de 30 minutos.",
   "Conversamos sobre tu operación y tus desafíos.",
-  "Te damos un diagnóstico con números reales.",
-  "Si hay fit, te proponemos un plan de acción.",
+  "Si vale la pena, te proponemos el diagnóstico de tu operación: $290.000 + IVA, precio fijo, 5 a 7 días hábiles.",
+  "El diagnóstico cierra con una propuesta a precio cerrado; si avanzas dentro de 30 días, su valor se descuenta.",
 ];
 
 export default function ContactoClient() {
@@ -87,7 +87,7 @@ export default function ContactoClient() {
 
               <div className="bg-muted rounded-xl p-6 space-y-3">
                 {[
-                  "Sin costo ni compromiso",
+                  "Conversación de 30 minutos sin costo",
                   "Resultados con números reales",
                   "Recomendación honesta aunque no trabajemos juntos",
                 ].map((item) => (

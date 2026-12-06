@@ -173,7 +173,7 @@ export default function CalculadoraROIPage() {
             ¿Quieres un número preciso para tu empresa?
           </h2>
           <p className="text-white/75 font-body mb-8">
-            Un diagnóstico de 30 minutos reemplaza la estimación por un plan concreto.
+            En 30 minutos sin costo revisamos tu caso; el diagnóstico de tu operación reemplaza la estimación por números de tu empresa.
           </p>
           <Link
             href="/contacto?fuente=calculadora-roi"

@@ -86,10 +86,10 @@ const casos = [
 ];
 
 const fases = [
-  { num: "01", title: "Diagnóstico (sem. 1–2)", desc: "Revisamos qué estás usando de Workspace y qué no. La mayoría de las pymes usa el 20% de lo que paga." },
-  { num: "02", title: "Diseño (sem. 3–4)", desc: "Priorizamos 2–3 flujos donde Sheets, Forms o Apps Script resuelven sin sumar herramientas. No siempre hay que comprar algo nuevo." },
-  { num: "03", title: "Implementación (sem. 5–10)", desc: "Construimos formularios, dashboards y scripts. Dejamos documentación corta para que el equipo entienda cómo está armado." },
-  { num: "04", title: "Medición (sem. 11–12)", desc: "Revisamos adopción, errores y tiempo ahorrado." },
+  { num: "01", title: "Diagnóstico", desc: "Revisamos qué estás usando de Workspace y qué no. La mayoría de las pymes usa el 20% de lo que paga." },
+  { num: "02", title: "Diseño", desc: "Priorizamos 2–3 flujos donde Sheets, Forms o Apps Script resuelven sin sumar herramientas. No siempre hay que comprar algo nuevo." },
+  { num: "03", title: "Implementación", desc: "Construimos formularios, dashboards y scripts. Dejamos documentación corta para que el equipo entienda cómo está armado." },
+  { num: "04", title: "Medición", desc: "Revisamos adopción, errores y tiempo ahorrado." },
 ];
 
 const limitaciones = [

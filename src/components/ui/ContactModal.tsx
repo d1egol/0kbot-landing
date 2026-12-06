@@ -277,7 +277,7 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
                 </span>
               </label>
               <p id="modal-consent-help" className="text-[11px] text-muted-foreground/80 font-sans mt-1.5 leading-relaxed">
-                Usamos tu nombre y correo solo para coordinar la conversación de 30 minutos. No los compartimos con terceros.
+                Usamos tu nombre y correo solo para coordinar la conversación de 30 minutos. Los guardan nuestros proveedores de base de datos y correo, según la política de privacidad; no los vendemos ni los usamos para otra cosa.
               </p>
               {errors.consent && (
                 <p className="text-xs text-destructive mt-1 font-sans">

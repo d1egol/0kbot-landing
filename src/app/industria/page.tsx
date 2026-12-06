@@ -102,7 +102,7 @@ export default function IndustriaHubPage() {
           <MotionSection>
             <p className="text-muted-foreground font-body leading-relaxed">
               Trabajamos con pymes chilenas de 10 a 200 personas. El método es el mismo
-              en todos los casos: cuatro fases, doce semanas, resultados medibles. Lo que
+              en todos los casos: cuatro fases y resultados medibles; el plazo depende del alcance. Lo que
               cambia es el punto de partida. No es lo mismo ordenar una planta de alimentos
               con órdenes de trabajo en papel que un estudio de arquitectura que pierde
               horas sin facturar.
