@@ -2,19 +2,18 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
 import {
-  ShoppingBag,
   Factory,
-  Briefcase,
   Stethoscope,
   Truck,
   ArrowRight,
   Building2,
 } from "lucide-react";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Consultoría de procesos por industria — 0kbot",
+  title: "Consultoría de procesos por industria",
   description:
-    "Mejora de procesos y automatización para pymes chilenas por sector: retail, manufactura, servicios profesionales, salud y logística. Metodología de 12 semanas.",
+    "Mejora de procesos y automatización para pymes chilenas por sector: retail, manufactura, servicios profesionales, salud y logística. Metodología Lean.",
   keywords: [
     "consultoría procesos por industria Chile",
     "automatización pymes Chile",
@@ -26,9 +25,10 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://0kbot.com/industria" },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Consultoría de procesos por industria | 0kbot",
     description:
-      "Mismo método Lean de 12 semanas, adaptado a los dolores y herramientas de cada sector.",
+      "Mismo método Lean, adaptado a los dolores y herramientas de cada sector.",
     url: "https://0kbot.com/industria",
     siteName: "0kbot",
     locale: "es_CL",
@@ -38,28 +38,16 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Consultoría de procesos por industria | 0kbot",
     description:
-      "Retail, manufactura, servicios profesionales, salud y logística. Método Lean de 12 semanas.",
+      "Retail, manufactura, servicios profesionales, salud y logística. Método Lean.",
   },
 };
 
 const industrias = [
   {
-    slug: "retail",
-    icon: ShoppingBag,
-    title: "Retail y comercio",
-    desc: "Inventario, múltiples canales y reposición manual. Sincronizamos Bsale, Shopify, Mercado Libre y WhatsApp.",
-  },
-  {
     slug: "manufactura",
     icon: Factory,
     title: "Manufactura y producción",
     desc: "Órdenes de trabajo en papel, trazabilidad de lote y mermas. Llevamos planta a tableros con datos reales.",
-  },
-  {
-    slug: "servicios-profesionales",
-    icon: Briefcase,
-    title: "Servicios profesionales",
-    desc: "Time tracking, facturación por proyecto y pipeline comercial. Menos planillas, más visibilidad.",
   },
   {
     slug: "salud",
@@ -102,7 +90,7 @@ export default function IndustriaHubPage() {
             Consultoría de procesos por industria
           </h1>
           <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
-            Misma metodología Lean de 12 semanas. Adaptada a los dolores, herramientas
+            Misma metodología Lean. Adaptada a los dolores, herramientas
             y jerga de tu sector.
           </p>
         </div>
@@ -114,7 +102,7 @@ export default function IndustriaHubPage() {
           <MotionSection>
             <p className="text-muted-foreground font-body leading-relaxed">
               Trabajamos con pymes chilenas de 10 a 200 personas. El método es el mismo
-              en todos los casos: cuatro fases, doce semanas, resultados medibles. Lo que
+              en todos los casos: cuatro fases y resultados medibles; el plazo depende del alcance. Lo que
               cambia es el punto de partida. No es lo mismo ordenar una planta de alimentos
               con órdenes de trabajo en papel que un estudio de arquitectura que pierde
               horas sin facturar.
@@ -192,14 +180,14 @@ export default function IndustriaHubPage() {
             ¿Quieres ver cómo aplicaría a tu operación?
           </h2>
           <p className="text-white/75 font-body mb-8 max-w-xl mx-auto">
-            En 30 minutos de diagnóstico identificamos el proceso con mayor impacto y
-            proponemos por dónde empezar.
+            En una conversación inicial de 30 minutos sin costo revisamos tu caso y te
+            decimos si conviene hacer el diagnóstico de tu operación.
           </p>
           <Link
             href="/contacto"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </Link>
         </div>
       </section>

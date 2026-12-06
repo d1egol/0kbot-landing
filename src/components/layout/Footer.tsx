@@ -7,11 +7,11 @@ const footerLinks = [
   {
     title: "Servicios",
     links: [
-      { label: "Diagnóstico de tu operación", href: "/#servicios" },
-      { label: "Diseño de solución a medida", href: "/#servicios" },
-      { label: "Automatización de procesos", href: "/#servicios" },
-      { label: "Planificación óptima", href: "/#servicios" },
-      { label: "Simulador de cambios", href: "/#servicios" },
+      { label: "Diagnóstico de tu operación", href: "/#servicio-radiografia" },
+      { label: "Automatización de procesos", href: "/#servicio-automatizacion" },
+      { label: "Diseño de solución a medida", href: "/#servicio-diseno-a-medida" },
+      { label: "Planificación óptima", href: "/#servicio-optimizacion" },
+      { label: "Simulador de cambios", href: "/#servicio-gemelo-de-proceso" },
       { label: "Demo: optimizador de turnos", href: "/demos/turnos" },
     ],
   },
@@ -19,9 +19,7 @@ const footerLinks = [
     title: "Empresa",
     links: [
       { label: "Cómo trabajamos", href: "/#como-trabajamos" },
-      { label: "Cómo trabajamos", href: "/como-trabajamos" },
       { label: "Escenarios y soluciones", href: "/casos" },
-      { label: "Recursos", href: "/recursos" },
       { label: "Calculadora ROI", href: "/calculadora-roi" },
       { label: "Comparativas", href: "/comparar" },
       { label: "Herramientas", href: "/herramientas" },
@@ -34,14 +32,12 @@ const footerLinks = [
       { label: "Mejora de procesos pymes", href: "/mejora-de-procesos" },
       { label: "Cuándo conviene IA en tu pyme", href: "/ia-para-pymes" },
       { label: "Automatización de procesos", href: "/automatizacion-procesos-chile" },
-      { label: "Digitalizar tu operación paso a paso", href: "/transformacion-digital-pymes" },
     ],
   },
   {
     title: "Blog",
     links: [
       { label: "IA para pymes Chile 2026", href: "/blog/ia-para-pymes-chile" },
-      { label: "Señales de ineficiencia operativa", href: "/blog/5-senales-operacion-sangrando-plata" },
       { label: "Automatizar WhatsApp en pymes", href: "/blog/automatizacion-whatsapp-pymes" },
       { label: "Herramientas IA para empresas chilenas", href: "/blog/herramientas-ia-chile" },
       { label: "Reducir horas extras con automatización", href: "/blog/reducir-horas-extras-automatizacion" },
@@ -64,7 +60,7 @@ export default function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="container-wide py-16 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.35fr_repeat(5,minmax(0,1fr))] gap-10 lg:gap-6">
           {/* Brand */}
           <div>
             <h3 className="sr-only">0kbot</h3>
@@ -95,16 +91,32 @@ export default function Footer() {
                 {col.title}
               </h4>
               <ul className="space-y-2.5">
-                {col.links.map((link) => (
-                  <li key={link.label}>
-                    <Link
-                      href={link.href}
-                      className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
-                    >
-                      {link.label}
-                    </Link>
-                  </li>
-                ))}
+                {col.links.map((link) => {
+                  const isDownload = link.href === BROCHURE_URL;
+                  const isExternal = link.href.startsWith("http") || link.href.startsWith("mailto:");
+                  return (
+                    <li key={`${col.title}-${link.label}`}>
+                      {isDownload || isExternal ? (
+                        <a
+                          href={link.href}
+                          download={isDownload || undefined}
+                          target={link.href.startsWith("http") ? "_blank" : undefined}
+                          rel={link.href.startsWith("http") ? "noopener noreferrer" : undefined}
+                          className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+                        >
+                          {link.label}
+                        </a>
+                      ) : (
+                        <Link
+                          href={link.href}
+                          className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+                        >
+                          {link.label}
+                        </Link>
+                      )}
+                    </li>
+                  );
+                })}
               </ul>
             </div>
           ))}

@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import CalculadoraROI from "./CalculadoraROI";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Calculadora de ROI de automatización para pymes Chile — 0kbot",
+  title: "Calculadora de ROI de automatización para pymes",
   description:
     "Calcula cuánto ahorrarías automatizando procesos en tu pyme. Inversión, payback y ROI a 12 meses, en 30 segundos y gratis.",
   keywords: [
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://0kbot.com/calculadora-roi" },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Calculadora de ROI de automatización para pymes | 0kbot",
     description:
       "Calcula cuánto ahorrarías automatizando procesos en tu pyme. Inversión, payback y ROI a 12 meses, en 30 segundos y gratis.",
@@ -156,9 +158,10 @@ export default function CalculadoraROIPage() {
               equipo y la complejidad de tu operación.
             </p>
             <p className="text-muted-foreground font-body leading-relaxed">
-              Si quieres un número preciso para tu empresa, agenda un
-              diagnóstico gratuito de 30 minutos. Revisamos tu operación real y
-              te entregamos una propuesta con supuestos verificados.
+              Si quieres un número preciso para tu empresa, agenda una
+              conversación inicial de 30 minutos sin costo para una primera lectura. El
+              diagnóstico de tu operación ($290.000 + IVA, precio fijo) verifica los supuestos
+              con tus datos y cierra con una propuesta a precio cerrado.
             </p>
           </div>
         </div>
@@ -171,13 +174,13 @@ export default function CalculadoraROIPage() {
             ¿Quieres un número preciso para tu empresa?
           </h2>
           <p className="text-white/75 font-body mb-8">
-            Un diagnóstico de 30 minutos reemplaza la estimación por un plan concreto.
+            En 30 minutos sin costo revisamos tu caso; el diagnóstico de tu operación reemplaza la estimación por números de tu empresa.
           </p>
           <Link
             href="/contacto?fuente=calculadora-roi"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </Link>
         </div>
       </section>

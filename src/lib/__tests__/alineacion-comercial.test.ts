@@ -1,0 +1,187 @@
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { describe, expect, it } from "vitest";
+import * as serviciosMod from "../servicios";
+import { FAQ_HOME } from "../faq-home";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import ServiciosSection from "../../components/home/ServiciosSection";
+import { serviciosJsonLd } from "../servicios-jsonld";
+
+const ROOT = resolve(__dirname, "../../..");
+const leer = (rel: string) => readFileSync(resolve(ROOT, rel), "utf8");
+
+describe("alineación comercial PR #2 (4-dic / salida 7-dic)", () => {
+  it("catálogo sin precio de lista y con 3 cupos de diagnóstico en diciembre dentro de 5", () => {
+    expect((serviciosMod as Record<string, unknown>).CUPOS_DIAGNOSTICO_DICIEMBRE).toBe(3);
+    expect(serviciosMod.CUPOS_LANZAMIENTO).toBe(5);
+    for (const s of serviciosMod.SERVICIOS) {
+      expect("lista" in s).toBe(false);
+    }
+  });
+
+  it("diagnóstico refleja la versión breve aprobada (1 proceso, 3 frentes, descontable y garantía)", () => {
+    const diag = serviciosMod.SERVICIOS.find((s) => s.slug === "radiografia");
+    expect(diag).toBeDefined();
+    expect(diag!.plazo).toBe("5 a 7 días hábiles");
+    expect(diag!.queTeLlevas).toMatch(/proceso/i);
+    expect(diag!.queTeLlevas).toMatch(/tres frentes de ahorro/i);
+    expect(diag!.queTeLlevas).toMatch(/descontable/i);
+    expect(diag!.queTeLlevas).toMatch(/devolución/i);
+    expect(diag!.queTeLlevas).not.toMatch(/3 procesos/i);
+    expect(diag!.queTeLlevas).not.toMatch(/plan de 90 días/i);
+  });
+
+  it("PUERTAS_PORTADA está reordenado de menor a mayor compromiso y tiene slugs válidos", () => {
+    const orden = serviciosMod.PUERTAS_PORTADA.map((p) => (p as { slug?: string }).slug);
+    expect(orden).toEqual([
+      "radiografia",
+      "automatizacion",
+      "diseno-a-medida",
+      "optimizacion",
+      "gemelo-de-proceso",
+    ]);
+    const slugsValidos = new Set(serviciosMod.SERVICIOS.map((s) => s.slug));
+    for (const slug of orden) {
+      expect(slugsValidos.has(slug ?? "")).toBe(true);
+    }
+  });
+
+  it("JSON-LD: cada servicio apunta a un #servicio-<slug> distinto que existe en la sección renderizada", () => {
+    const urls = serviciosJsonLd.itemListElement.map((e) => e.item.url);
+    expect(urls.length).toBe(serviciosMod.PUERTAS_PORTADA.length);
+    expect(new Set(urls).size).toBe(urls.length);
+    const html = renderToStaticMarkup(createElement(ServiciosSection));
+    for (const u of urls) {
+      const ancla = u.split("#")[1];
+      expect(ancla, u).toMatch(/^servicio-/);
+      expect(html, u).toContain(`id="${ancla}"`);
+    }
+  });
+
+  it("page.tsx ubica DemoPreviewSection antes de ServiciosSection y sin JSON-LD con anclas huérfanas", () => {
+    const page = leer("src/app/page.tsx");
+    const posDemo = page.indexOf("<DemoPreviewSection");
+    const posServicios = page.indexOf("<ServiciosSection");
+    expect(posDemo).toBeGreaterThan(-1);
+    expect(posServicios).toBeGreaterThan(-1);
+    expect(posDemo).toBeLessThan(posServicios);
+  });
+
+  it("FAQ #1 refleja los 3 cupos de diciembre, descuento a 30 días y garantía", () => {
+    const faqPrecio = FAQ_HOME[0];
+    expect(faqPrecio.respuesta).toMatch(/\$290\.000 \+ IVA/);
+    expect(faqPrecio.respuesta).toMatch(/3 cupos/i);
+    expect(faqPrecio.respuesta).toMatch(/100 % descontable si avanzas en 30 días/i);
+    expect(faqPrecio.respuesta).toMatch(/devolución del anticipo/i);
+    expect(faqPrecio.respuesta).toMatch(/entregable/i);
+    expect(faqPrecio.respuesta).toMatch(/conversación de 30 minutos no tiene costo/i);
+  });
+
+  it("la tarjeta renderizada del diagnóstico muestra $290.000 + IVA como precio fijo, sin «desde»", () => {
+    const html = renderToStaticMarkup(createElement(ServiciosSection));
+    const i = html.indexOf("servicio-radiografia");
+    expect(i).toBeGreaterThan(-1);
+    const tarjeta = html.slice(i, html.indexOf("</li>", i));
+    expect(tarjeta).toMatch(/\$290\.000 \+ IVA/);
+    expect(tarjeta).not.toMatch(/desde/i);
+    // las demás puertas con precio variable conservan «desde»
+    const j = html.indexOf("servicio-automatizacion");
+    expect(html.slice(j, html.indexOf("</li>", j))).toMatch(/desde/i);
+  });
+
+  it("páginas públicas no ofrecen «diagnóstico gratuito», 12 semanas ni 3 procesos gratis", () => {
+    for (const f of [
+      "src/app/contacto/page.tsx",
+      "src/app/automatizacion-procesos-chile/page.tsx",
+      "src/content/blog/reducir-horas-extras-automatizacion.mdx",
+      "src/content/blog/cuanto-cuesta-automatizar-pyme-chile.mdx",
+      "src/app/contacto/ContactoClient.tsx",
+      "src/app/calculadora-roi/page.tsx",
+      "src/app/casos/page.tsx",
+      "src/app/casos/[industry]/page.tsx",
+      "src/app/industria/page.tsx",
+      "src/app/ia-para-pymes/page.tsx",
+      "src/app/industria/logistica/page.tsx",
+      "src/app/industria/manufactura/page.tsx",
+      "src/app/industria/salud/page.tsx",
+      "src/app/herramientas/n8n/page.tsx",
+      "src/app/herramientas/google-workspace/page.tsx",
+      "src/components/home/SolucionSection.tsx",
+      "src/app/herramientas/page.tsx",
+      "src/app/comparar/page.tsx",
+      "src/app/comparar/automatizar-vs-contratar-mas-gente/page.tsx",
+      "src/lib/email-templates/diagnostico-confirmation.ts",
+    ]) {
+      const t = leer(f);
+      expect(t, f).not.toMatch(/diagnóstico gratuito|diagnostico gratuito|diagnóstico gratis|diagnóstico inicial es gratuito|12 semanas|doce semanas|semanas 11|sem\. 11|plan de implementación gratis|en\s+60 minutos|30 minutos de diagnóstico|diagnóstico de 30 minutos|llamada de diagnóstico|propuesta con supuestos verificados|Agendar diagnóstico/i);
+    }
+  });
+
+  it("ContactModal no pasa nombre ni correo por la URL de la agenda", () => {
+    const modal = leer("src/components/ui/ContactModal.tsx");
+    expect(modal).not.toMatch(/URLSearchParams/);
+    expect(modal).not.toMatch(/window\.location\.href = `\$\{AGENDA_URL\}\$\{sep\}/);
+  });
+
+  it("demo de turnos: CTA con condiciones completas, 40 horas y sin «no se envía ningún dato»", () => {
+    const demo = leer("src/app/demos/turnos/page.tsx");
+    expect(demo).toMatch(/3 cupos/i);
+    expect(demo).toMatch(/devol(?:vemos el|ución del) anticipo/i);
+    expect(demo).toMatch(/valor del diagnóstico/i);
+    expect(demo).not.toMatch(/malla de turnos 42 horas/);
+    expect(demo).not.toMatch(/no se envía ningún dato/i);
+  });
+
+  it("folleto: 5–7 días hábiles y condición de la garantía", () => {
+    const b = leer("docs/brochure/brochure.html");
+    expect(b).toMatch(/5.{1,3}7 días hábiles/);
+    expect(b).not.toMatch(/5.7 d</);
+    expect(b).toMatch(/entregable/i);
+  });
+
+  it("llms.txt y brochure.html están sincronizados (sin precio de lista ni 3 procesos / 90 días)", () => {
+    const llms = leer("public/llms.txt");
+    const brochure = leer("docs/brochure/brochure.html");
+
+    expect(llms).not.toMatch(/Lista \$490\.000|3 procesos mapeados|plan de 90 días/i);
+    expect(llms).toMatch(/3 cupos/i);
+    expect(llms).toMatch(/descontable/i);
+
+    expect(brochure).toMatch(/\+56 9 4082 9815/);
+    expect(brochure).toMatch(/3 cupos/i);
+    expect(brochure).not.toMatch(/plan de 90 días/i);
+    // Reordenado: Automatización antes de Diseño de solución a medida
+    expect(brochure.indexOf("Automatización")).toBeLessThan(
+      brochure.indexOf("Diseño de solución a medida")
+    );
+  });
+
+  it("Footer no tiene enlaces duplicados en la misma columna, usa 6 columnas en lg y <a> para el PDF", () => {
+    const footer = leer("src/components/layout/Footer.tsx");
+    const ocurrenciasComo = footer.match(/label:\s*"Cómo trabajamos"/g) ?? [];
+    expect(ocurrenciasComo.length).toBe(1);
+    expect(footer).not.toMatch(/lg:grid-cols-5/);
+    // El PDF debe evitar Next.js <Link> para no disparar prefetch ?_rsc= 404
+    expect(footer).toMatch(/download/);
+  });
+
+  it("ContactModal usa AGENDA_URL y texto neutro (sin hardcodear Calendly)", () => {
+    const modal = leer("src/components/ui/ContactModal.tsx");
+    expect(modal).toMatch(/AGENDA_URL/);
+    expect(modal).not.toMatch(/CALENDLY_URL/);
+    expect(modal).not.toMatch(/Redirigiendo a Calendly/i);
+  });
+
+  it("/demos/turnos captura leads con OpenModalButton, no promete 42 h en <title> ni usa nombre viejo de servicio", () => {
+    const demoPage = leer("src/app/demos/turnos/page.tsx");
+    expect(demoPage).toMatch(/OpenModalButton/);
+    expect(demoPage).not.toMatch(/Prueba de valor de optimización/i);
+    expect(demoPage).not.toMatch(/const TITULO = .*42 horas/i);
+  });
+
+  it("FloatingCTA observa también <footer> para no superponerse sobre el pie de página móvil", () => {
+    const floating = leer("src/components/ui/FloatingCTA.tsx");
+    expect(floating).toMatch(/querySelector\(["']footer["']\)/);
+  });
+});

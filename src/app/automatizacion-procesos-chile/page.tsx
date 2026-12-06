@@ -6,7 +6,7 @@ import { ArrowRight, CheckCircle2, Workflow, Database, Zap, BarChart2 } from "lu
 export const metadata: Metadata = {
   title: "Automatización de procesos para pymes en Chile",
   description:
-    "Consultora de procesos en Chile. Primero ordenamos el flujo, después automatizamos lo repetitivo. Sin amplificar caos. Resultados medibles en 12 semanas.",
+    "Consultora de procesos en Chile. Primero ordenamos el flujo, después automatizamos lo repetitivo. Sin amplificar caos. Resultados medibles.",
   keywords: [
     "automatización de procesos Chile",
     "consultora de procesos Chile",
@@ -18,14 +18,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Automatización de procesos para pymes en Chile | 0kbot",
     description:
-      "Primero ordenamos el proceso, después automatizamos. 12 semanas con resultados medibles, sin amplificar caos operativo.",
+      "Primero ordenamos el proceso, después automatizamos. con resultados medibles, sin amplificar caos operativo.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Automatización de procesos para pymes en Chile | 0kbot",
     description:
-      "Primero ordenamos, después automatizamos. 12 semanas con resultados medibles.",
+      "Primero ordenamos, después automatizamos. con resultados medibles.",
   },
   alternates: { canonical: "https://0kbot.com/automatizacion-procesos-chile" },
 };
@@ -77,7 +77,7 @@ const faqItems = [
   },
   {
     q: "¿Cuánto tiempo toma automatizar un proceso?",
-    a: "Una automatización simple sobre un proceso ya ordenado puede estar en producción en 1–2 semanas. Proyectos más complejos con varias integraciones toman 6–10 semanas. Nuestro programa completo es de 12 semanas e incluye ordenar, automatizar y medir.",
+    a: "Una automatización simple sobre un proceso ya ordenado puede estar en producción en 1–2 semanas. Proyectos más complejos con varias integraciones toman 6–10 semanas. Cada proyecto incluye ordenar, automatizar y medir, con plazo y precio cerrados antes de partir.",
   },
   {
     q: "¿Necesito cambiar todos mis sistemas para automatizar?",
@@ -133,10 +133,10 @@ export default function AutomatizacionProcesosChilePage() {
               href="/contacto"
               className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white rounded-lg font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
             >
-              Diagnóstico gratuito <ArrowRight size={16} />
+              30 minutos sin costo <ArrowRight size={16} />
             </Link>
             <Link
-              href="/servicios"
+              href="/#servicios"
               className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white rounded-lg font-semibold font-body text-sm hover:bg-white/20 transition-colors"
             >
               Ver servicios →
@@ -222,14 +222,14 @@ export default function AutomatizacionProcesosChilePage() {
         <div className="container-narrow">
           <MotionSection>
             <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-6">
-              Cómo trabajamos: de cero a automatización en 12 semanas
+              Cómo trabajamos: de cero a automatización, paso a paso
             </h2>
             <p className="text-muted-foreground font-body mb-8 leading-relaxed">
               Nuestro proceso tiene 4 etapas, está diseñado para no interrumpir tu
               operación actual, y define desde el inicio cómo vamos a medir los resultados.
             </p>
             <Link
-              href="/como-trabajamos"
+              href="/#como-trabajamos"
               className="inline-flex items-center gap-2 text-primary font-medium font-body hover:gap-3 transition-all"
             >
               Ver metodología completa <ArrowRight size={16} />
@@ -268,14 +268,14 @@ export default function AutomatizacionProcesosChilePage() {
             ¿Qué proceso te está quitando más tiempo?
           </h2>
           <p className="text-white/75 font-body mb-8 max-w-xl mx-auto">
-            En 30 minutos identificamos los 3 procesos con mayor impacto en tu empresa
+            En 30 minutos, sin costo, conversamos sobre los procesos con mayor impacto en tu empresa
             y te decimos exactamente cómo automatizarlos.
           </p>
           <Link
             href="/contacto"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </Link>
         </div>
       </section>

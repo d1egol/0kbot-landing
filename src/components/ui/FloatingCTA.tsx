@@ -11,22 +11,29 @@ export default function FloatingCTA() {
 
   useEffect(() => {
     const ctaEl = document.getElementById("contacto");
+    const footerEl = document.querySelector("footer");
     let ctaSectionVisible = false;
+    let footerVisible = false;
 
-    const sectionObserver = ctaEl
-      ? new IntersectionObserver(
-          ([entry]) => {
-            ctaSectionVisible = entry.isIntersecting;
-            update();
-          },
-          { threshold: 0.1 }
-        )
-      : null;
+    const sectionObserver =
+      ctaEl || footerEl
+        ? new IntersectionObserver(
+            (entries) => {
+              for (const entry of entries) {
+                if (entry.target === ctaEl) ctaSectionVisible = entry.isIntersecting;
+                if (entry.target === footerEl) footerVisible = entry.isIntersecting;
+              }
+              update();
+            },
+            { threshold: 0.05 }
+          )
+        : null;
 
     if (ctaEl && sectionObserver) sectionObserver.observe(ctaEl);
+    if (footerEl && sectionObserver) sectionObserver.observe(footerEl);
 
     function update() {
-      setVisible(window.scrollY > 300 && !ctaSectionVisible);
+      setVisible(window.scrollY > 300 && !ctaSectionVisible && !footerVisible);
     }
 
     window.addEventListener("scroll", update, { passive: true });

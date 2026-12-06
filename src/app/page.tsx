@@ -12,9 +12,9 @@ import FAQSection from "@/components/home/FAQSection";
 import CTAFinalSection from "@/components/home/CTAFinalSection";
 import FloatingCTA from "@/components/ui/FloatingCTA";
 import { FAQ_HOME } from "@/lib/faq-home";
-import { SERVICIOS } from "@/lib/servicios";
+import { serviciosJsonLd } from "@/lib/servicios-jsonld";
 
-const TITULO = "0kbot — Ingeniería de sistemas con IA: automatización y optimización en Chile";
+const TITULO = "0kbot — Ingeniería de sistemas e IA para empresas en Chile";
 const DESCRIPCION =
   "Ordenamos la información de tu empresa, automatizamos lo que hoy se hace a mano y te ayudamos a decidir mejor. Soluciones a medida para cada rubro, con precio cerrado.";
 
@@ -47,23 +47,6 @@ const faqJsonLd = {
   })),
 };
 
-const serviciosJsonLd = {
-  "@context": "https://schema.org",
-  "@type": "ItemList",
-  name: "Servicios de 0kbot",
-  itemListElement: SERVICIOS.map((s, i) => ({
-    "@type": "ListItem",
-    position: i + 1,
-    item: {
-      "@type": "Service",
-      name: s.nombre,
-      description: s.queTeLlevas,
-      provider: { "@id": "https://0kbot.com/#business" },
-      areaServed: "CL",
-      url: `https://0kbot.com/#servicio-${s.slug}`,
-    },
-  })),
-};
 
 export default function HomePage() {
   return (
@@ -73,12 +56,12 @@ export default function HomePage() {
       <HeroSection />
       <SolucionesSection />
       <AntesDespuesSection />
-      <AbanicoSection />
       <RubrosSection />
+      <DemoPreviewSection />
       <ComoTrabajamosSection />
       <ServiciosSection />
       <GarantiasSection />
-      <DemoPreviewSection />
+      <AbanicoSection />
       <FAQSection />
       <CTAFinalSection />
       <FloatingCTA />

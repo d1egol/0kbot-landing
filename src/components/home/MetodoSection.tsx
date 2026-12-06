@@ -57,7 +57,7 @@ export default function MetodoSection() {
           <h2 className="font-heading text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-foreground">
             Detectar → Ordenar → Automatizar → Medir.
             <br />
-            En 12 semanas, tu operación deja de depender de nosotros.
+            Al final, tu operación deja de depender de nosotros.
           </h2>
         </MotionSection>
 

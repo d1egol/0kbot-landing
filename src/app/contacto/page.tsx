@@ -3,18 +3,18 @@ import { Suspense } from "react";
 import ContactoClient from "./ContactoClient";
 
 export const metadata: Metadata = {
-  title: "Agendar diagnóstico gratuito de procesos",
+  title: "Agendar 30 minutos sin costo",
   description:
     "Agenda una llamada de 30 minutos sin compromiso. Te mostramos dónde pierde tiempo y dinero tu empresa con números reales. Consultora de procesos para pymes en Chile.",
   keywords: [
     "diagnóstico procesos pymes Chile",
     "agendar consultoría procesos",
-    "diagnóstico gratuito automatización",
+    "conversación inicial sin costo automatización",
     "consultoría gratis pymes Chile",
   ],
   alternates: { canonical: "https://0kbot.com/contacto" },
   openGraph: {
-    title: "Agendar Diagnóstico Gratuito de Procesos | 0kbot",
+    title: "Agendar 30 minutos sin costo | 0kbot",
     description:
       "Agenda una llamada de 30 minutos sin compromiso. Te mostramos dónde pierde tiempo y dinero tu empresa.",
     url: "https://0kbot.com/contacto",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Agendar Diagnóstico Gratuito de Procesos | 0kbot",
+    title: "Agendar 30 minutos sin costo | 0kbot",
     description:
       "30 minutos sin compromiso. Te mostramos dónde pierde tiempo y dinero tu empresa con números reales.",
   },
@@ -43,7 +43,7 @@ const contactJsonLd = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
   name: "Contacto — 0kbot",
-  description: "Agenda tu diagnóstico gratuito de procesos con 0kbot.",
+  description: "Agenda una conversación inicial de 30 minutos sin costo con 0kbot.",
   url: "https://0kbot.com/contacto",
   mainEntity: {
     "@type": "ContactPoint",
@@ -64,6 +64,22 @@ export default function ContactoPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(contactJsonLd) }}
       />
+      {/* El H1 va fuera del Suspense: ContactoClient lee ?dolor= y sin esto el HTML inicial salía sin H1. */}
+      <section className="hero-gradient text-primary-foreground py-20 md:py-28">
+        <div className="container-wide">
+          <span className="text-sm font-medium text-primary-foreground/60 uppercase tracking-wider">
+            Contacto
+          </span>
+          <h1 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold mt-3 mb-4 max-w-3xl">
+            Agenda 30 minutos sin costo para revisar tu operación
+          </h1>
+          <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
+            30 minutos para entender dónde pierde tiempo y dinero tu empresa.
+            Sin compromiso. Sin teoría.
+          </p>
+        </div>
+      </section>
+
       <Suspense>
         <ContactoClient />
       </Suspense>

@@ -62,6 +62,16 @@ describe("modelo de turnos", () => {
     });
   }
 
+  it("escenario seguridad 24/7 existe, cubre demanda y mejora sobre la regla de planilla", () => {
+    const esc = ESCENARIOS.seguridad;
+    expect(esc).toBeDefined();
+    const optimo = resolver(esc.demanda);
+    const planilla = planDePlanilla(esc.demanda, COSTOS_DEMO);
+    expect(optimo).not.toBeNull();
+    expect(cumpleDemanda(optimo!, esc.demanda)).toBe(true);
+    expect(optimo!.costo).toBeLessThan(planilla.costo);
+  });
+
   it("evaluar cuenta cobertura por día", () => {
     const dot = [
       [1, 0, 0, 0, 0, 0, 0], // libres lunes y martes

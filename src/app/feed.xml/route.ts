@@ -1,4 +1,4 @@
-import { getAllPosts } from "@/lib/blog";
+import { getAllPosts, postHref } from "@/lib/blog";
 
 export async function GET() {
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://0kbot.com";
@@ -6,7 +6,7 @@ export async function GET() {
 
   const items = posts
     .map((post) => {
-      const url = `${baseUrl}/blog/${post.slug}`;
+      const url = `${baseUrl}${postHref(post)}`;
       const pubDate = new Date(post.date).toUTCString();
       return `    <item>
       <title><![CDATA[${post.title}]]></title>

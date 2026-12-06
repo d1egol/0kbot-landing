@@ -7,8 +7,8 @@ import OpenModalButton from "@/components/ui/OpenModalButton";
 const pasos = [
   "Agendas una llamada de 30 minutos.",
   "Conversamos sobre tu operación y tus desafíos.",
-  "Te damos un diagnóstico con números reales.",
-  "Si hay fit, te proponemos un plan de acción.",
+  "Si vale la pena, te proponemos el diagnóstico de tu operación: $290.000 + IVA, precio fijo, 5 a 7 días hábiles.",
+  "El diagnóstico cierra con una propuesta a precio cerrado; si avanzas dentro de 30 días, su valor se descuenta.",
 ];
 
 export default function ContactoClient() {
@@ -17,22 +17,6 @@ export default function ContactoClient() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="hero-gradient text-primary-foreground py-20 md:py-28">
-        <div className="container-wide">
-          <span className="text-sm font-medium text-primary-foreground/60 uppercase tracking-wider">
-            Contacto
-          </span>
-          <h1 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold mt-3 mb-4 max-w-3xl">
-            Agenda tu diagnóstico gratuito de procesos
-          </h1>
-          <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
-            30 minutos para entender dónde pierde tiempo y dinero tu empresa.
-            Sin compromiso. Sin teoría.
-          </p>
-        </div>
-      </section>
-
       {/* CTA + Info */}
       <section className="section-padding bg-background">
         <div className="container-wide">
@@ -103,7 +87,7 @@ export default function ContactoClient() {
 
               <div className="bg-muted rounded-xl p-6 space-y-3">
                 {[
-                  "Sin costo ni compromiso",
+                  "Conversación de 30 minutos sin costo",
                   "Resultados con números reales",
                   "Recomendación honesta aunque no trabajemos juntos",
                 ].map((item) => (

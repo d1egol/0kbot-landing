@@ -8,15 +8,15 @@ export default function DiagnosticoSection() {
       <div className="container-content">
         <MotionSection className="text-center">
           <span className="inline-block text-xs font-medium uppercase tracking-wider text-accent mb-4">
-            Diagnóstico gratuito
+            Conversación de 30 minutos sin costo
           </span>
           <h2 className="font-heading text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-foreground mb-4">
             ¿Cuánto le está costando a tu empresa?
           </h2>
           <p className="text-muted-foreground font-body max-w-xl mx-auto mb-8">
-            Responde unas preguntas rápidas (menos de 2 minutos) y agenda tu
-            llamada de diagnóstico. Sin compromiso, sin teoría. Solo números
-            reales sobre tu operación.
+            Responde unas preguntas rápidas (menos de 2 minutos) y agenda una
+            conversación inicial de 30 minutos sin costo. Sin compromiso, sin teoría.
+            Si conviene, te proponemos el diagnóstico de tu operación.
           </p>
         </MotionSection>
 

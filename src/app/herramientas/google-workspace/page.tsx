@@ -3,9 +3,10 @@ import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
 import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/constants";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Google Workspace para pymes en Chile — implementación con 0kbot",
+  title: "Google Workspace para pymes en Chile: implementación",
   description:
     "Sacarle el jugo a Gmail, Drive, Sheets y Apps Script. Formularios de captura, dashboards livianos y automatizaciones para pymes chilenas sin pagar extra.",
   keywords: [
@@ -19,9 +20,10 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://0kbot.com/herramientas/google-workspace" },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Google Workspace para pymes en Chile — implementación con 0kbot",
     description:
-      "Formularios, dashboards y automatizaciones con las herramientas que tu pyme ya tiene. Método Lean de 12 semanas.",
+      "Formularios, dashboards y automatizaciones con las herramientas que tu pyme ya tiene. Método Lean.",
     url: "https://0kbot.com/herramientas/google-workspace",
     siteName: "0kbot",
     locale: "es_CL",
@@ -84,10 +86,10 @@ const casos = [
 ];
 
 const fases = [
-  { num: "01", title: "Diagnóstico (sem. 1–2)", desc: "Revisamos qué estás usando de Workspace y qué no. La mayoría de las pymes usa el 20% de lo que paga." },
-  { num: "02", title: "Diseño (sem. 3–4)", desc: "Priorizamos 2–3 flujos donde Sheets, Forms o Apps Script resuelven sin sumar herramientas. No siempre hay que comprar algo nuevo." },
-  { num: "03", title: "Implementación (sem. 5–10)", desc: "Construimos formularios, dashboards y scripts. Dejamos documentación corta para que el equipo entienda cómo está armado." },
-  { num: "04", title: "Medición (sem. 11–12)", desc: "Revisamos adopción, errores y tiempo ahorrado." },
+  { num: "01", title: "Diagnóstico", desc: "Revisamos qué estás usando de Workspace y qué no. La mayoría de las pymes usa el 20% de lo que paga." },
+  { num: "02", title: "Diseño", desc: "Priorizamos 2–3 flujos donde Sheets, Forms o Apps Script resuelven sin sumar herramientas. No siempre hay que comprar algo nuevo." },
+  { num: "03", title: "Implementación", desc: "Construimos formularios, dashboards y scripts. Dejamos documentación corta para que el equipo entienda cómo está armado." },
+  { num: "04", title: "Medición", desc: "Revisamos adopción, errores y tiempo ahorrado." },
 ];
 
 const limitaciones = [
@@ -193,7 +195,7 @@ export default function GoogleWorkspacePage() {
         <div className="container-narrow">
           <MotionSection>
             <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4">
-              Cómo lo implementamos: método Lean de 12 semanas
+              Cómo lo implementamos: método Lean
             </h2>
             <p className="text-muted-foreground font-body mb-8 leading-relaxed">
               Workspace es trampa: parece fácil y por eso muchas pymes terminan
@@ -214,7 +216,7 @@ export default function GoogleWorkspacePage() {
               ))}
             </div>
             <Link
-              href="/como-trabajamos"
+              href="/#como-trabajamos"
               className="inline-flex items-center gap-2 text-primary font-medium font-body hover:gap-3 transition-all"
             >
               Ver metodología completa <ArrowRight size={16} />
@@ -304,7 +306,7 @@ export default function GoogleWorkspacePage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </a>
         </div>
       </section>

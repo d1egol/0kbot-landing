@@ -1,6 +1,11 @@
 import MotionSection from "@/components/ui/MotionSection";
 import OpenModalButton from "@/components/ui/OpenModalButton";
-import { CUPOS_LANZAMIENTO, FIN_LANZAMIENTO, PUERTAS_PORTADA } from "@/lib/servicios";
+import {
+  CUPOS_DIAGNOSTICO_DICIEMBRE,
+  CUPOS_LANZAMIENTO,
+  FIN_LANZAMIENTO,
+  PUERTAS_PORTADA,
+} from "@/lib/servicios";
 import {
   ScanSearch,
   PenTool,
@@ -24,7 +29,7 @@ const ICONOS: Record<string, LucideIcon> = {
   "planificador-operado": RefreshCw,
 };
 
-/** Lista compacta: nombre, una línea simple y precio. El detalle va en la propuesta. */
+/** Lista compacta ordenada de menor a mayor compromiso. Cada ítem expone su ancla #servicio-<slug>. */
 export default function ServiciosSection() {
   return (
     <section id="servicios" className="bg-background py-20 lg:py-28">
@@ -36,13 +41,19 @@ export default function ServiciosSection() {
               Precios claros, desde el primer paso.
             </h2>
             <p className="text-base text-muted-foreground font-body leading-relaxed">
-              Cada proyecto se evalúa en particular y se cierra con precio fijo. Estos son valores de
-              referencia para partir, netos, más IVA.
+              Cada proyecto se evalúa en particular y se cierra con precio fijo. Valores netos, más IVA,
+              facturados por 0KBOT CONSULTING SPA.
             </p>
-            <p className="rounded-xl border border-primary/30 bg-primary/5 px-4 py-3 text-sm font-body text-foreground">
-              <strong>Precio de lanzamiento</strong> para los primeros {CUPOS_LANZAMIENTO} proyectos, hasta el{" "}
-              {FIN_LANZAMIENTO}. El caso puede quedar confidencial.
-            </p>
+            <div className="rounded-xl border border-primary/30 bg-primary/5 px-4 py-3.5 text-sm font-body text-foreground space-y-1.5">
+              <p>
+                <strong>Precio de lanzamiento:</strong> {CUPOS_DIAGNOSTICO_DICIEMBRE} cupos de diagnóstico en
+                diciembre (dentro de {CUPOS_LANZAMIENTO} cupos totales hasta el {FIN_LANZAMIENTO}).
+              </p>
+              <p className="text-xs text-muted-foreground">
+                El diagnóstico es 100 % descontable si avanzas dentro de 30 días y tiene garantía de devolución del
+                anticipo si falta algún entregable comprometido. El caso puede quedar confidencial.
+              </p>
+            </div>
             <OpenModalButton
               location="servicios"
               className="inline-flex items-center justify-center px-5 py-3 bg-primary text-primary-foreground rounded-md font-semibold font-body text-sm hover:bg-primary/90 transition-colors"
@@ -56,22 +67,46 @@ export default function ServiciosSection() {
               {PUERTAS_PORTADA.map((s, i) => {
                 const Icon = ICONOS[s.icono] ?? Sigma;
                 return (
-                  <li key={s.nombre} className="flex items-center gap-4 p-4 sm:p-5">
-                    <span
-                      className={`w-11 h-11 shrink-0 rounded-xl flex items-center justify-center ${
-                        i === 0 ? "bg-primary text-white" : "bg-primary/10 text-primary"
-                      }`}
-                    >
-                      <Icon className="w-5 h-5" aria-hidden />
-                    </span>
-                    <div className="flex-1 min-w-0">
-                      <p className="font-heading font-bold text-foreground leading-snug">{s.nombre}</p>
-                      <p className="text-sm text-muted-foreground font-body">{s.corto}</p>
-                    </div>
-                    <div className="text-right shrink-0 font-body">
-                      <p className="text-[10px] uppercase tracking-wide text-muted-foreground">desde</p>
-                      <p className="font-semibold text-primary whitespace-nowrap">{s.desde}</p>
-                      <p className="text-[11px] text-muted-foreground whitespace-nowrap">{s.plazo}</p>
+                  <li
+                    key={s.slug}
+                    id={`servicio-${s.slug}`}
+                    className={`p-4 sm:p-5 scroll-mt-24 ${i === 0 ? "bg-primary/[0.025]" : ""}`}
+                  >
+                    <div className="flex items-start gap-4">
+                      <span
+                        className={`w-11 h-11 shrink-0 rounded-xl flex items-center justify-center mt-0.5 ${
+                          i === 0 ? "bg-primary text-white" : "bg-primary/10 text-primary"
+                        }`}
+                      >
+                        <Icon className="w-5 h-5" aria-hidden />
+                      </span>
+                      <div className="flex-1 min-w-0">
+                        {s.badge && (
+                          <span className="inline-block mb-1.5 rounded-full bg-primary/10 text-primary px-2.5 py-0.5 text-[11px] font-semibold font-body">
+                            {s.badge}
+                          </span>
+                        )}
+                        <p className="font-heading font-bold text-foreground leading-snug">{s.nombre}</p>
+                        <p className="text-sm text-muted-foreground font-body mt-0.5">{s.corto}</p>
+                        <details className="mt-2 group">
+                          <summary className="cursor-pointer text-xs font-medium text-primary hover:underline list-none inline-flex items-center gap-1 font-body">
+                            <span className="group-open:hidden">Ver qué incluye →</span>
+                            <span className="hidden group-open:inline">Ocultar detalle</span>
+                          </summary>
+                          <p className="mt-1.5 text-xs text-muted-foreground font-body leading-relaxed">
+                            {s.detalle}
+                          </p>
+                        </details>
+                      </div>
+                      <div className="text-right shrink-0 font-body">
+                        <p className="text-[10px] uppercase tracking-wide text-muted-foreground">
+                          {s.precioFijo ? "precio fijo" : "desde"}
+                        </p>
+                        <p className="font-semibold text-primary whitespace-nowrap">
+                          {s.precioFijo ? `${s.desde} + IVA` : s.desde}
+                        </p>
+                        <p className="text-[11px] text-muted-foreground whitespace-nowrap">{s.plazo}</p>
+                      </div>
                     </div>
                   </li>
                 );

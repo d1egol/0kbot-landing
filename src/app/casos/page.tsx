@@ -2,10 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
 import OpenModalButton from "@/components/ui/OpenModalButton";
-import { escenarios } from "@/lib/casos";
+import { escenariosVigentes } from "@/lib/casos";
 
 export const metadata: Metadata = {
-  title: "Problemas operativos típicos en pymes chilenas | 0kbot",
+  title: "Problemas operativos típicos en pymes chilenas",
   description:
     "Situaciones operativas recurrentes en pymes chilenas y cómo las abordamos: distribuidoras, servicios técnicos, clínicas, constructoras, bodegas y más. Enfoque con metodología Lean.",
   keywords: [
@@ -70,7 +70,7 @@ export default function CasosPage() {
       <section className="section-padding bg-background">
         <div className="container-wide">
           <div className="space-y-12">
-            {escenarios.map((e, i) => (
+            {escenariosVigentes.map((e, i) => (
               <MotionSection key={e.industria} delay={i * 0.04}>
                 <div className="bg-card border border-muted rounded-xl overflow-hidden shadow-card">
                   <div className="bg-primary px-6 py-4 flex items-center justify-between">
@@ -152,7 +152,7 @@ export default function CasosPage() {
             Agendemos 30 minutos para revisar tu operación. Sin compromiso.
           </p>
           <OpenModalButton location="casos_page" className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-[#1A1A1A] rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors">
-            Agendar diagnóstico gratis →
+            Agendar 30 minutos sin costo →
           </OpenModalButton>
         </div>
       </section>

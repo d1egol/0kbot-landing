@@ -93,10 +93,10 @@ export default function SolucionSection() {
 
         <MotionSection className="text-center">
           <OpenModalButton location="solucion" className="inline-flex items-center justify-center px-8 py-4 bg-primary text-white rounded-md font-semibold font-body text-sm hover:bg-primary/90 transition-colors">
-            Agendar diagnóstico gratis →
+            Agendar 30 minutos sin costo →
           </OpenModalButton>
           <p className="mt-3 text-muted-foreground text-xs font-body">
-            Diagnóstico gratuito · Sin compromiso
+            Conversación de 30 minutos sin costo · Sin compromiso
           </p>
         </MotionSection>
       </div>

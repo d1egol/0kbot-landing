@@ -8,6 +8,7 @@ import {
   formatDate,
 } from "@/lib/blog";
 import { Calendar, Clock, User, ChevronRight, ArrowLeft } from "lucide-react";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const revalidate = 3600;
 
@@ -28,13 +29,14 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://0kbot.com";
 
   return {
-    title: `${post.title} | 0kbot Research`,
+    title: post.seoTitle ?? post.title,
     description: post.excerpt,
     keywords: post.tags,
     alternates: {
       canonical: `${baseUrl}/research/${slug}`,
     },
     openGraph: {
+    images: OG_DEFAULT_IMAGES,
       title: post.title,
       description: post.excerpt,
       url: `${baseUrl}/research/${slug}`,

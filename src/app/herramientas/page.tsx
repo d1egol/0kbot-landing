@@ -1,11 +1,12 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
-import { ArrowRight, Workflow, Layers, Database, Mail } from "lucide-react";
+import { ArrowRight, Workflow, Mail } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/constants";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Herramientas que implementamos para pymes chilenas | 0kbot",
+  title: "Herramientas que implementamos para pymes chilenas",
   description:
     "n8n, Make, Airtable y Google Workspace: las herramientas que usamos para automatizar y ordenar pymes en Chile. No vendemos licencias, las implementamos como parte del proyecto Lean.",
   keywords: [
@@ -19,9 +20,10 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://0kbot.com/herramientas" },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Herramientas que implementamos para pymes chilenas | 0kbot",
     description:
-      "n8n, Make, Airtable y Google Workspace: herramientas probadas en pymes chilenas. Implementadas dentro del método Lean de 12 semanas.",
+      "n8n, Make, Airtable y Google Workspace: herramientas probadas en pymes chilenas. Implementadas dentro del método Lean.",
     url: "https://0kbot.com/herramientas",
     siteName: "0kbot",
     locale: "es_CL",
@@ -42,20 +44,6 @@ const tools = [
     title: "n8n",
     tagline: "Automatización open-source, sin lock-in.",
     desc: "Workflows visuales que conectan WhatsApp, Sheets, CRMs y sistemas de facturación. Self-host o cloud.",
-  },
-  {
-    slug: "make",
-    icon: Layers,
-    title: "Make (ex Integromat)",
-    tagline: "Low-code con 1.000+ integraciones listas.",
-    desc: "Conecta Shopify, Bsale, Mailchimp y cientos más. Ideal cuando necesitas partir rápido con integraciones comunes.",
-  },
-  {
-    slug: "airtable",
-    icon: Database,
-    title: "Airtable",
-    tagline: "Base de datos que se ve como planilla.",
-    desc: "Pipeline comercial, inventario, gestión de proyectos. El equipo operativo lo aprende en días, no meses.",
   },
   {
     slug: "google-workspace",
@@ -132,7 +120,7 @@ export default function HerramientasPage() {
               </p>
               <p>
                 En la mayoría de los proyectos terminamos usando alguna
-                combinación de las 4 herramientas de abajo. Son las que han
+                combinación de herramientas como las de abajo. Son las que han
                 probado funcionar en pymes chilenas de 10 a 200 personas, con
                 presupuestos acotados y equipos que no son técnicos.
               </p>
@@ -185,8 +173,8 @@ export default function HerramientasPage() {
             ¿No sabes qué herramienta te sirve?
           </h2>
           <p className="text-white/75 font-body mb-8">
-            Normal. La herramienta correcta depende del proceso. En un
-            diagnóstico de 30 minutos lo aclaramos.
+            Normal. La herramienta correcta depende del proceso. En una
+            conversación inicial de 30 minutos sin costo lo aclaramos.
           </p>
           <a
             href={CALENDLY_URL}
@@ -194,7 +182,7 @@ export default function HerramientasPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </a>
         </div>
       </section>

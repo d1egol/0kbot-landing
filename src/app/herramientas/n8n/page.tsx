@@ -3,11 +3,12 @@ import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
 import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/constants";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "n8n para pymes en Chile — implementación con 0kbot",
+  title: "n8n para pymes en Chile: implementación",
   description:
-    "Implementamos n8n en pymes chilenas: workflows que conectan WhatsApp, Sheets, CRM y facturación. Open-source, sin lock-in, desplegado en 12 semanas.",
+    "Implementamos n8n en pymes chilenas: workflows que conectan WhatsApp, Sheets, CRM y facturación. Open-source, sin lock-in, desplegado por etapas.",
   keywords: [
     "n8n Chile",
     "n8n pymes",
@@ -19,9 +20,10 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://0kbot.com/herramientas/n8n" },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "n8n para pymes en Chile — implementación con 0kbot",
     description:
-      "Automatización open-source con n8n para pymes chilenas. Sin lock-in, workflows propios, método Lean de 12 semanas.",
+      "Automatización open-source con n8n para pymes chilenas. Sin lock-in, workflows propios, método Lean.",
     url: "https://0kbot.com/herramientas/n8n",
     siteName: "0kbot",
     locale: "es_CL",
@@ -84,10 +86,10 @@ const casos = [
 ];
 
 const fases = [
-  { num: "01", title: "Diagnóstico (sem. 1–2)", desc: "Mapeamos procesos y decidimos si n8n es la herramienta correcta o si hay algo más simple. No forzamos la solución." },
-  { num: "02", title: "Diseño (sem. 3–4)", desc: "Priorizamos 2–3 workflows con mayor ROI. Dibujamos el flujo, definimos credenciales, accesos e infra (cloud vs self-host)." },
-  { num: "03", title: "Implementación (sem. 5–10)", desc: "Construimos los workflows, conectamos APIs (WhatsApp Business, Bsale, Sheets, CRM), probamos con datos reales y capacitamos al equipo." },
-  { num: "04", title: "Medición (sem. 11–12)", desc: "Medimos horas ahorradas y errores evitados." },
+  { num: "01", title: "Diagnóstico", desc: "Mapeamos procesos y decidimos si n8n es la herramienta correcta o si hay algo más simple. No forzamos la solución." },
+  { num: "02", title: "Diseño", desc: "Priorizamos 2–3 workflows con mayor ROI. Dibujamos el flujo, definimos credenciales, accesos e infra (cloud vs self-host)." },
+  { num: "03", title: "Implementación", desc: "Construimos los workflows, conectamos APIs (WhatsApp Business, Bsale, Sheets, CRM), probamos con datos reales y capacitamos al equipo." },
+  { num: "04", title: "Medición", desc: "Medimos horas ahorradas y errores evitados." },
 ];
 
 const limitaciones = [
@@ -121,7 +123,7 @@ export default function N8nPage() {
           <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
             Workflows propios, open-source, conectados a WhatsApp, Bsale,
             Sheets y lo que sea que ya uses. Implementación dentro del método
-            Lean de 12 semanas.
+            Lean.
           </p>
         </div>
       </section>
@@ -191,7 +193,7 @@ export default function N8nPage() {
         <div className="container-narrow">
           <MotionSection>
             <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4">
-              Cómo lo implementamos: método Lean de 12 semanas
+              Cómo lo implementamos: método Lean
             </h2>
             <p className="text-muted-foreground font-body mb-8 leading-relaxed">
               No partimos instalando n8n el día 1. Primero entendemos el
@@ -212,7 +214,7 @@ export default function N8nPage() {
               ))}
             </div>
             <Link
-              href="/como-trabajamos"
+              href="/#como-trabajamos"
               className="inline-flex items-center gap-2 text-primary font-medium font-body hover:gap-3 transition-all"
             >
               Ver metodología completa <ArrowRight size={16} />
@@ -267,7 +269,7 @@ export default function N8nPage() {
               </p>
               <p>
                 <strong className="text-foreground">Implementación 0kbot:</strong>{" "}
-                el proyecto Lean de 12 semanas (diagnóstico + diseño +
+                el proyecto Lean (diagnóstico + diseño +
                 implementación + medición) se cotiza en UF según alcance. En
                 implementaciones acotadas con n8n el rango típico va de 80 a
                 250 UF, pagadas por tramos y con la última cuota sujeta a ROI
@@ -306,7 +308,7 @@ export default function N8nPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </a>
         </div>
       </section>

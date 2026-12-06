@@ -11,9 +11,10 @@ import {
   ShieldAlert,
   ArrowRight,
 } from "lucide-react";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Consultoría de procesos para salud (operación) en Chile — 0kbot",
+  title: "Consultoría de procesos para salud en Chile",
   description:
     "Ordenamos agendas, recordatorios, registros administrativos y facturación a isapres para centros de salud pyme en Chile. Foco en operación, no en software clínico.",
   keywords: [
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://0kbot.com/industria/salud" },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Consultoría de procesos para salud (operación) en Chile | 0kbot",
     description:
       "Agendas, recordatorios y facturación bajo control para centros de salud pyme en Chile.",
@@ -160,7 +162,7 @@ export default function SaludPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white rounded-lg font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
             >
-              Diagnóstico gratuito <ArrowRight size={16} />
+              30 minutos sin costo <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -225,15 +227,14 @@ export default function SaludPage() {
             </h2>
             <p className="text-muted-foreground font-body mb-8 leading-relaxed">
               Observamos primero al equipo de recepción y administración. Sin eso,
-              cualquier cambio es teoría. El método Lean se mantiene: cuatro fases,
-              12 semanas.
+              cualquier cambio es teoría. El método Lean se mantiene: cuatro fases.
             </p>
             <div className="space-y-4">
               {[
-                { num: "01", title: "Diagnóstico (semanas 1–2)", desc: "Mapeamos flujo de paciente, agenda, cobros y reportes. Identificamos la mayor fuga de tiempo y plata." },
-                { num: "02", title: "Priorización (semanas 3–4)", desc: "Elegimos palanca inicial: recordatorios automáticos, registro estructurado o cobros a convenios." },
-                { num: "03", title: "Implementación (semanas 5–10)", desc: "Configuramos integraciones con la agenda, flujos de WhatsApp y tablero de ocupación." },
-                { num: "04", title: "Medición (semanas 11–12)", desc: "Medimos no-show, ocupación de box y ciclo de cobro." },
+                { num: "01", title: "Diagnóstico", desc: "Mapeamos flujo de paciente, agenda, cobros y reportes. Identificamos la mayor fuga de tiempo y plata." },
+                { num: "02", title: "Priorización", desc: "Elegimos palanca inicial: recordatorios automáticos, registro estructurado o cobros a convenios." },
+                { num: "03", title: "Implementación", desc: "Configuramos integraciones con la agenda, flujos de WhatsApp y tablero de ocupación." },
+                { num: "04", title: "Medición", desc: "Medimos no-show, ocupación de box y ciclo de cobro." },
               ].map((step) => (
                 <div key={step.num} className="flex gap-4 items-start">
                   <span className="text-2xl font-heading font-bold text-primary/20 flex-shrink-0 w-8">
@@ -315,8 +316,8 @@ export default function SaludPage() {
             ¿La recepción apaga incendios todo el día?
           </h2>
           <p className="text-white/75 font-body mb-8 max-w-xl mx-auto">
-            En 30 minutos de diagnóstico identificamos las 2 o 3 tareas que consumen más
-            horas de tu equipo y cómo abordarlas.
+            En una conversación inicial de 30 minutos sin costo revisamos cómo trabaja tu
+            equipo y te decimos si conviene hacer el diagnóstico.
           </p>
           <Link
             href={CALENDLY_URL}
@@ -324,7 +325,7 @@ export default function SaludPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </Link>
         </div>
       </section>

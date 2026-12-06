@@ -6,7 +6,7 @@ import { ArrowRight, TrendingUp, Clock, Users, BarChart3 } from "lucide-react";
 export const metadata: Metadata = {
   title: "Mejora de Procesos para Pymes en Chile | Consultoría",
   description:
-    "Consultoría de mejora de procesos para pymes chilenas. Identificamos ineficiencias, estandarizamos flujos y eliminamos desperdicio operacional. Metodología Lean, resultados en 12 semanas.",
+    "Consultoría de mejora de procesos para pymes chilenas. Identificamos ineficiencias, estandarizamos flujos y eliminamos desperdicio operacional. Metodología Lean, resultados medibles.",
   keywords: [
     "mejora de procesos pymes Chile",
     "consultoría procesos Chile",
@@ -19,14 +19,14 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Mejora de Procesos para Pymes en Chile | 0kbot",
     description:
-      "Identificamos ineficiencias y mejoramos los procesos operativos de pymes chilenas. Lean, práctico, 12 semanas.",
+      "Identificamos ineficiencias y mejoramos los procesos operativos de pymes chilenas. Lean, práctico.",
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
     title: "Mejora de Procesos con Lean Six Sigma para Pymes | 0kbot",
     description:
-      "Identificamos ineficiencias y mejoramos procesos operativos de pymes chilenas. Lean, práctico, 12 semanas.",
+      "Identificamos ineficiencias y mejoramos procesos operativos de pymes chilenas. Lean, práctico.",
   },
   alternates: { canonical: "https://0kbot.com/mejora-de-procesos" },
 };
@@ -88,7 +88,7 @@ const faqItems = [
   },
   {
     q: "¿Cuánto tiempo toma ver resultados de la mejora de procesos?",
-    a: "Muchas mejoras muestran impacto en las primeras 2–4 semanas. El programa completo es de 12 semanas e incluye implementación, capacitación y medición de resultados.",
+    a: "Muchas mejoras muestran impacto en las primeras 2–4 semanas. El proyecto completo incluye implementación, capacitación y medición de resultados.",
   },
   {
     q: "¿Tienen que venir a mi empresa o trabajan de forma remota?",
@@ -137,14 +137,14 @@ export default function MejoraDeProcesosPage() {
           </h1>
           <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
             Identificamos dónde se pierde tiempo y dinero en tu operación, y lo resolvemos
-            con metodología Lean probada. Sin teoría. Con resultados medibles en 12 semanas.
+            con metodología Lean probada. Sin teoría. Con resultados medibles.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
               href="/contacto"
               className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white rounded-lg font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
             >
-              Diagnóstico gratuito <ArrowRight size={16} />
+              30 minutos sin costo <ArrowRight size={16} />
             </Link>
             <Link
               href="/#como-trabajamos"
@@ -204,8 +204,8 @@ export default function MejoraDeProcesosPage() {
             ))}
           </div>
           <div className="mt-8">
-            <Link href="/como-trabajamos" className="inline-flex items-center gap-2 text-primary font-medium font-body hover:gap-3 transition-all">
-              Ver proceso detallado en 12 semanas <ArrowRight size={16} />
+            <Link href="/#como-trabajamos" className="inline-flex items-center gap-2 text-primary font-medium font-body hover:gap-3 transition-all">
+              Ver el proceso detallado <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -244,7 +244,7 @@ export default function MejoraDeProcesosPage() {
             href="/contacto"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </Link>
         </div>
       </section>

@@ -4,7 +4,7 @@ import MotionSection from "@/components/ui/MotionSection";
 import { ArrowRight, XCircle, Workflow, FileText, BarChart3, Zap } from "lucide-react";
 
 export const metadata: Metadata = {
-  title: "IA para Pymes en Chile: cuándo aporta y cuándo es gasto",
+  title: "IA para pymes en Chile: cuándo aporta y cuándo no",
   description:
     "La IA es una herramienta del método, no el método. Te explicamos cuándo automatizar con IA aporta a una pyme chilena, cuándo no, y por qué primero ordenamos el proceso.",
   keywords: [
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "IA para Pymes en Chile: cuándo aporta y cuándo es gasto | 0kbot",
     description:
-      "Primero ordenamos el proceso, después automatizamos. La IA es herramienta, no oferta. Método de 12 semanas con resultados medibles.",
+      "Primero ordenamos el proceso, después automatizamos. La IA es herramienta, no oferta. Método práctico con resultados medibles.",
     type: "article",
   },
   twitter: {
@@ -80,7 +80,7 @@ const faqItems = [
   },
   {
     q: "¿En cuánto tiempo se ven resultados?",
-    a: "Una automatización simple de comunicaciones puede mostrar resultados en la primera o segunda semana. Un proyecto de analítica sobre datos históricos toma 4–6 semanas en producir insights útiles. Nuestro programa completo de 12 semanas busca dejar al menos un proceso medido y estabilizado al cierre.",
+    a: "Una automatización simple de comunicaciones puede mostrar resultados en la primera o segunda semana. Un proyecto de analítica sobre datos históricos toma 4–6 semanas en producir insights útiles. Cada proyecto busca dejar al menos un proceso medido y estabilizado al cierre.",
   },
 ];
 
@@ -132,7 +132,7 @@ export default function IaParaPymesPage() {
               href="/contacto"
               className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white rounded-lg font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
             >
-              Diagnóstico gratuito <ArrowRight size={16} />
+              30 minutos sin costo <ArrowRight size={16} />
             </Link>
             <Link
               href="/blog/ia-para-pymes-chile"
@@ -201,7 +201,7 @@ export default function IaParaPymesPage() {
         </div>
       </section>
 
-      {/* Método 12 semanas */}
+      {/* Método en cuatro fases */}
       <section className="section-padding bg-background">
         <div className="container-narrow">
           <MotionSection>
@@ -216,10 +216,10 @@ export default function IaParaPymesPage() {
             </p>
             <div className="space-y-4 mb-8">
               {[
-                { num: "01", title: "Detectar (semanas 1–2)", desc: "Levantamos procesos y datos. Identificamos el cuello de botella con mayor costo y menor riesgo de intervenir." },
-                { num: "02", title: "Ordenar (semanas 3–4)", desc: "Documentamos, estandarizamos y dejamos el proceso repetible sin tecnología nueva. Si esto no se sostiene, la automatización tampoco." },
-                { num: "03", title: "Automatizar (semanas 5–10)", desc: "Sobre el proceso estable, integramos herramientas y, cuando aporta, sumamos IA para tareas repetitivas de alto volumen." },
-                { num: "04", title: "Medir (semanas 11–12)", desc: "Verificamos resultados contra el KPI definido al inicio." },
+                { num: "01", title: "Detectar", desc: "Levantamos procesos y datos. Identificamos el cuello de botella con mayor costo y menor riesgo de intervenir." },
+                { num: "02", title: "Ordenar", desc: "Documentamos, estandarizamos y dejamos el proceso repetible sin tecnología nueva. Si esto no se sostiene, la automatización tampoco." },
+                { num: "03", title: "Automatizar", desc: "Sobre el proceso estable, integramos herramientas y, cuando aporta, sumamos IA para tareas repetitivas de alto volumen." },
+                { num: "04", title: "Medir", desc: "Verificamos resultados contra el KPI definido al inicio." },
               ].map((step) => (
                 <div key={step.num} className="flex gap-4 items-start">
                   <span className="text-2xl font-heading font-bold text-primary/20 flex-shrink-0 w-8">
@@ -233,7 +233,7 @@ export default function IaParaPymesPage() {
               ))}
             </div>
             <Link
-              href="/como-trabajamos"
+              href="/#como-trabajamos"
               className="inline-flex items-center gap-2 text-primary font-medium font-body hover:gap-3 transition-all"
             >
               Ver metodología completa <ArrowRight size={16} />
@@ -251,7 +251,6 @@ export default function IaParaPymesPage() {
           <div className="space-y-3">
             {[
               { href: "/blog/ia-para-pymes-chile", label: "IA para pymes en 2026: lo que necesitas saber antes de empezar" },
-              { href: "/blog/ia-para-pymes-lo-que-realmente-sirve", label: "IA en pymes: lo que realmente sirve (sin el hype)" },
               { href: "/blog/herramientas-ia-chile", label: "Herramientas para ordenar y automatizar procesos en Chile" },
               { href: "/blog/3-herramientas-gratuitas-pyme", label: "3 herramientas gratuitas para empezar a ordenar tu operación" },
             ].map((post) => (
@@ -299,14 +298,13 @@ export default function IaParaPymesPage() {
           </h2>
           <p className="text-white/75 font-body mb-8 max-w-xl mx-auto">
             El primer paso es entender cuál es el proceso con mayor impacto y si está
-            listo para automatizar. Nuestro diagnóstico gratuito lo identifica en
-            60 minutos.
+            listo para automatizar. Nuestra conversación inicial de 30 minutos sin costo te orienta.
           </p>
           <Link
             href="/contacto"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </Link>
         </div>
       </section>

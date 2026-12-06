@@ -5,11 +5,12 @@ import { getAllPosts, getFeaturedPost, CATEGORIES } from "@/lib/blog";
 import { BlogCard } from "@/components/blog/BlogCard";
 import { BlogGrid } from "@/components/blog/BlogGrid";
 import { Rss } from "lucide-react";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const revalidate = 3600; // regenerar cada hora
 
 export const metadata: Metadata = {
-  title: "Blog | 0kbot — Automatización de Procesos e IA para Pymes Chile",
+  title: "Blog de automatización e IA para pymes en Chile",
   description:
     "Artículos prácticos sobre automatización de procesos, IA para pymes y transformación digital en Chile. Sin teoría, con ejemplos reales.",
   keywords: [
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     "mejora procesos blog",
   ],
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Blog 0kbot — Automatización e IA para Pymes Chile",
     description:
       "Artículos prácticos sobre automatización de procesos, IA y transformación digital para pymes chilenas.",
@@ -98,7 +100,7 @@ export default function BlogPage() {
                 href="/contacto"
                 className="shrink-0 inline-flex items-center gap-2 bg-primary text-white px-6 py-3 rounded-xl font-semibold hover:bg-accent transition-colors text-sm"
               >
-                Diagnóstico gratuito
+                30 minutos sin costo
               </Link>
             </div>
 
@@ -135,14 +137,14 @@ export default function BlogPage() {
               ¿Tu empresa tiene procesos que podrían mejorar?
             </h2>
             <p className="text-white/80 mb-8 max-w-md mx-auto">
-              Haz nuestro diagnóstico gratuito de 30 minutos y descubre exactamente
+              Agenda nuestra conversación inicial de 30 minutos sin costo y descubre exactamente
               dónde pierde tiempo y dinero tu operación.
             </p>
             <Link
               href="/#cta-diagnostico"
               className="inline-flex items-center gap-2 bg-white text-primary px-8 py-3 rounded-xl font-bold hover:bg-accent-glow transition-colors"
             >
-              Hacer diagnóstico gratuito →
+              Agendar 30 minutos sin costo →
             </Link>
           </div>
         </section>

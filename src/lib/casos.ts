@@ -1,3 +1,5 @@
+import { FUENTES_REDIRIGIDAS } from "@/lib/redirects.mjs";
+
 export interface Escenario {
   slug: string;
   industria: string;
@@ -29,9 +31,9 @@ export const escenarios: Escenario[] = [
     ],
     impactoEsperado:
       "La estandarización del picking reduce errores en 50–80% según benchmarks de industria logística (Lean Institute). El tiempo de coordinación baja al eliminar la doble entrada de datos.",
-    metaTitle: "Automatización de Procesos en Distribuidoras Chile | 0kbot",
+    metaTitle: "Automatización de procesos en distribuidoras en Chile",
     metaDescription:
-      "Reducimos errores de despacho y optimizamos el proceso de picking en distribuidoras chilenas. Checklist digital, tablero de pedidos y registro centralizado. Resultados en 12 semanas.",
+      "Reducimos errores de despacho y optimizamos el proceso de picking en distribuidoras chilenas. Checklist digital, tablero de pedidos y registro centralizado. Resultados medibles.",
     keywords: [
       "automatización procesos distribuidora Chile",
       "mejora procesos logística Chile",
@@ -59,7 +61,7 @@ export const escenarios: Escenario[] = [
     ],
     impactoEsperado:
       "Reducir las segundas visitas libera capacidad para atender más órdenes con la misma dotación, sin necesidad de contratar.",
-    metaTitle: "Mejora de Procesos en Empresas de Servicios Técnicos Chile | 0kbot",
+    metaTitle: "Mejora de procesos en servicios técnicos en Chile",
     metaDescription:
       "Reducimos segundas visitas y mejoramos la eficiencia de técnicos en empresas de mantención en Chile. Protocolo de diagnóstico previo, historial de equipos y dashboard de órdenes.",
     keywords: [
@@ -85,7 +87,7 @@ export const escenarios: Escenario[] = [
     ],
     impactoEsperado:
       "Estudios del sector salud muestran reducciones del 30–50% en inasistencias con recordatorios automatizados (NEJM Catalyst). El personal recupera tiempo para la atención.",
-    metaTitle: "Automatización de Clínicas y Centros de Salud en Chile | 0kbot",
+    metaTitle: "Automatización de clínicas y centros de salud en Chile",
     metaDescription:
       "Reducimos inasistencias y optimizamos agendas en clínicas y centros de salud en Chile. Recordatorios automáticos por WhatsApp, lista de espera activa y tablero de ocupación.",
     keywords: [
@@ -115,7 +117,7 @@ export const escenarios: Escenario[] = [
     ],
     impactoEsperado:
       "Información actualizada diariamente reduce el tiempo de detección de desviaciones. Las compras de emergencia reactivas disminuyen al anticipar los requerimientos con más tiempo.",
-    metaTitle: "Mejora de Procesos en Empresas Constructoras Chile | 0kbot",
+    metaTitle: "Mejora de procesos en constructoras en Chile",
     metaDescription:
       "Mejoramos la visibilidad y gestión de obras en empresas constructoras en Chile. Reportes estandarizados, tablero de avance en tiempo real y alertas automáticas de desviaciones.",
     keywords: [
@@ -141,7 +143,7 @@ export const escenarios: Escenario[] = [
     ],
     impactoEsperado:
       "El registro inmediato elimina la acumulación de errores. El cuadre mensual de días se convierte en una verificación de minutos.",
-    metaTitle: "Control de Inventario para Pymes en Chile | 0kbot",
+    metaTitle: "Control de inventario para pymes en Chile",
     metaDescription:
       "Optimizamos el control de inventario en bodegas y distribuidoras chilenas. Registro en tiempo real, conciliación automática y alertas de diferencias. Menos errores, menos tiempo en cierres.",
     keywords: [
@@ -167,7 +169,7 @@ export const escenarios: Escenario[] = [
     ],
     impactoEsperado:
       "La digitalización del control de presencia libera tiempo de supervisión para actividades de mayor valor: capacitación, resolución de incidentes y mejora continua.",
-    metaTitle: "Automatización de Empresas de Facilities y Servicios Masivos Chile | 0kbot",
+    metaTitle: "Automatización para empresas de facilities en Chile",
     metaDescription:
       "Digitalizamos el control de presencia y supervisión en empresas de facilities en Chile. Check-in digital, dashboard en tiempo real y alertas de cobertura.",
     keywords: [
@@ -182,3 +184,6 @@ export const escenarios: Escenario[] = [
 export function getEscenarioBySlug(slug: string): Escenario | undefined {
   return escenarios.find((e) => e.slug === slug);
 }
+
+/** Fichas publicadas que no tienen redirección. */
+export const escenariosVigentes = escenarios.filter((e) => !FUENTES_REDIRIGIDAS.has(`/casos/${e.slug}`));
