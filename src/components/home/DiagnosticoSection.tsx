@@ -14,9 +14,9 @@ export default function DiagnosticoSection() {
             ¿Cuánto le está costando a tu empresa?
           </h2>
           <p className="text-muted-foreground font-body max-w-xl mx-auto mb-8">
-            Responde unas preguntas rápidas (menos de 2 minutos) y agenda tu
-            llamada de diagnóstico. Sin compromiso, sin teoría. Solo números
-            reales sobre tu operación.
+            Responde unas preguntas rápidas (menos de 2 minutos) y agenda una
+            conversación inicial de 30 minutos sin costo. Sin compromiso, sin teoría.
+            Si conviene, te proponemos el diagnóstico de tu operación.
           </p>
         </MotionSection>
 

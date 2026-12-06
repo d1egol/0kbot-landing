@@ -602,7 +602,7 @@ export default function DiagnosticoWizard() {
         {step === 6 && (
           <StepWrapper
             title="Casi listo. ¿A quién le avisamos?"
-            subtitle="Te contactamos para coordinar la llamada de diagnóstico (30 min, sin costo)."
+            subtitle="Te contactamos para coordinar la conversación inicial (30 min, sin costo)."
           >
             <form onSubmit={handleSubmit} className="space-y-4">
               <div>

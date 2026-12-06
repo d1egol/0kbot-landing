@@ -303,8 +303,8 @@ export default function ManufacturaPage() {
             ¿Tu planta funciona, pero a punta de esfuerzo?
           </h2>
           <p className="text-white/75 font-body mb-8 max-w-xl mx-auto">
-            En 30 minutos de diagnóstico identificamos dónde se está dejando la plata y
-            cómo abordarlo.
+            En una conversación inicial de 30 minutos sin costo revisamos tu planta y te
+            decimos si conviene hacer el diagnóstico.
           </p>
           <Link
             href={CALENDLY_URL}

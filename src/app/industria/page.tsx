@@ -180,8 +180,8 @@ export default function IndustriaHubPage() {
             ¿Quieres ver cómo aplicaría a tu operación?
           </h2>
           <p className="text-white/75 font-body mb-8 max-w-xl mx-auto">
-            En 30 minutos de diagnóstico identificamos el proceso con mayor impacto y
-            proponemos por dónde empezar.
+            En una conversación inicial de 30 minutos sin costo revisamos tu caso y te
+            decimos si conviene hacer el diagnóstico de tu operación.
           </p>
           <Link
             href="/contacto"

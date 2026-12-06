@@ -173,8 +173,8 @@ export default function HerramientasPage() {
             ¿No sabes qué herramienta te sirve?
           </h2>
           <p className="text-white/75 font-body mb-8">
-            Normal. La herramienta correcta depende del proceso. En un
-            diagnóstico de 30 minutos lo aclaramos.
+            Normal. La herramienta correcta depende del proceso. En una
+            conversación inicial de 30 minutos sin costo lo aclaramos.
           </p>
           <a
             href={CALENDLY_URL}

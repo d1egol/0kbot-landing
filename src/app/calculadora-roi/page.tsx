@@ -158,9 +158,10 @@ export default function CalculadoraROIPage() {
               equipo y la complejidad de tu operación.
             </p>
             <p className="text-muted-foreground font-body leading-relaxed">
-              Si quieres un número preciso para tu empresa, agenda un
-              conversación inicial de 30 minutos sin costo. Revisamos tu operación real y
-              te entregamos una propuesta con supuestos verificados.
+              Si quieres un número preciso para tu empresa, agenda una
+              conversación inicial de 30 minutos sin costo para una primera lectura. El
+              diagnóstico de tu operación ($290.000 + IVA, precio fijo) verifica los supuestos
+              con tus datos y cierra con una propuesta a precio cerrado.
             </p>
           </div>
         </div>

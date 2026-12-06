@@ -108,9 +108,13 @@ describe("alineación comercial PR #2 (4-dic / salida 7-dic)", () => {
       "src/app/herramientas/n8n/page.tsx",
       "src/app/herramientas/google-workspace/page.tsx",
       "src/components/home/SolucionSection.tsx",
+      "src/app/herramientas/page.tsx",
+      "src/app/comparar/page.tsx",
+      "src/app/comparar/automatizar-vs-contratar-mas-gente/page.tsx",
+      "src/lib/email-templates/diagnostico-confirmation.ts",
     ]) {
       const t = leer(f);
-      expect(t, f).not.toMatch(/diagnóstico gratuito|diagnostico gratuito|diagnóstico gratis|diagnóstico inicial es gratuito|12 semanas|doce semanas|semanas 11|sem\. 11|plan de implementación gratis|en\s+60 minutos/i);
+      expect(t, f).not.toMatch(/diagnóstico gratuito|diagnostico gratuito|diagnóstico gratis|diagnóstico inicial es gratuito|12 semanas|doce semanas|semanas 11|sem\. 11|plan de implementación gratis|en\s+60 minutos|30 minutos de diagnóstico|diagnóstico de 30 minutos|llamada de diagnóstico|propuesta con supuestos verificados|Agendar diagnóstico/i);
     }
   });
 

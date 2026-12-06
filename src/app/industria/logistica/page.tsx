@@ -300,8 +300,8 @@ export default function LogisticaPage() {
             ¿Tu operación depende de la memoria del despachador?
           </h2>
           <p className="text-white/75 font-body mb-8 max-w-xl mx-auto">
-            En 30 minutos de diagnóstico identificamos dónde se está fugando plata en
-            ruta y cómo ordenarlo.
+            En una conversación inicial de 30 minutos sin costo revisamos tu operación en
+            ruta y te decimos si conviene hacer el diagnóstico.
           </p>
           <Link
             href={CALENDLY_URL}

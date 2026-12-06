@@ -316,8 +316,8 @@ export default function SaludPage() {
             ¿La recepción apaga incendios todo el día?
           </h2>
           <p className="text-white/75 font-body mb-8 max-w-xl mx-auto">
-            En 30 minutos de diagnóstico identificamos las 2 o 3 tareas que consumen más
-            horas de tu equipo y cómo abordarlas.
+            En una conversación inicial de 30 minutos sin costo revisamos cómo trabaja tu
+            equipo y te decimos si conviene hacer el diagnóstico.
           </p>
           <Link
             href={CALENDLY_URL}

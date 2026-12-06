@@ -17,7 +17,7 @@ export function diagnosticoConfirmationHtml(d: DiagnosticoInput): string {
     <div style="padding: 32px;">
       <p style="color: ${C.textDark}; font-size: 16px; margin: 0 0 16px;">Hola ${firstName},</p>
       <p style="color: ${C.textMid}; font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
-        Recibimos tus respuestas. Te contactamos en <strong>menos de 24 horas</strong> para coordinar la llamada de diagnóstico (30 min, sin costo).
+        Recibimos tus respuestas. Te contactamos en <strong>menos de 24 horas</strong> para coordinar la conversación inicial (30 min, sin costo).
       </p>
       <div style="background: ${C.bg}; border-radius: 6px; padding: 20px; margin: 24px 0; border-left: 4px solid ${C.accent};">
         <p style="color: ${C.textDark}; font-size: 13px; font-weight: 600; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.05em;">Resumen de tu diagnóstico</p>
