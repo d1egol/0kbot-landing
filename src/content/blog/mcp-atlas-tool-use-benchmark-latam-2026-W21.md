@@ -1,5 +1,6 @@
 ---
 title: "MCP-Atlas: el 63% de los fallos de agentes no son de tool-calling"
+seo_title: "MCP-Atlas: el 63% de fallos no es de tool-calling"
 slug: "mcp-atlas-tool-use-benchmark-latam-2026-W21"
 date: "2026-05-29"
 author: "0kbot"

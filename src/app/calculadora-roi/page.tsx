@@ -2,9 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import CalculadoraROI from "./CalculadoraROI";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Calculadora de ROI de automatización para pymes Chile — 0kbot",
+  title: "Calculadora de ROI de automatización para pymes",
   description:
     "Calcula cuánto ahorrarías automatizando procesos en tu pyme. Inversión, payback y ROI a 12 meses, en 30 segundos y gratis.",
   keywords: [
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://0kbot.com/calculadora-roi" },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Calculadora de ROI de automatización para pymes | 0kbot",
     description:
       "Calcula cuánto ahorrarías automatizando procesos en tu pyme. Inversión, payback y ROI a 12 meses, en 30 segundos y gratis.",

@@ -11,9 +11,10 @@ import {
   Gauge,
   ArrowRight,
 } from "lucide-react";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Consultoría de procesos para logística en Chile — 0kbot",
+  title: "Consultoría de procesos para logística en Chile",
   description:
     "Rutas, track & trace, POD digital y liquidación a proveedores para pymes logísticas en Chile. Visibilidad operacional con método Lean.",
   keywords: [
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://0kbot.com/industria/logistica" },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Consultoría de procesos para logística en Chile | 0kbot",
     description:
       "Rutas, track & trace, POD digital y liquidación bajo control para pymes logísticas chilenas.",

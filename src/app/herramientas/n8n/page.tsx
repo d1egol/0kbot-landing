@@ -3,9 +3,10 @@ import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
 import { ArrowRight, CheckCircle2, XCircle } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/constants";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "n8n para pymes en Chile — implementación con 0kbot",
+  title: "n8n para pymes en Chile: implementación",
   description:
     "Implementamos n8n en pymes chilenas: workflows que conectan WhatsApp, Sheets, CRM y facturación. Open-source, sin lock-in, desplegado por etapas.",
   keywords: [
@@ -19,6 +20,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://0kbot.com/herramientas/n8n" },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "n8n para pymes en Chile — implementación con 0kbot",
     description:
       "Automatización open-source con n8n para pymes chilenas. Sin lock-in, workflows propios, método Lean.",
@@ -212,7 +214,7 @@ export default function N8nPage() {
               ))}
             </div>
             <Link
-              href="/como-trabajamos"
+              href="/#como-trabajamos"
               className="inline-flex items-center gap-2 text-primary font-medium font-body hover:gap-3 transition-all"
             >
               Ver metodología completa <ArrowRight size={16} />

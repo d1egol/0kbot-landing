@@ -102,7 +102,7 @@ describe("alineación comercial PR #2 (4-dic / salida 7-dic)", () => {
   it("demo de turnos: CTA con condiciones completas, 40 horas y sin «no se envía ningún dato»", () => {
     const demo = leer("src/app/demos/turnos/page.tsx");
     expect(demo).toMatch(/3 cupos/i);
-    expect(demo).toMatch(/devolución del anticipo/i);
+    expect(demo).toMatch(/devol(?:vemos el|ución del) anticipo/i);
     expect(demo).toMatch(/valor del diagnóstico/i);
     expect(demo).not.toMatch(/malla de turnos 42 horas/);
     expect(demo).not.toMatch(/no se envía ningún dato/i);

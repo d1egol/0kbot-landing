@@ -11,9 +11,10 @@ import {
   ShieldAlert,
   ArrowRight,
 } from "lucide-react";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Consultoría de procesos para salud (operación) en Chile — 0kbot",
+  title: "Consultoría de procesos para salud en Chile",
   description:
     "Ordenamos agendas, recordatorios, registros administrativos y facturación a isapres para centros de salud pyme en Chile. Foco en operación, no en software clínico.",
   keywords: [
@@ -27,6 +28,7 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "https://0kbot.com/industria/salud" },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Consultoría de procesos para salud (operación) en Chile | 0kbot",
     description:
       "Agendas, recordatorios y facturación bajo control para centros de salud pyme en Chile.",

@@ -136,7 +136,7 @@ export default function AutomatizacionProcesosChilePage() {
               30 minutos sin costo <ArrowRight size={16} />
             </Link>
             <Link
-              href="/servicios"
+              href="/#servicios"
               className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white rounded-lg font-semibold font-body text-sm hover:bg-white/20 transition-colors"
             >
               Ver servicios →
@@ -229,7 +229,7 @@ export default function AutomatizacionProcesosChilePage() {
               operación actual, y define desde el inicio cómo vamos a medir los resultados.
             </p>
             <Link
-              href="/como-trabajamos"
+              href="/#como-trabajamos"
               className="inline-flex items-center gap-2 text-primary font-medium font-body hover:gap-3 transition-all"
             >
               Ver metodología completa <ArrowRight size={16} />

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
-import { type BlogPostMeta, formatDate } from "@/lib/blog-utils";
+import { type BlogPostMeta, formatDate, postHref } from "@/lib/blog-utils";
 import { CategoryBadge } from "./CategoryBadge";
 import { BlogCover } from "./BlogCover";
 import { cn } from "@/lib/utils";
@@ -15,7 +15,7 @@ interface BlogCardProps {
 export function BlogCard({ post, featured = false, className }: BlogCardProps) {
   if (featured) {
     return (
-      <Link href={`/blog/${post.slug}`} className={cn("group block", className)}>
+      <Link href={postHref(post)} className={cn("group block", className)}>
         <article className="relative overflow-hidden rounded-2xl bg-primary text-white h-full min-h-[400px] flex flex-col hover:shadow-2xl transition-all duration-300">
           {/* Hero image zone — 280px tall */}
           <div className="relative h-[280px] w-full overflow-hidden shrink-0">
@@ -82,7 +82,7 @@ export function BlogCard({ post, featured = false, className }: BlogCardProps) {
   }
 
   return (
-    <Link href={`/blog/${post.slug}`} className={cn("group block h-full", className)}>
+    <Link href={postHref(post)} className={cn("group block h-full", className)}>
       <article className="h-full flex flex-col rounded-xl border border-border bg-white hover:border-primary/30 hover:shadow-lg transition-all duration-300 overflow-hidden">
         {/* Hero image zone — 180px tall */}
         <div className="relative h-[180px] w-full overflow-hidden shrink-0">

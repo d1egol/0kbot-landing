@@ -17,22 +17,6 @@ export default function ContactoClient() {
 
   return (
     <>
-      {/* Hero */}
-      <section className="hero-gradient text-primary-foreground py-20 md:py-28">
-        <div className="container-wide">
-          <span className="text-sm font-medium text-primary-foreground/60 uppercase tracking-wider">
-            Contacto
-          </span>
-          <h1 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold mt-3 mb-4 max-w-3xl">
-            Agenda 30 minutos sin costo para revisar tu operación
-          </h1>
-          <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
-            30 minutos para entender dónde pierde tiempo y dinero tu empresa.
-            Sin compromiso. Sin teoría.
-          </p>
-        </div>
-      </section>
-
       {/* CTA + Info */}
       <section className="section-padding bg-background">
         <div className="container-wide">

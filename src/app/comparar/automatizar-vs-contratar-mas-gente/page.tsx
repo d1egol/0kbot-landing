@@ -3,9 +3,10 @@ import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
 import { ArrowRight, Check, X } from "lucide-react";
 import { CALENDLY_URL } from "@/lib/constants";
+import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Automatizar vs contratar más gente: qué conviene a tu pyme",
+  title: "Automatizar vs contratar más gente: qué conviene",
   description:
     "Análisis honesto con números: cuándo automatizar ahorra plata y cuándo sumar una persona es la mejor decisión. ROI a 24 meses comparado.",
   keywords: [
@@ -20,6 +21,7 @@ export const metadata: Metadata = {
     canonical: "https://0kbot.com/comparar/automatizar-vs-contratar-mas-gente",
   },
   openGraph: {
+    images: OG_DEFAULT_IMAGES,
     title: "Automatizar vs contratar más gente | 0kbot",
     description:
       "Cuándo automatizar y cuándo contratar. Comparación con números y casos concretos.",

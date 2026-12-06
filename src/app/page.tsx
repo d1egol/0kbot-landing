@@ -14,7 +14,7 @@ import FloatingCTA from "@/components/ui/FloatingCTA";
 import { FAQ_HOME } from "@/lib/faq-home";
 import { PUERTAS_PORTADA } from "@/lib/servicios";
 
-const TITULO = "0kbot — Ingeniería de sistemas con IA: automatización y optimización en Chile";
+const TITULO = "0kbot — Ingeniería de sistemas e IA para empresas en Chile";
 const DESCRIPCION =
   "Ordenamos la información de tu empresa, automatizamos lo que hoy se hace a mano y te ayudamos a decidir mejor. Soluciones a medida para cada rubro, con precio cerrado.";
 
@@ -60,7 +60,7 @@ const serviciosJsonLd = {
       description: `${s.corto} ${s.detalle}`,
       provider: { "@id": "https://0kbot.com/#business" },
       areaServed: "CL",
-      url: `https://0kbot.com/#servicio-${s.slug}`,
+      url: "https://0kbot.com/#servicios",
     },
   })),
 };
