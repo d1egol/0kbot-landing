@@ -157,7 +157,7 @@ export default function CalculadoraROIPage() {
             </p>
             <p className="text-muted-foreground font-body leading-relaxed">
               Si quieres un número preciso para tu empresa, agenda un
-              diagnóstico gratuito de 30 minutos. Revisamos tu operación real y
+              conversación inicial de 30 minutos sin costo. Revisamos tu operación real y
               te entregamos una propuesta con supuestos verificados.
             </p>
           </div>
@@ -177,7 +177,7 @@ export default function CalculadoraROIPage() {
             href="/contacto?fuente=calculadora-roi"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </Link>
         </div>
       </section>

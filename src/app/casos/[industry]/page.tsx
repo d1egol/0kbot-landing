@@ -68,7 +68,7 @@ export default async function CasoIndustriaPage({ params }: PageProps) {
         name: `¿Cuánto tarda mejorar los procesos en una ${escenario.industria.toLowerCase()}?`,
         acceptedAnswer: {
           "@type": "Answer",
-          text: "Nuestro programa completo dura 12 semanas e incluye diagnóstico, priorización, implementación y medición. Las primeras mejoras visibles suelen aparecer en las semanas 3–4.",
+          text: "Cada proyecto incluye diagnóstico, priorización, implementación y medición; el plazo se cierra antes de partir según el alcance.",
         },
       },
       {
@@ -204,7 +204,7 @@ export default async function CasoIndustriaPage({ params }: PageProps) {
               className="flex items-center gap-2 text-sm text-primary hover:gap-3 transition-all font-body"
             >
               <ArrowRight size={14} className="flex-shrink-0" />
-              Ver nuestra metodología de 12 semanas
+              Ver cómo trabajamos
             </Link>
             <Link
               href="/servicios"

@@ -24,7 +24,7 @@ export default function ContactoClient() {
             Contacto
           </span>
           <h1 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold mt-3 mb-4 max-w-3xl">
-            Agenda tu diagnóstico gratuito de procesos
+            Agenda 30 minutos sin costo para revisar tu operación
           </h1>
           <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
             30 minutos para entender dónde pierde tiempo y dinero tu empresa.

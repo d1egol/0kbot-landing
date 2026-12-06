@@ -382,7 +382,7 @@ export default function DiagnosticoWizard() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 mt-4 px-6 py-3.5 bg-primary text-primary-foreground rounded-md font-semibold font-sans text-sm hover:bg-primary/90 transition-colors"
           >
-            Agendar diagnóstico gratuito →
+            Agendar 30 minutos sin costo →
           </Link>
           <p className="text-xs text-muted-foreground font-sans mt-4">
             O si prefieres, escríbenos directo a{" "}
@@ -714,7 +714,7 @@ export default function DiagnosticoWizard() {
               >
                 {submitState === "submitting"
                   ? "Enviando..."
-                  : "Agendar diagnóstico gratuito →"}
+                  : "Agendar 30 minutos sin costo →"}
               </button>
 
               <p className="text-center text-xs text-muted-foreground font-sans">

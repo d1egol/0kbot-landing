@@ -9,7 +9,7 @@ export default function OgImage() {
   return renderOgImage({
     eyebrow: "Mejora de procesos",
     headline: "Ordena tu operación y recupera horas cada semana",
-    badge: "Lean · 12 semanas",
+    badge: "Lean · método práctico",
     tagline: "Sin frenar la operación",
   });
 }

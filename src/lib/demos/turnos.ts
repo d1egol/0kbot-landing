@@ -75,6 +75,18 @@ export const ESCENARIOS: Record<string, { nombre: string; demanda: Demanda }> = 
       [4, 4, 2],
     ],
   },
+  seguridad: {
+    nombre: "Seguridad privada 24/7",
+    demanda: [
+      [6, 6, 6],
+      [6, 6, 6],
+      [6, 6, 6],
+      [7, 7, 7],
+      [8, 9, 8],
+      [9, 10, 9],
+      [8, 8, 7],
+    ],
+  },
 };
 
 /** ¿Trabaja el día d quien tiene libres los días s y s+1? */

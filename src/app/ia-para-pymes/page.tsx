@@ -18,7 +18,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "IA para Pymes en Chile: cuándo aporta y cuándo es gasto | 0kbot",
     description:
-      "Primero ordenamos el proceso, después automatizamos. La IA es herramienta, no oferta. Método de 12 semanas con resultados medibles.",
+      "Primero ordenamos el proceso, después automatizamos. La IA es herramienta, no oferta. Método práctico con resultados medibles.",
     type: "article",
   },
   twitter: {
@@ -80,7 +80,7 @@ const faqItems = [
   },
   {
     q: "¿En cuánto tiempo se ven resultados?",
-    a: "Una automatización simple de comunicaciones puede mostrar resultados en la primera o segunda semana. Un proyecto de analítica sobre datos históricos toma 4–6 semanas en producir insights útiles. Nuestro programa completo de 12 semanas busca dejar al menos un proceso medido y estabilizado al cierre.",
+    a: "Una automatización simple de comunicaciones puede mostrar resultados en la primera o segunda semana. Un proyecto de analítica sobre datos históricos toma 4–6 semanas en producir insights útiles. Cada proyecto busca dejar al menos un proceso medido y estabilizado al cierre.",
   },
 ];
 
@@ -132,7 +132,7 @@ export default function IaParaPymesPage() {
               href="/contacto"
               className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white rounded-lg font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
             >
-              Diagnóstico gratuito <ArrowRight size={16} />
+              30 minutos sin costo <ArrowRight size={16} />
             </Link>
             <Link
               href="/blog/ia-para-pymes-chile"
@@ -299,14 +299,14 @@ export default function IaParaPymesPage() {
           </h2>
           <p className="text-white/75 font-body mb-8 max-w-xl mx-auto">
             El primer paso es entender cuál es el proceso con mayor impacto y si está
-            listo para automatizar. Nuestro diagnóstico gratuito lo identifica en
+            listo para automatizar. Nuestra conversación inicial de 30 minutos sin costo te orienta en
             60 minutos.
           </p>
           <Link
             href="/contacto"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </Link>
         </div>
       </section>

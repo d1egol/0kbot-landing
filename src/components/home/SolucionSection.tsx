@@ -96,7 +96,7 @@ export default function SolucionSection() {
             Agendar diagnóstico gratis →
           </OpenModalButton>
           <p className="mt-3 text-muted-foreground text-xs font-body">
-            Diagnóstico gratuito · Sin compromiso
+            Conversación de 30 minutos sin costo · Sin compromiso
           </p>
         </MotionSection>
       </div>

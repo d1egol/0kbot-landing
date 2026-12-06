@@ -8,7 +8,7 @@ export default function DiagnosticoSection() {
       <div className="container-content">
         <MotionSection className="text-center">
           <span className="inline-block text-xs font-medium uppercase tracking-wider text-accent mb-4">
-            Diagnóstico gratuito
+            Conversación de 30 minutos sin costo
           </span>
           <h2 className="font-heading text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-foreground mb-4">
             ¿Cuánto le está costando a tu empresa?

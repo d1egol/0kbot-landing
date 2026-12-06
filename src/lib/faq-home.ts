@@ -12,7 +12,7 @@ export const FAQ_HOME: PreguntaFAQ[] = [
   {
     pregunta: "¿Cuánto cuesta?",
     respuesta:
-      "Depende de lo que necesites, y siempre con precio cerrado antes de partir. Como referencia, un diagnóstico parte en $290.000 y la automatización de un proceso en $590.000, más IVA. La primera conversación de 30 minutos no tiene costo.",
+      "Depende de lo que necesites, siempre con precio cerrado antes de partir. El diagnóstico operativo cuesta $290.000 + IVA (3 cupos de lanzamiento en diciembre), entrega un proceso mapeado con al menos tres frentes de ahorro en pesos y propuesta cerrada, es 100 % descontable si avanzas en 30 días y tiene garantía de devolución del anticipo si falta algún entregable. La primera conversación de 30 minutos no tiene costo.",
   },
   {
     pregunta: "¿Sirve para mi rubro?",

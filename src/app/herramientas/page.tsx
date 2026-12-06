@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Herramientas que implementamos para pymes chilenas | 0kbot",
     description:
-      "n8n, Make, Airtable y Google Workspace: herramientas probadas en pymes chilenas. Implementadas dentro del método Lean de 12 semanas.",
+      "n8n, Make, Airtable y Google Workspace: herramientas probadas en pymes chilenas. Implementadas dentro del método Lean.",
     url: "https://0kbot.com/herramientas",
     siteName: "0kbot",
     locale: "es_CL",
@@ -194,7 +194,7 @@ export default function HerramientasPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </a>
         </div>
       </section>

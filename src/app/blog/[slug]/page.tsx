@@ -80,7 +80,7 @@ export default async function BlogPostPage({ params }: PageProps) {
 
   if (ctaCategories.diagnostico.includes(post.category) && !hasDiagnosticoCta) {
     ctaHref = "/#cta-diagnostico";
-    ctaText = "Agenda tu diagnóstico gratuito de 30 minutos";
+    ctaText = "Agenda tu conversación inicial de 30 minutos sin costo";
   } else if (ctaCategories.roi.includes(post.category) && !hasRoiCta) {
     ctaHref = "/calculadora-roi";
     ctaText = "Calcula el ROI de automatizar tu operación";
@@ -244,7 +244,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   </h3>
                   <p className="text-white/80 text-sm mb-6">
                     {ctaHref === "/#cta-diagnostico"
-                      ? "Haz nuestro diagnóstico gratuito de 30 minutos y descubre exactamente qué procesos tienen mayor impacto en tu empresa."
+                      ? "Agenda nuestra conversación inicial de 30 minutos sin costo y descubre exactamente qué procesos tienen mayor impacto en tu empresa."
                       : "Usa nuestra calculadora gratuita de ROI para estimar el retorno de automatizar tus procesos."}
                   </p>
                   <Link
@@ -278,13 +278,13 @@ export default async function BlogPostPage({ params }: PageProps) {
                   Sobre 0kbot
                 </h3>
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
-                  Mejora de procesos y automatización para pymes en Chile. Sin tecnología innecesaria. Resultados medibles en 12 semanas.
+                  Mejora de procesos y automatización para pymes en Chile. Sin tecnología innecesaria. Resultados medibles.
                 </p>
                 <Link
                   href="/#cta-diagnostico"
                   className="block text-center bg-primary text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-accent transition-colors"
                 >
-                  Diagnóstico gratuito
+                  30 minutos sin costo
                 </Link>
               </div>
 

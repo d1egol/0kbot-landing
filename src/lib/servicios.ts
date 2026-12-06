@@ -1,8 +1,11 @@
 /**
  * Catálogo de servicios 2027 — única fuente de verdad para portada, brochure y
  * datos estructurados. Precios netos + IVA, facturados por 0KBOT CONSULTING SPA.
- * Aprobado por Diego el 3-dic-2026 (encargo #575, D2; optimización a 60 UF de
- * lista y 5 cupos de lanzamiento en total hasta el 31-ene-2027).
+ * Alineado con las decisiones de Diego del 3 y 4-dic-2026 (PLAN-V2.1 v4 §9):
+ * sin precio de lista, diagnóstico versión breve (1 proceso, 3 frentes de
+ * ahorro, 100 % descontable a 30 días y garantía de devolución del anticipo),
+ * 3 cupos de diagnóstico en diciembre dentro de 5 cupos al 31-ene-2027,
+ * ordenado de menor a mayor compromiso.
  */
 export type Servicio = {
   slug: string;
@@ -12,36 +15,24 @@ export type Servicio = {
   corto: string;
   queTeLlevas: string;
   plazo: string;
-  lista: string;
-  lanzamiento: string | null;
+  precio: string;
   destacado?: boolean;
 };
 
+export const CUPOS_DIAGNOSTICO_DICIEMBRE = 3;
 export const CUPOS_LANZAMIENTO = 5;
 export const FIN_LANZAMIENTO = "31 de enero de 2027";
 
 export const SERVICIOS: Servicio[] = [
   {
     slug: "radiografia",
-    corto: "Miramos tu operación y te decimos qué mejorar primero.",
+    corto: "Un proceso mapeado, al menos 3 frentes de ahorro en pesos y propuesta a precio cerrado.",
     paso: "Partir",
     nombre: "Diagnóstico de tu operación",
     queTeLlevas:
-      "3 procesos mapeados, sus cuellos de botella, 5 mejoras priorizadas con esfuerzo y beneficio, un plan de 90 días y dónde hay una decisión que vale la pena optimizar.",
-    plazo: "5 a 7 días",
-    lista: "$490.000",
-    lanzamiento: "$290.000",
-  },
-  {
-    slug: "diseno-a-medida",
-    corto: "El plano completo de tu solución, listo para construir.",
-    paso: "Diseñar",
-    nombre: "Diseño de solución a medida",
-    queTeLlevas:
-      "Flujo actual y propuesto, modelo de datos, maquetas navegables, historias con criterios de aceptación, riesgos de datos personales y hoja de ruta con presupuesto. Lo construye quien tú elijas.",
-    plazo: "2 a 3 semanas",
-    lista: "30 UF",
-    lanzamiento: "20 UF",
+      "Mapeamos tu proceso clave, cuantificamos al menos tres frentes de ahorro en pesos con supuestos que puedes recalcular y te entregamos una propuesta a precio cerrado. 100 % descontable si avanzas en 30 días y con garantía de devolución del anticipo si falta algún entregable comprometido.",
+    plazo: "5 a 7 días hábiles",
+    precio: "$290.000",
     destacado: true,
   },
   {
@@ -52,19 +43,7 @@ export const SERVICIOS: Servicio[] = [
     queTeLlevas:
       "Responde preguntas frecuentes, agenda, reagenda y recuerda la hora el día antes; pasa a una persona cuando no sabe. Manual y capacitación de tu equipo.",
     plazo: "7 a 10 días hábiles",
-    lista: "$590.000",
-    lanzamiento: "$390.000",
-  },
-  {
-    slug: "automatizacion",
-    corto: "Ese proceso repetitivo, funcionando solo.",
-    paso: "Construir",
-    nombre: "Automatización de un proceso",
-    queTeLlevas:
-      "Un flujo andando en Power Automate o n8n, con IA donde aporta, revisión humana antes de enviar, registro de lo que hizo y 15 días de ajustes.",
-    plazo: "2 a 3 semanas",
-    lista: "$890.000",
-    lanzamiento: "$590.000",
+    precio: "$390.000",
   },
   {
     slug: "tablero",
@@ -74,8 +53,27 @@ export const SERVICIOS: Servicio[] = [
     queTeLlevas:
       "Un informe que se arma solo desde hasta 3 fuentes, con cifras calculadas por código y comentario ejecutivo redactado por IA y revisado.",
     plazo: "1 a 2 semanas",
-    lista: "$690.000",
-    lanzamiento: "$450.000",
+    precio: "$450.000",
+  },
+  {
+    slug: "automatizacion",
+    corto: "Ese proceso repetitivo, funcionando solo.",
+    paso: "Construir",
+    nombre: "Automatización de un proceso",
+    queTeLlevas:
+      "Un flujo andando en Power Automate o n8n, con IA donde aporta, revisión humana antes de enviar, registro de lo que hizo y 15 días de ajustes.",
+    plazo: "2 a 3 semanas",
+    precio: "$590.000",
+  },
+  {
+    slug: "diseno-a-medida",
+    corto: "El plano completo de tu solución, listo para construir.",
+    paso: "Diseñar",
+    nombre: "Diseño de solución a medida",
+    queTeLlevas:
+      "Flujo actual y propuesto, modelo de datos, maquetas navegables, historias con criterios de aceptación, riesgos de datos personales y hoja de ruta con presupuesto. Lo construye quien tú elijas.",
+    plazo: "2 a 3 semanas",
+    precio: "20 UF",
   },
   {
     slug: "optimizacion",
@@ -85,8 +83,7 @@ export const SERVICIOS: Servicio[] = [
     queTeLlevas:
       "Tu decisión escrita en lenguaje de negocio, el modelo resuelto con un solver abierto, una herramienta que tu equipo usa y la comparación contra tu plan real con tus datos.",
     plazo: "3 a 4 semanas",
-    lista: "60 UF",
-    lanzamiento: "30 UF",
+    precio: "30 UF",
     destacado: true,
   },
   {
@@ -97,8 +94,7 @@ export const SERVICIOS: Servicio[] = [
     queTeLlevas:
       "Una simulación de tu proceso calibrada con datos históricos para probar escenarios antes de invertir: más personas, otra regla, más demanda. Parte revisando si tus datos alcanzan; si no, te lo decimos antes de seguir.",
     plazo: "4 a 6 semanas",
-    lista: "80 UF",
-    lanzamiento: "55 UF",
+    precio: "55 UF",
   },
   {
     slug: "planificador-operado",
@@ -108,17 +104,75 @@ export const SERVICIOS: Servicio[] = [
     queTeLlevas:
       "Volvemos a correr el modelo cada semana con tus datos nuevos, ajustamos reglas y te enviamos el plan; o mantenemos tu bot, flujo o tablero.",
     plazo: "Mensual",
-    lista: "Desde 5 UF/mes",
-    lanzamiento: null,
+    precio: "Desde 5 UF/mes",
   },
 ];
 
-/** Cinco puertas de entrada para la portada (auditoría R3: menos catálogo, plazo visible). */
-export type Puerta = { icono: string; nombre: string; corto: string; plazo: string; desde: string };
+/** Cinco puertas de entrada para la portada, ordenadas de menor a mayor compromiso. */
+export type Puerta = {
+  slug: string;
+  icono: string;
+  nombre: string;
+  corto: string;
+  detalle: string;
+  plazo: string;
+  desde: string;
+  /** true cuando el precio es fijo (no «desde»): se muestra «precio fijo» y «+ IVA». */
+  precioFijo?: boolean;
+  badge?: string;
+};
+
 export const PUERTAS_PORTADA: Puerta[] = [
-  { icono: "radiografia", nombre: "Diagnóstico de tu operación", corto: "Qué mejorar primero, con un plan de 90 días.", plazo: "5 a 7 días", desde: "$290.000" },
-  { icono: "diseno-a-medida", nombre: "Diseño de solución a medida", corto: "El plano completo de tu solución, listo para construir.", plazo: "2 a 3 semanas", desde: "20 UF" },
-  { icono: "automatizacion", nombre: "Automatización", corto: "Un proceso, un tablero o tu atención por WhatsApp, funcionando solos.", plazo: "1 a 3 semanas", desde: "$390.000" },
-  { icono: "optimizacion", nombre: "Planificación óptima", corto: "Turnos, rutas o producción organizados al menor costo.", plazo: "3 a 4 semanas", desde: "30 UF" },
-  { icono: "gemelo-de-proceso", nombre: "Simulador de cambios", corto: "Prueba un cambio en tu operación antes de hacerlo.", plazo: "4 a 6 semanas", desde: "55 UF" },
+  {
+    slug: "radiografia",
+    icono: "radiografia",
+    nombre: "Diagnóstico de tu operación",
+    corto: "Un proceso mapeado, al menos 3 frentes de ahorro en pesos y propuesta a precio cerrado.",
+    detalle:
+      "100 % descontable si avanzas en 30 días. Garantía: si a la fecha pactada falta algún entregable comprometido, no cobramos el saldo y devolvemos el anticipo.",
+    plazo: "5 a 7 días hábiles",
+    desde: "$290.000",
+    precioFijo: true,
+    badge: `${CUPOS_DIAGNOSTICO_DICIEMBRE} cupos en dic · 100 % descontable`,
+  },
+  {
+    slug: "automatizacion",
+    icono: "automatizacion",
+    nombre: "Automatización",
+    corto: "Bot de WhatsApp, tablero automático o un proceso funcionando solo con revisión humana.",
+    detalle:
+      "Bot de agenda desde $390.000, tablero automático desde $450.000 o flujo en Power Automate / n8n desde $590.000, con manual y capacitación.",
+    plazo: "1 a 3 semanas",
+    desde: "$390.000",
+  },
+  {
+    slug: "diseno-a-medida",
+    icono: "diseno-a-medida",
+    nombre: "Diseño de solución a medida",
+    corto: "El plano completo de tu solución, listo para construir.",
+    detalle:
+      "Flujos, modelo de datos, maquetas navegables, criterios de aceptación y presupuesto. Queda a tu nombre para construirlo con nosotros o con quien elijas.",
+    plazo: "2 a 3 semanas",
+    desde: "20 UF",
+  },
+  {
+    slug: "optimizacion",
+    icono: "optimizacion",
+    nombre: "Planificación óptima",
+    corto: "Turnos, rutas o producción organizados al menor costo, respetando tus reglas reales.",
+    detalle:
+      "Modelo matemático resuelto con solver abierto, planillas de uso diario para tu equipo y comparación directa contra tu plan actual con tus datos.",
+    plazo: "3 a 4 semanas",
+    desde: "30 UF",
+  },
+  {
+    slug: "gemelo-de-proceso",
+    icono: "gemelo-de-proceso",
+    nombre: "Simulador de cambios",
+    corto: "Prueba un cambio en tu operación antes de hacerlo.",
+    detalle:
+      "Simulación calibrada con tus datos históricos para evaluar dotación, reglas o demanda antes de invertir. Revisamos primero si tus datos alcanzan.",
+    plazo: "4 a 6 semanas",
+    desde: "55 UF",
+  },
 ];

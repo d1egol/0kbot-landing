@@ -15,7 +15,7 @@ import {
 export const metadata: Metadata = {
   title: "Consultoría de procesos para logística en Chile — 0kbot",
   description:
-    "Rutas, track & trace, POD digital y liquidación a proveedores para pymes logísticas en Chile. Visibilidad operacional con método Lean de 12 semanas.",
+    "Rutas, track & trace, POD digital y liquidación a proveedores para pymes logísticas en Chile. Visibilidad operacional con método Lean.",
   keywords: [
     "consultoría logística Chile",
     "automatización last mile pyme",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Consultoría de procesos para logística en Chile | 0kbot",
     description:
-      "Rutas, track & trace, POD digital y liquidación. Método Lean de 12 semanas.",
+      "Rutas, track & trace, POD digital y liquidación. Método Lean.",
   },
 };
 
@@ -125,7 +125,7 @@ const serviceJsonLd = {
     audienceType: "Pymes de logística y distribución en Chile",
   },
   description:
-    "Rutas optimizadas, track & trace, POD digital y liquidación a proveedores para pymes logísticas chilenas. Método Lean de 12 semanas.",
+    "Rutas optimizadas, track & trace, POD digital y liquidación a proveedores para pymes logísticas chilenas. Método Lean.",
 };
 
 export default function LogisticaPage() {
@@ -150,7 +150,7 @@ export default function LogisticaPage() {
           </h1>
           <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
             Distribuidoras, last-mile y operadores logísticos pyme. Rutas, track & trace,
-            POD digital y liquidación a proveedores bajo control en 12 semanas.
+            POD digital y liquidación a proveedores bajo control.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
@@ -159,7 +159,7 @@ export default function LogisticaPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white rounded-lg font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
             >
-              Diagnóstico gratuito <ArrowRight size={16} />
+              30 minutos sin costo <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -206,7 +206,7 @@ export default function LogisticaPage() {
             </h2>
             <p className="text-muted-foreground font-body mb-8 leading-relaxed">
               Acompañamos un turno completo de salida y llegada de ruta. Ahí se ven los
-              dolores reales. Recién ahí diseñamos. Método Lean, cuatro fases, 12 semanas.
+              dolores reales. Recién ahí diseñamos. Método Lean, cuatro fases.
             </p>
             <div className="space-y-4">
               {[
@@ -299,7 +299,7 @@ export default function LogisticaPage() {
           </h2>
           <p className="text-white/75 font-body mb-8 max-w-xl mx-auto">
             En 30 minutos de diagnóstico identificamos dónde se está fugando plata en
-            ruta y cómo ordenarlo en 12 semanas.
+            ruta y cómo ordenarlo.
           </p>
           <Link
             href={CALENDLY_URL}
@@ -307,7 +307,7 @@ export default function LogisticaPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </Link>
         </div>
       </section>

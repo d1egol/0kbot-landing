@@ -160,7 +160,7 @@ export default function SaludPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white rounded-lg font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
             >
-              Diagnóstico gratuito <ArrowRight size={16} />
+              30 minutos sin costo <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -225,8 +225,7 @@ export default function SaludPage() {
             </h2>
             <p className="text-muted-foreground font-body mb-8 leading-relaxed">
               Observamos primero al equipo de recepción y administración. Sin eso,
-              cualquier cambio es teoría. El método Lean se mantiene: cuatro fases,
-              12 semanas.
+              cualquier cambio es teoría. El método Lean se mantiene: cuatro fases.
             </p>
             <div className="space-y-4">
               {[
@@ -324,7 +323,7 @@ export default function SaludPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </Link>
         </div>
       </section>

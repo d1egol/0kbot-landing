@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Google Workspace para pymes en Chile — implementación con 0kbot",
     description:
-      "Formularios, dashboards y automatizaciones con las herramientas que tu pyme ya tiene. Método Lean de 12 semanas.",
+      "Formularios, dashboards y automatizaciones con las herramientas que tu pyme ya tiene. Método Lean.",
     url: "https://0kbot.com/herramientas/google-workspace",
     siteName: "0kbot",
     locale: "es_CL",
@@ -193,7 +193,7 @@ export default function GoogleWorkspacePage() {
         <div className="container-narrow">
           <MotionSection>
             <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4">
-              Cómo lo implementamos: método Lean de 12 semanas
+              Cómo lo implementamos: método Lean
             </h2>
             <p className="text-muted-foreground font-body mb-8 leading-relaxed">
               Workspace es trampa: parece fácil y por eso muchas pymes terminan
@@ -304,7 +304,7 @@ export default function GoogleWorkspacePage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </a>
         </div>
       </section>

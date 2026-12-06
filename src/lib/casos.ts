@@ -31,7 +31,7 @@ export const escenarios: Escenario[] = [
       "La estandarización del picking reduce errores en 50–80% según benchmarks de industria logística (Lean Institute). El tiempo de coordinación baja al eliminar la doble entrada de datos.",
     metaTitle: "Automatización de Procesos en Distribuidoras Chile | 0kbot",
     metaDescription:
-      "Reducimos errores de despacho y optimizamos el proceso de picking en distribuidoras chilenas. Checklist digital, tablero de pedidos y registro centralizado. Resultados en 12 semanas.",
+      "Reducimos errores de despacho y optimizamos el proceso de picking en distribuidoras chilenas. Checklist digital, tablero de pedidos y registro centralizado. Resultados medibles.",
     keywords: [
       "automatización procesos distribuidora Chile",
       "mejora procesos logística Chile",

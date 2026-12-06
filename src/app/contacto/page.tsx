@@ -3,18 +3,18 @@ import { Suspense } from "react";
 import ContactoClient from "./ContactoClient";
 
 export const metadata: Metadata = {
-  title: "Agendar diagnóstico gratuito de procesos",
+  title: "Agendar 30 minutos sin costo",
   description:
     "Agenda una llamada de 30 minutos sin compromiso. Te mostramos dónde pierde tiempo y dinero tu empresa con números reales. Consultora de procesos para pymes en Chile.",
   keywords: [
     "diagnóstico procesos pymes Chile",
     "agendar consultoría procesos",
-    "diagnóstico gratuito automatización",
+    "conversación inicial sin costo automatización",
     "consultoría gratis pymes Chile",
   ],
   alternates: { canonical: "https://0kbot.com/contacto" },
   openGraph: {
-    title: "Agendar Diagnóstico Gratuito de Procesos | 0kbot",
+    title: "Agendar 30 minutos sin costo | 0kbot",
     description:
       "Agenda una llamada de 30 minutos sin compromiso. Te mostramos dónde pierde tiempo y dinero tu empresa.",
     url: "https://0kbot.com/contacto",
@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Agendar Diagnóstico Gratuito de Procesos | 0kbot",
+    title: "Agendar 30 minutos sin costo | 0kbot",
     description:
       "30 minutos sin compromiso. Te mostramos dónde pierde tiempo y dinero tu empresa con números reales.",
   },
@@ -43,7 +43,7 @@ const contactJsonLd = {
   "@context": "https://schema.org",
   "@type": "ContactPage",
   name: "Contacto — 0kbot",
-  description: "Agenda tu diagnóstico gratuito de procesos con 0kbot.",
+  description: "Agenda una conversación inicial de 30 minutos sin costo con 0kbot.",
   url: "https://0kbot.com/contacto",
   mainEntity: {
     "@type": "ContactPoint",

@@ -9,7 +9,7 @@ export default function OgImage() {
   return renderOgImage({
     eyebrow: "Pre-reunión",
     headline: "Cuéntanos sobre tu empresa en 5 minutos",
-    badge: "Diagnóstico gratuito",
+    badge: "Antes de tu conversación",
     tagline: "Sin compromiso",
   });
 }

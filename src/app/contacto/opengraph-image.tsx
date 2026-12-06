@@ -9,7 +9,7 @@ export default function OgImage() {
   return renderOgImage({
     eyebrow: "Contacto",
     headline: "Conversemos sobre tu operación",
-    badge: "Diagnóstico gratuito · 30 min",
+    badge: "30 min sin costo",
     tagline: "Sin compromiso",
   });
 }

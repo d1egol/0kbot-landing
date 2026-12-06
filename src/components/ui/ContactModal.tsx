@@ -5,7 +5,7 @@ import { createPortal } from "react-dom";
 import Link from "next/link";
 import { X } from "lucide-react";
 import { trackLeadCapture, trackLeadSaveFailed } from "@/lib/analytics";
-import { CALENDLY_URL, LEAD_SOURCES, TAMANO_OPTIONS } from "@/lib/constants";
+import { AGENDA_URL, LEAD_SOURCES, TAMANO_OPTIONS } from "@/lib/constants";
 
 interface ContactModalProps {
   isOpen: boolean;
@@ -120,12 +120,9 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
     // respaldo). La agenda se abre igual: reservar también deja los datos.
     if (saved) trackLeadCapture("modal");
 
-    // Redirect to Calendly with prefilled data
-    const params = new URLSearchParams({
-      name: nombre,
-      email: email,
-    });
-    window.location.href = `${CALENDLY_URL}?${params.toString()}`;
+    // Va a la agenda sin datos personales en la URL (nombre y correo ya quedaron
+    // guardados arriba; en la agenda la persona los escribe de nuevo).
+    window.location.href = AGENDA_URL;
   }
 
   const inputClass = (field: keyof FieldErrors) =>
@@ -280,7 +277,7 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
                 </span>
               </label>
               <p id="modal-consent-help" className="text-[11px] text-muted-foreground/80 font-sans mt-1.5 leading-relaxed">
-                Usamos tu nombre y correo solo para contactarte sobre tu diagnóstico operativo. No los compartimos con terceros.
+                Usamos tu nombre y correo solo para coordinar la conversación de 30 minutos. No los compartimos con terceros.
               </p>
               {errors.consent && (
                 <p className="text-xs text-destructive mt-1 font-sans">
@@ -294,7 +291,7 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
               disabled={submitting}
               className="w-full py-3.5 px-6 rounded-md bg-primary text-primary-foreground font-medium font-sans text-sm hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 transition-colors disabled:opacity-60 disabled:cursor-not-allowed"
             >
-              {submitting ? "Redirigiendo a Calendly..." : "Ir a agendar ahora →"}
+              {submitting ? "Abriendo agenda..." : "Ir a agendar ahora →"}
             </button>
 
             <p className="text-xs text-muted-foreground text-center font-sans">

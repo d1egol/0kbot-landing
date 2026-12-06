@@ -38,7 +38,7 @@ const comparaciones = [
     slug: "0kbot-vs-consultoras-tradicionales",
     titulo: "0kbot vs consultoras tradicionales",
     resumen:
-      "Ejecución en 12 semanas y cambios implementados frente a proyectos de 6-12 meses con entregables en PowerPoint.",
+      "Ejecución por etapas y cambios implementados frente a proyectos de 6-12 meses con entregables en PowerPoint.",
   },
   {
     slug: "automatizar-vs-contratar-mas-gente",

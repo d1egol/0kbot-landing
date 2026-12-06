@@ -14,7 +14,7 @@ import {
 export const metadata: Metadata = {
   title: "Consultoría de procesos por industria — 0kbot",
   description:
-    "Mejora de procesos y automatización para pymes chilenas por sector: retail, manufactura, servicios profesionales, salud y logística. Metodología de 12 semanas.",
+    "Mejora de procesos y automatización para pymes chilenas por sector: retail, manufactura, servicios profesionales, salud y logística. Metodología Lean.",
   keywords: [
     "consultoría procesos por industria Chile",
     "automatización pymes Chile",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Consultoría de procesos por industria | 0kbot",
     description:
-      "Mismo método Lean de 12 semanas, adaptado a los dolores y herramientas de cada sector.",
+      "Mismo método Lean, adaptado a los dolores y herramientas de cada sector.",
     url: "https://0kbot.com/industria",
     siteName: "0kbot",
     locale: "es_CL",
@@ -38,7 +38,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Consultoría de procesos por industria | 0kbot",
     description:
-      "Retail, manufactura, servicios profesionales, salud y logística. Método Lean de 12 semanas.",
+      "Retail, manufactura, servicios profesionales, salud y logística. Método Lean.",
   },
 };
 
@@ -102,7 +102,7 @@ export default function IndustriaHubPage() {
             Consultoría de procesos por industria
           </h1>
           <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
-            Misma metodología Lean de 12 semanas. Adaptada a los dolores, herramientas
+            Misma metodología Lean. Adaptada a los dolores, herramientas
             y jerga de tu sector.
           </p>
         </div>
@@ -199,7 +199,7 @@ export default function IndustriaHubPage() {
             href="/contacto"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </Link>
         </div>
       </section>

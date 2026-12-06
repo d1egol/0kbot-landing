@@ -15,7 +15,7 @@ import {
 export const metadata: Metadata = {
   title: "Consultoría de procesos para manufactura en Chile — 0kbot",
   description:
-    "Mejora de procesos para pymes manufactureras en Chile: órdenes de trabajo digitales, trazabilidad de lote, KPIs de planta. Método Lean de 12 semanas.",
+    "Mejora de procesos para pymes manufactureras en Chile: órdenes de trabajo digitales, trazabilidad de lote, KPIs de planta. Método Lean.",
   keywords: [
     "consultoría manufactura Chile",
     "automatización planta pyme Chile",
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Consultoría de procesos para manufactura en Chile | 0kbot",
     description:
-      "OT digitales, trazabilidad y KPIs de planta. Método Lean de 12 semanas.",
+      "OT digitales, trazabilidad y KPIs de planta. Método Lean.",
   },
 };
 
@@ -125,7 +125,7 @@ const serviceJsonLd = {
     audienceType: "Pymes manufactureras en Chile",
   },
   description:
-    "Órdenes de trabajo digitales, trazabilidad de lote y KPIs de planta para pymes manufactureras chilenas. Método Lean de 12 semanas.",
+    "Órdenes de trabajo digitales, trazabilidad de lote y KPIs de planta para pymes manufactureras chilenas. Método Lean.",
 };
 
 export default function ManufacturaPage() {
@@ -150,7 +150,7 @@ export default function ManufacturaPage() {
           </h1>
           <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
             Sacamos la operación del papel. Órdenes de trabajo digitales, trazabilidad
-            de lote y KPIs de planta en 12 semanas, con metodología Lean aplicada a
+            de lote y KPIs de planta, con metodología Lean aplicada a
             pymes chilenas.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
@@ -160,7 +160,7 @@ export default function ManufacturaPage() {
               rel="noopener noreferrer"
               className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white rounded-lg font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
             >
-              Diagnóstico gratuito <ArrowRight size={16} />
+              30 minutos sin costo <ArrowRight size={16} />
             </Link>
           </div>
         </div>
@@ -208,7 +208,7 @@ export default function ManufacturaPage() {
             <p className="text-muted-foreground font-body mb-8 leading-relaxed">
               Bajamos a piso de planta. Miramos la OT, el turno, el cambio de lote, el
               cierre. Recién ahí diseñamos. El método es siempre Lean, en cuatro fases,
-              a lo largo de 12 semanas.
+              a lo largo del proyecto.
             </p>
             <div className="space-y-4">
               {[
@@ -302,7 +302,7 @@ export default function ManufacturaPage() {
           </h2>
           <p className="text-white/75 font-body mb-8 max-w-xl mx-auto">
             En 30 minutos de diagnóstico identificamos dónde se está dejando la plata y
-            cómo abordarlo en 12 semanas.
+            cómo abordarlo.
           </p>
           <Link
             href={CALENDLY_URL}
@@ -310,7 +310,7 @@ export default function ManufacturaPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </Link>
         </div>
       </section>

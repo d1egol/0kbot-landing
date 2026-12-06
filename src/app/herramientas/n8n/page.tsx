@@ -7,7 +7,7 @@ import { CALENDLY_URL } from "@/lib/constants";
 export const metadata: Metadata = {
   title: "n8n para pymes en Chile — implementación con 0kbot",
   description:
-    "Implementamos n8n en pymes chilenas: workflows que conectan WhatsApp, Sheets, CRM y facturación. Open-source, sin lock-in, desplegado en 12 semanas.",
+    "Implementamos n8n en pymes chilenas: workflows que conectan WhatsApp, Sheets, CRM y facturación. Open-source, sin lock-in, desplegado por etapas.",
   keywords: [
     "n8n Chile",
     "n8n pymes",
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "n8n para pymes en Chile — implementación con 0kbot",
     description:
-      "Automatización open-source con n8n para pymes chilenas. Sin lock-in, workflows propios, método Lean de 12 semanas.",
+      "Automatización open-source con n8n para pymes chilenas. Sin lock-in, workflows propios, método Lean.",
     url: "https://0kbot.com/herramientas/n8n",
     siteName: "0kbot",
     locale: "es_CL",
@@ -121,7 +121,7 @@ export default function N8nPage() {
           <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
             Workflows propios, open-source, conectados a WhatsApp, Bsale,
             Sheets y lo que sea que ya uses. Implementación dentro del método
-            Lean de 12 semanas.
+            Lean.
           </p>
         </div>
       </section>
@@ -191,7 +191,7 @@ export default function N8nPage() {
         <div className="container-narrow">
           <MotionSection>
             <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4">
-              Cómo lo implementamos: método Lean de 12 semanas
+              Cómo lo implementamos: método Lean
             </h2>
             <p className="text-muted-foreground font-body mb-8 leading-relaxed">
               No partimos instalando n8n el día 1. Primero entendemos el
@@ -267,7 +267,7 @@ export default function N8nPage() {
               </p>
               <p>
                 <strong className="text-foreground">Implementación 0kbot:</strong>{" "}
-                el proyecto Lean de 12 semanas (diagnóstico + diseño +
+                el proyecto Lean (diagnóstico + diseño +
                 implementación + medición) se cotiza en UF según alcance. En
                 implementaciones acotadas con n8n el rango típico va de 80 a
                 250 UF, pagadas por tramos y con la última cuota sujeta a ROI
@@ -306,7 +306,7 @@ export default function N8nPage() {
             rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
-            Agendar diagnóstico gratuito <ArrowRight size={16} />
+            Agendar 30 minutos sin costo <ArrowRight size={16} />
           </a>
         </div>
       </section>

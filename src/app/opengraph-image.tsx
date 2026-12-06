@@ -118,7 +118,7 @@ export default function OgImage() {
                 borderRadius: "6px",
               }}
             >
-              Diagnóstico gratuito · 30 min
+              30 min sin costo
             </div>
             <div
               style={{

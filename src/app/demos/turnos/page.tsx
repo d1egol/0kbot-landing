@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import DemoTurnos from "@/components/demos/DemoTurnos";
+import OpenModalButton from "@/components/ui/OpenModalButton";
 import TrackedLink from "@/components/ui/TrackedLink";
-import { AGENDA_URL, WHATSAPP_URL } from "@/lib/constants";
+import { WHATSAPP_URL } from "@/lib/constants";
 
-const TITULO = "Optimizador de turnos con jornada de 42 horas (demo gratis) — 0kbot";
+const TITULO = "Optimizador de turnos (demo gratis con HiGHS) — 0kbot";
 const DESCRIPCION =
   "Prueba un modelo de optimización real en el navegador: cuántas personas necesitas por turno y qué días libres darles, al menor costo, con datos de ejemplo.";
 
@@ -12,7 +13,7 @@ export const metadata: Metadata = {
   description: DESCRIPCION,
   keywords: [
     "optimización de turnos",
-    "malla de turnos 42 horas",
+    "malla de turnos 40 horas",
     "dotación por turno",
     "programación lineal entera",
     "investigación de operaciones Chile",
@@ -67,7 +68,12 @@ export default function DemoTurnosPage() {
           </h1>
           <p className="text-lg text-muted-foreground font-body leading-relaxed">
             Cambia la demanda y mira cómo un solver de optimización arma la dotación más barata que la cubre,
-            con dos días libres seguidos por persona y 40 horas a la semana. Corre en tu navegador: no se envía ningún dato.
+            con dos días libres seguidos por persona y 40 horas a la semana. La demanda que ingresas se calcula en tu navegador y no se envía a ningún servidor.
+          </p>
+          <p className="text-sm text-muted-foreground font-body leading-relaxed">
+            Esta es una versión simplificada en el navegador. En proyectos reales en Chile (seguridad privada, aseo,
+            logística o centros de atención) modelamos jornada de 42 horas (Ley 21.561), rachas máximas de días seguidos,
+            estabilidad de turno, descansos mínimos y domingos libres.
           </p>
         </div>
       </section>
@@ -84,18 +90,19 @@ export default function DemoTurnosPage() {
             ¿Y con las reglas de tu operación?
           </h2>
           <p className="text-white/75 font-body leading-relaxed">
-            En una Prueba de valor de optimización escribimos tus reglas reales (habilidades, contratos, descansos, costos),
-            lo resolvemos con tus datos y lo comparamos contra el plan que usas hoy. Precio fijo, 3 a 4 semanas.
+            Partimos con un <strong>Diagnóstico operativo ($290.000 + IVA, precio fijo, 5 a 7 días hábiles)</strong>:
+            mapeamos un proceso de tu planificación actual, cuantificamos al menos tres frentes de ahorro en pesos y
+            te entregamos una propuesta a precio cerrado. Hay 3 cupos en diciembre. El valor del diagnóstico es 100 %
+            descontable si avanzas con el proyecto dentro de 30 días, y si falta algún entregable comprometido te
+            devolvemos el anticipo. La primera conversación de 30 minutos no tiene costo.
           </p>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
-            <TrackedLink
-              href={AGENDA_URL}
-              ctaName="Agendar 30 minutos"
+            <OpenModalButton
               location="demo_turnos"
               className="inline-flex items-center justify-center px-6 py-3 bg-white text-primary rounded-md font-semibold font-body text-sm hover:bg-white/90 transition-colors"
             >
               Agendar 30 minutos →
-            </TrackedLink>
+            </OpenModalButton>
             <TrackedLink
               href={WHATSAPP_URL}
               ctaName="Escribir por WhatsApp"
