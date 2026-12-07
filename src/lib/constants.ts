@@ -33,10 +33,9 @@ export const CALENDLY_URL = AGENDA_URL;
 
 // WhatsApp Business de 0kbot (5-dic-2026: línea comercial propia; reemplaza al número personal de Diego)
 export const WHATSAPP_NUMBER = "56940829815";
-export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
-  "Hola, vi 0kbot.com y quiero conversar sobre un proceso de mi empresa."
-)}`;
-
+// Mensaje base del botón de WhatsApp; el helper de src/lib/whatsapp.ts le agrega «Vengo de: <página>».
+export const WHATSAPP_MENSAJE_BASE =
+  "Hola, vi 0kbot.com y quiero conversar sobre un proceso de mi empresa.";
 
 // Brochure descargable (PDF de 2 páginas)
 export const BROCHURE_URL = "/0kbot-brochure.pdf";

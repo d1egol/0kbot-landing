@@ -1,7 +1,8 @@
 import MotionSection from "@/components/ui/MotionSection";
 import OpenModalButton from "@/components/ui/OpenModalButton";
 import TrackedLink from "@/components/ui/TrackedLink";
-import { BROCHURE_URL, CONTACT_EMAIL, WHATSAPP_URL } from "@/lib/constants";
+import WhatsAppLink from "@/components/ui/WhatsAppLink";
+import { BROCHURE_URL, CONTACT_EMAIL } from "@/lib/constants";
 
 export default function CTAFinalSection() {
   return (
@@ -24,14 +25,13 @@ export default function CTAFinalSection() {
             >
               Agendar 30 minutos →
             </OpenModalButton>
-            <TrackedLink
-              href={WHATSAPP_URL}
+            <WhatsAppLink
               ctaName="WhatsApp"
               location="cta_final"
               className="inline-flex items-center justify-center px-7 py-4 border border-white/50 text-white rounded-md font-medium font-body text-base hover:bg-white/10 transition-colors"
             >
               Escríbenos por WhatsApp
-            </TrackedLink>
+            </WhatsAppLink>
           </div>
           <p className="text-sm text-white/70 font-body">
             O escribe a{" "}

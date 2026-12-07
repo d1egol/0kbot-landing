@@ -1,5 +1,5 @@
 "use client";
-import { WHATSAPP_URL } from "@/lib/constants";
+import WhatsAppLink from "@/components/ui/WhatsAppLink";
 
 import { useEffect, useState } from "react";
 import ContactModal from "./ContactModal";
@@ -65,14 +65,14 @@ export default function FloatingCTA() {
           >
             Agendar 30 minutos →
           </button>
-          <a
-            href={WHATSAPP_URL}
-            onClick={() => trackCTAClick("floating_whatsapp", "floating")}
+          <WhatsAppLink
+            ctaName="floating_whatsapp"
+            location="floating"
             aria-label="Escribir por WhatsApp"
             className="px-4 py-4 bg-white text-primary border border-primary/30 rounded-md font-semibold font-sans text-sm shadow-lg"
           >
             WhatsApp
-          </a>
+          </WhatsAppLink>
         </div>
       </div>
       <ContactModal isOpen={isOpen} onClose={() => setIsOpen(false)} />

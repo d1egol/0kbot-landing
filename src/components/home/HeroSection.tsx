@@ -1,7 +1,7 @@
 import TrackedLink from "@/components/ui/TrackedLink";
 import OpenModalButton from "@/components/ui/OpenModalButton";
 import HeroImagen from "./HeroImagen";
-import { WHATSAPP_URL } from "@/lib/constants";
+import WhatsAppLink from "@/components/ui/WhatsAppLink";
 
 export default function HeroSection() {
   return (
@@ -44,14 +44,13 @@ export default function HeroSection() {
               >
                 Agendar 30 minutos →
               </OpenModalButton>
-              <TrackedLink
-                href={WHATSAPP_URL}
+              <WhatsAppLink
                 ctaName="WhatsApp hero"
                 location="hero_secondary"
                 className="inline-flex items-center justify-center whitespace-nowrap px-5 py-3.5 border-2 border-primary/40 text-primary rounded-md font-medium font-body text-sm hover:border-primary hover:bg-primary/5 transition-colors"
               >
                 Escríbenos por WhatsApp
-              </TrackedLink>
+              </WhatsAppLink>
             </div>
 
             <p className="hero-fade hero-fade-5 text-xs text-muted-foreground font-body">
