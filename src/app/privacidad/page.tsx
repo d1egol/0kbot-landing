@@ -54,7 +54,7 @@ export default function PrivacidadPage() {
             <ul>
               <li><strong>Supabase:</strong> almacenamiento de datos del formulario de contacto. <a href="https://supabase.com/privacy" target="_blank" rel="noopener noreferrer">Política de privacidad de Supabase</a>.</li>
               <li><strong>Resend:</strong> envío de correos transaccionales. <a href="https://resend.com/privacy" target="_blank" rel="noopener noreferrer">Política de privacidad de Resend</a>.</li>
-              <li><strong>Calendly:</strong> agendamiento de reuniones. <a href="https://calendly.com/privacy" target="_blank" rel="noopener noreferrer">Política de privacidad de Calendly</a>.</li>
+              <li><strong>Google Calendar:</strong> agendamiento de reuniones (página de citas de Google). <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de privacidad de Google</a>.</li>
               <li><strong>Google Analytics:</strong> análisis de tráfico web (si está activo). Los datos son anonimizados. <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Política de privacidad de Google</a>.</li>
               <li><strong>Meta Pixel:</strong> seguimiento de conversiones (si está activo). <a href="https://www.facebook.com/privacy/policy/" target="_blank" rel="noopener noreferrer">Política de privacidad de Meta</a>.</li>
             </ul>
