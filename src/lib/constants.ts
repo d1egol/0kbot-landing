@@ -24,9 +24,12 @@ export const LEAD_ESTADOS = {
 
 export type LeadEstado = (typeof LEAD_ESTADOS)[keyof typeof LEAD_ESTADOS];
 
-// Calendly booking URL — single source of truth
-export const CALENDLY_URL =
-  "https://calendly.com/hola-0kbot/diagnostico-gratuito-0kbot";
+// Agenda de 30 minutos (página de citas de Google Calendar de hola@0kbot.com, desde el 7-dic-2026;
+// reemplaza al Calendly «diagnostico-gratuito-0kbot»). Única fuente de verdad.
+export const AGENDA_URL = "https://calendar.app.google/v8hHLpWoJGjQs1sX7";
+
+// Alias histórico: varias páginas importan CALENDLY_URL. Apunta a la misma agenda.
+export const CALENDLY_URL = AGENDA_URL;
 
 // WhatsApp Business de 0kbot (5-dic-2026: línea comercial propia; reemplaza al número personal de Diego)
 export const WHATSAPP_NUMBER = "56940829815";
@@ -34,9 +37,6 @@ export const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURICo
   "Hola, vi 0kbot.com y quiero conversar sobre un proceso de mi empresa."
 )}`;
 
-// Agenda de 30 minutos. Pendiente: reemplazar por la página de citas de Google
-// Calendar de hola@0kbot.com cuando Diego la active (decisión del 3-dic-2026).
-export const AGENDA_URL = CALENDLY_URL;
 
 // Brochure descargable (PDF de 2 páginas)
 export const BROCHURE_URL = "/0kbot-brochure.pdf";

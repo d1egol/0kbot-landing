@@ -166,6 +166,14 @@ describe("alineación comercial PR #2 (4-dic / salida 7-dic)", () => {
     expect(footer).toMatch(/download/);
   });
 
+  it("la agenda es la página de citas de Google de hola@ y no quedan URLs de Calendly", async () => {
+    const c = await import("../constants");
+    expect(c.AGENDA_URL).toBe("https://calendar.app.google/v8hHLpWoJGjQs1sX7");
+    expect(c.CALENDLY_URL).toBe(c.AGENDA_URL);
+    expect(leer("src/lib/constants.ts")).not.toMatch(/calendly\.com/);
+    expect(leer("src/components/ui/DiagnosticoWizard.tsx")).not.toMatch(/\?name=/);
+  });
+
   it("ContactModal usa AGENDA_URL y texto neutro (sin hardcodear Calendly)", () => {
     const modal = leer("src/components/ui/ContactModal.tsx");
     expect(modal).toMatch(/AGENDA_URL/);

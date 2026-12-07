@@ -321,7 +321,7 @@ export default function DiagnosticoWizard() {
       // Auto-redirect a Calendly si NO es sector regulado.
       // Sectores regulados ven panel adicional de seguridad antes de decidir.
       if (!REGULATED_SECTORS.includes(data.industria)) {
-        const calendlyUrl = `${CALENDLY_URL}?name=${encodeURIComponent(data.nombre)}&email=${encodeURIComponent(data.email)}`;
+        const calendlyUrl = CALENDLY_URL; // sin nombre ni correo en la URL: la agenda los pide de nuevo
         setTimeout(() => {
           window.open(calendlyUrl, "_blank", "noopener,noreferrer");
         }, 1800);
@@ -343,7 +343,7 @@ export default function DiagnosticoWizard() {
 
   // Pantalla de éxito
   if (success) {
-    const calendlyUrl = `${CALENDLY_URL}?name=${encodeURIComponent(data.nombre)}&email=${encodeURIComponent(data.email)}`;
+    const calendlyUrl = CALENDLY_URL; // sin nombre ni correo en la URL: la agenda los pide de nuevo
     const isRegulatedSector = REGULATED_SECTORS.includes(data.industria);
 
     return (
