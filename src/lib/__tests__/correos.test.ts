@@ -6,6 +6,7 @@ import {
   enlaceWhatsappTelefono,
   escaparHtml,
   htmlATexto,
+  textoReflejable,
 } from "@/lib/email-templates/shared";
 import { leadConfirmationHtml } from "@/lib/email-templates/lead-confirmation";
 import { leadNotificationHtml } from "@/lib/email-templates/lead-notification";
@@ -303,5 +304,118 @@ describe("copy de las confirmaciones", () => {
     expect(html).toContain("→ Qué datos y herramientas suelen intervenir en ese proceso en el rubro Retail / Comercio");
     expect(html).toContain("→ Una primera idea de por dónde partir");
     expect(html).toContain("escríbenos por WhatsApp");
+  });
+});
+
+describe("textoReflejable", () => {
+  it("omite https, www y dominios sueltos con o sin ruta", () => {
+    expect(textoReflejable("mira https://phishing.example/x ya", 80)).toBe("mira [enlace omitido] ya");
+    expect(textoReflejable("www.phishing.cl", 80)).toBe("[enlace omitido]");
+    expect(textoReflejable("phishing.cl/pago", 80)).toBe("[enlace omitido]");
+    expect(textoReflejable("ventas en algo.com y más", 80)).toBe("ventas en [enlace omitido] y más");
+  });
+  it("conserva «S.A.» y textos normales", () => {
+    expect(textoReflejable("ACME S.A.", 80)).toBe("ACME S.A.");
+    expect(textoReflejable("Inversiones Pérez Ltda.", 80)).toBe("Inversiones Pérez Ltda.");
+  });
+  it("quita caracteres de control, junta espacios y corta con «…»", () => {
+    expect(textoReflejable("a\n\tb\u0000   c", 80)).toBe("a b c");
+    expect(textoReflejable("x".repeat(200), 160)).toBe(`${"x".repeat(160)}…`);
+    expect(textoReflejable("corto", 160)).toBe("corto");
+  });
+  it("devuelve el resultado ya escapado y vacío con null", () => {
+    expect(textoReflejable("<b>&</b>", 80)).toBe("&lt;b&gt;&amp;&lt;/b&gt;");
+    expect(textoReflejable(null, 80)).toBe("");
+    expect(textoReflejable(undefined, 80)).toBe("");
+  });
+});
+
+describe("las confirmaciones no reflejan enlaces ni textos largos", () => {
+  const URLS = "https://phishing.example www.phishing.cl phishing.cl/pago";
+  const campo = `ACME ${URLS}`;
+  const lead = { ...leadNormal, nombre: `Ana ${URLS}`, empresa: campo } as LeadInput;
+  const diag = {
+    ...diagnosticoNormal,
+    nombre: `Ana ${URLS}`,
+    empresa: campo,
+    industria: campo,
+    dolor: campo,
+    timeline: campo,
+  } as DiagnosticoInput;
+  const onb = { ...onboardingNormal, nombre: `Ana ${URLS}`, empresa: campo, rubro: campo } as unknown as OnboardingInput;
+
+  const casos = [
+    ["lead", lead],
+    ["diagnostico", diag],
+    ["onboarding", onb],
+  ] as const;
+
+  it.each(casos)("%s: ni html ni text contienen «phishing»", (flow, payload) => {
+    const correo = armarCorreo(flow, "confirmation", payload as never);
+    expect(correo.html).not.toContain("phishing");
+    expect(correo.text).not.toContain("phishing");
+    expect(correo.html).toContain("[enlace omitido]");
+    expect(correo.html).toContain("ACME");
+  });
+
+  it.each(casos)("%s: el nombre que es solo URL saluda «Hola,»", (flow, payload) => {
+    const soloUrl = { ...payload, nombre: "https://phishing.example/pago" };
+    const correo = armarCorreo(flow, "confirmation", soloUrl as never);
+    expect(correo.html).toContain("Hola,</p>");
+    expect(correo.html).not.toContain("Hola [enlace omitido]");
+    expect(correo.text).toMatch(/^Hola,$/m);
+    const www = armarCorreo(flow, "confirmation", { ...payload, nombre: "www.phishing.cl" } as never);
+    expect(www.html).toContain("Hola,</p>");
+  });
+
+  it("el saludo normal conserva el primer nombre", () => {
+    expect(leadConfirmationHtml(leadNormal)).toContain("Hola Ana,</p>");
+  });
+
+  it("«ACME S.A.» se conserva en las confirmaciones", () => {
+    expect(leadConfirmationHtml({ ...leadNormal, empresa: "ACME S.A." })).toContain("de ACME S.A.<br>");
+    expect(diagnosticoConfirmationHtml({ ...diagnosticoNormal, empresa: "ACME S.A." })).toContain("ACME S.A.</td>");
+    expect(onboardingConfirmationHtml({ ...onboardingNormal, empresa: "ACME S.A." })).toContain("de ACME S.A.<br>");
+  });
+
+  it("el dolor largo se corta a 160 con «…» y la empresa a 80", () => {
+    const html = diagnosticoConfirmationHtml({
+      ...diagnosticoNormal,
+      dolor: "d".repeat(300),
+      empresa: "e".repeat(300),
+    });
+    expect(html).toContain(`${"d".repeat(160)}…`);
+    expect(html).not.toContain("d".repeat(161));
+    expect(html).toContain(`${"e".repeat(80)}…`);
+    expect(html).not.toContain("e".repeat(81));
+  });
+
+  it("los avisos internos SÍ conservan el dato completo, escapado", () => {
+    const completo = "https://phishing.example/pago?a=1&b=2";
+    const l = leadNotificationHtml({ ...leadNormal, empresa: completo, problema: completo });
+    expect(l).toContain("https://phishing.example/pago?a=1&amp;b=2");
+    const d = diagnosticoNotificationHtml({ ...diagnosticoNormal, empresa: completo, dolor: "x".repeat(400) });
+    expect(d).toContain("https://phishing.example/pago?a=1&amp;b=2");
+    expect(d).toContain("x".repeat(400));
+    const o = onboardingNotificationHtml({ ...onboardingNormal, empresa: completo });
+    expect(o).toContain("https://phishing.example/pago?a=1&amp;b=2");
+  });
+});
+
+describe("asunto de los avisos internos", () => {
+  it("no trae saltos de línea ni tabulaciones y se corta a 150", () => {
+    const raro = "Ana\r\nBcc: x@y.cl\tZ";
+    const largo = "E".repeat(400);
+    const a = armarCorreo("lead", "notification", { ...leadNormal, nombre: raro, empresa: largo });
+    expect(a.subject).not.toMatch(/[\r\n\t]/);
+    expect(a.subject.length).toBeLessThanOrEqual(150);
+    const b = armarCorreo("diagnostico", "notification", { ...diagnosticoNormal, nombre: raro });
+    expect(b.subject).not.toMatch(/[\r\n\t]/);
+    const c = armarCorreo("onboarding", "notification", { ...onboardingNormal, nombre: raro, empresa: largo });
+    expect(c.subject).not.toMatch(/[\r\n\t]/);
+    expect(c.subject.length).toBeLessThanOrEqual(150);
+  });
+  it("un asunto normal queda igual", () => {
+    expect(armarCorreo("lead", "notification", leadNormal).subject).toBe("Nuevo lead: Ana Pérez de ACME & Hijos");
   });
 });

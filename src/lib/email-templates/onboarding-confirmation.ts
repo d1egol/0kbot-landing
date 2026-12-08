@@ -1,9 +1,7 @@
 import type { OnboardingInput } from "@/lib/validations";
-import { EMAIL_COLORS as C, escaparHtml, pieConfirmacionHtml, urlWhatsappCorreo } from "./shared";
+import { EMAIL_COLORS as C, escaparHtml, pieConfirmacionHtml, saludoHtml, textoReflejable, urlWhatsappCorreo } from "./shared";
 
 export function onboardingConfirmationHtml(d: OnboardingInput): string {
-  const firstName = escaparHtml(d.nombre.split(" ")[0]);
-
   return `
 <!DOCTYPE html>
 <html lang="es">
@@ -14,15 +12,15 @@ export function onboardingConfirmationHtml(d: OnboardingInput): string {
       <h1 style="color: ${C.surface}; font-size: 24px; font-weight: 700; margin: 0;">0kbot</h1>
     </div>
     <div style="padding: 32px;">
-      <p style="color: ${C.textDark}; font-size: 16px; margin: 0 0 16px;">Hola ${firstName},</p>
+      <p style="color: ${C.textDark}; font-size: 16px; margin: 0 0 16px;">${saludoHtml(d.nombre)}</p>
       <p style="color: ${C.textMid}; font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
         Recibimos tu formulario. Con esto llegamos a la reunión sabiendo lo esencial de tu operación.
       </p>
       <div style="background: ${C.bg}; border-radius: 6px; padding: 20px; margin: 24px 0; border-left: 4px solid ${C.accent};">
         <p style="color: ${C.textDark}; font-size: 13px; font-weight: 600; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.05em;">Lo que revisamos antes de vernos</p>
         <p style="color: ${C.textMid}; font-size: 14px; line-height: 1.8; margin: 0;">
-          → El proceso que nos contaste de ${escaparHtml(d.empresa)}<br>
-          → Qué datos y herramientas suelen intervenir en ese proceso en el rubro ${escaparHtml(d.rubro)}<br>
+          → El proceso que nos contaste de ${textoReflejable(d.empresa, 80)}<br>
+          → Qué datos y herramientas suelen intervenir en ese proceso en el rubro ${textoReflejable(d.rubro, 80)}<br>
           → Una primera idea de por dónde partir
         </p>
       </div>

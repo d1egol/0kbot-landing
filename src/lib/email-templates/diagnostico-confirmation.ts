@@ -1,10 +1,8 @@
 import type { DiagnosticoInput } from "@/lib/validations";
-import { EMAIL_COLORS as C, contactoWhatsappHtml, escaparHtml, pieConfirmacionHtml } from "./shared";
+import { EMAIL_COLORS as C, contactoWhatsappHtml, pieConfirmacionHtml, saludoHtml, textoReflejable } from "./shared";
 import { AGENDA_URL } from "@/lib/constants";
 
 export function diagnosticoConfirmationHtml(d: DiagnosticoInput): string {
-  const firstName = escaparHtml(d.nombre.split(" ")[0]);
-
   return `
 <!DOCTYPE html>
 <html lang="es">
@@ -15,7 +13,7 @@ export function diagnosticoConfirmationHtml(d: DiagnosticoInput): string {
       <h1 style="color: ${C.surface}; font-size: 24px; font-weight: 700; margin: 0;">0kbot</h1>
     </div>
     <div style="padding: 32px;">
-      <p style="color: ${C.textDark}; font-size: 16px; margin: 0 0 16px;">Hola ${firstName},</p>
+      <p style="color: ${C.textDark}; font-size: 16px; margin: 0 0 16px;">${saludoHtml(d.nombre)}</p>
       <p style="color: ${C.textMid}; font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
         Recibimos tus respuestas. Te escribimos en <strong>menos de 24 horas hábiles</strong> para coordinar la conversación inicial (30 minutos, sin costo). Si prefieres, <a href="${AGENDA_URL}" style="color: ${C.primary};">elige tú la hora</a>.
       </p>
@@ -24,19 +22,19 @@ export function diagnosticoConfirmationHtml(d: DiagnosticoInput): string {
         <table style="width: 100%; border-collapse: collapse;">
           <tr>
             <td style="padding: 6px 0; color: ${C.textMid}; font-size: 13px; width: 40%; vertical-align: top;">Empresa</td>
-            <td style="padding: 6px 0; color: ${C.textDark}; font-size: 13px; font-weight: 500;">${escaparHtml(d.empresa) || "(no especificada)"}</td>
+            <td style="padding: 6px 0; color: ${C.textDark}; font-size: 13px; font-weight: 500;">${textoReflejable(d.empresa, 80) || "(no especificada)"}</td>
           </tr>
           <tr>
             <td style="padding: 6px 0; color: ${C.textMid}; font-size: 13px; vertical-align: top;">Industria</td>
-            <td style="padding: 6px 0; color: ${C.textDark}; font-size: 13px; font-weight: 500;">${escaparHtml(d.industria)}</td>
+            <td style="padding: 6px 0; color: ${C.textDark}; font-size: 13px; font-weight: 500;">${textoReflejable(d.industria, 80)}</td>
           </tr>
           <tr>
             <td style="padding: 6px 0; color: ${C.textMid}; font-size: 13px; vertical-align: top;">Problema principal</td>
-            <td style="padding: 6px 0; color: ${C.textDark}; font-size: 13px; font-weight: 500;">${escaparHtml(d.dolor)}</td>
+            <td style="padding: 6px 0; color: ${C.textDark}; font-size: 13px; font-weight: 500;">${textoReflejable(d.dolor, 160)}</td>
           </tr>
           <tr>
             <td style="padding: 6px 0; color: ${C.textMid}; font-size: 13px; vertical-align: top;">Cuándo empezar</td>
-            <td style="padding: 6px 0; color: ${C.textDark}; font-size: 13px; font-weight: 500;">${escaparHtml(d.timeline)}</td>
+            <td style="padding: 6px 0; color: ${C.textDark}; font-size: 13px; font-weight: 500;">${textoReflejable(d.timeline, 80)}</td>
           </tr>
         </table>
       </div>

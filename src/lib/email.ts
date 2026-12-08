@@ -126,6 +126,16 @@ export type CorreoArmado = {
   replyTo: string;
 };
 
+const ASUNTO_MAX = 150;
+
+// Los asuntos de los avisos internos llevan nombre y empresa escritos por la persona:
+// sin saltos de línea ni tabulaciones y con largo acotado.
+function limpiarAsunto(asunto: string): string {
+  const limpio = asunto.replace(/[\r\n\t]+/g, " ").trim();
+  const letras = Array.from(limpio);
+  return letras.length > ASUNTO_MAX ? letras.slice(0, ASUNTO_MAX).join("").trimEnd() : limpio;
+}
+
 /**
  * Arma el correo tal como se le pasa a Resend (sin enviarlo): permite probar asunto,
  * destinatarios, texto plano y replyTo sin red.
@@ -140,7 +150,7 @@ export function armarCorreo<F extends EmailFlow>(
   return {
     from: `${variant.fromLabel} <${FROM()}>`,
     to: variant.to(payload),
-    subject: variant.subject(payload),
+    subject: limpiarAsunto(variant.subject(payload)),
     html,
     text: htmlATexto(html),
     replyTo: variant.replyTo(payload),

@@ -42,6 +42,37 @@ export function escaparHtml(valor: string | null | undefined): string {
     .replace(/'/g, "&#39;");
 }
 
+const ENLACE_OMITIDO = "[enlace omitido]";
+
+// https://..., www..., o dominios sueltos (algo.cl, algo.com/ruta). El TLD pide 2+ letras
+// después del último punto, así que «S.A.» no cae.
+const PATRON_ENLACE =
+  /(?:https?:\/\/|www\.)\S+|[\p{L}\p{N}_-]+(?:\.[\p{L}\p{N}_-]+)*\.[a-z]{2,}(?![\p{L}\p{N}])(?:[/:?#]\S*)?/giu;
+
+/**
+ * Texto de la persona para reflejarlo en una confirmación (va al correo que ella escribió,
+ * que puede ser de un tercero): omite todo lo que parezca enlace, quita caracteres de
+ * control, junta espacios, corta en `max` caracteres con «…» y devuelve el resultado ya
+ * escapado. Los avisos internos a hola@ NO usan esto: ahí va el dato completo.
+ */
+export function textoReflejable(valor: string | null | undefined, max: number): string {
+  if (valor === null || valor === undefined) return "";
+  const limpio = String(valor)
+    .replace(PATRON_ENLACE, ENLACE_OMITIDO)
+    .replace(/[\u0000-\u001f\u007f-\u009f]/g, " ")
+    .replace(/\s+/g, " ")
+    .trim();
+  const letras = Array.from(limpio);
+  const cortado = letras.length > max ? `${letras.slice(0, max).join("").trimEnd()}…` : limpio;
+  return escaparHtml(cortado);
+}
+
+/** Saludo de las confirmaciones: «Hola Ana,» o solo «Hola,» si el nombre es vacío o un enlace. */
+export function saludoHtml(nombre: string | null | undefined): string {
+  const primero = textoReflejable(String(nombre ?? "").trim().split(/\s+/)[0], 40);
+  return !primero || primero === ENLACE_OMITIDO ? "Hola," : `Hola ${primero},`;
+}
+
 const ENTIDADES: Record<string, string> = {
   amp: "&",
   lt: "<",
