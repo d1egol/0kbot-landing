@@ -98,8 +98,8 @@ export default function HerramientasPage() {
           </h1>
           <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
             No vendemos software. Elegimos la herramienta que mejor calce con el
-            proceso y la dejamos funcionando como parte del proyecto Lean de 12
-            semanas. Lo que ves acá es lo que usamos en terreno.
+            proceso y la dejamos funcionando como parte del proyecto, con plazo y precio
+            cerrados según el diagnóstico. Lo que ves acá es lo que usamos en terreno.
           </p>
         </div>
       </section>

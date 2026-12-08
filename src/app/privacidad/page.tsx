@@ -17,7 +17,7 @@ export default function PrivacidadPage() {
             Política de Privacidad
           </h1>
           <p className="text-primary-foreground/70 mt-3 font-body">
-            Última actualización: marzo de 2026
+            Última actualización: diciembre de 2026
           </p>
         </div>
       </section>
@@ -35,8 +35,7 @@ export default function PrivacidadPage() {
             <p>Recopilamos datos personales cuando:</p>
             <ul>
               <li><strong>Completas el formulario de contacto:</strong> nombre y correo electrónico.</li>
-              <li><strong>Completas el formulario de diagnóstico:</strong> nombre, email, tamaño de empresa, industria y descripción del problema.</li>
-              <li><strong>Agendas en Calendly:</strong> nombre, email y otros datos que ingreses en la plataforma de Calendly (sujeto a su propia política de privacidad).</li>
+              <li><strong>Agendas una reunión:</strong> nombre, email y otros datos que ingreses en la página de citas de Google Calendar (sujeto a la política de privacidad de Google).</li>
               <li><strong>Visitas el sitio:</strong> datos de navegación anonimizados a través de Google Analytics y Meta Pixel (si están activos).</li>
             </ul>
 

@@ -31,7 +31,11 @@ const MODELOS = [
 const COMPROMISOS = [
   { icon: FileLock2, titulo: "Confidencialidad por contrato", texto: "Firmamos antes de ver un solo dato." },
   { icon: Building2, titulo: "En tus propias herramientas", texto: "Trabajamos dentro de tus cuentas y sistemas." },
-  { icon: BrainCircuit, titulo: "Tus datos no entrenan IA", texto: "Nada de lo tuyo alimenta modelos de terceros." },
+  {
+    icon: BrainCircuit,
+    titulo: "Tus datos no entrenan modelos",
+    texto: "Con datos de clientes usamos solo servicios que no entrenan con ellos; lo sensible se anonimiza o se procesa en equipos locales.",
+  },
   { icon: KeyRound, titulo: "Todo queda a tu nombre", texto: "El diseño, el código y los datos son tuyos." },
 ];
 

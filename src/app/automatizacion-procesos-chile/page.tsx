@@ -268,8 +268,8 @@ export default function AutomatizacionProcesosChilePage() {
             ¿Qué proceso te está quitando más tiempo?
           </h2>
           <p className="text-white/75 font-body mb-8 max-w-xl mx-auto">
-            En 30 minutos, sin costo, conversamos sobre los procesos con mayor impacto en tu empresa
-            y te decimos exactamente cómo automatizarlos.
+            En 30 minutos, sin costo, entendemos tu operación y te decimos con franqueza si conviene
+            un diagnóstico y qué esperar de él.
           </p>
           <Link
             href="/contacto"

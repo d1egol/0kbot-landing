@@ -1,6 +1,7 @@
 import Image from "next/image";
 import MotionSection from "@/components/ui/MotionSection";
 import OpenModalButton from "@/components/ui/OpenModalButton";
+import TrackedLink from "@/components/ui/TrackedLink";
 
 // Imágenes generadas con GPT Image (3-dic-2026), mismo estilo que el hero.
 const RUBROS = [
@@ -82,6 +83,17 @@ export default function RubrosSection() {
         </div>
 
         <MotionSection delay={0.1} className="mt-10 text-center">
+          <p className="text-foreground font-body mb-4">
+            ¿Seguridad privada, contact center, courier o aseo? Turnos y cobertura con la dotación justa:{" "}
+            <TrackedLink
+              href="/demos/turnos"
+              ctaName="Probar demo de turnos"
+              location="rubros_turnos"
+              className="font-semibold text-primary hover:underline"
+            >
+              prueba la demo de turnos →
+            </TrackedLink>
+          </p>
           <p className="text-muted-foreground font-body mb-4">¿Tu rubro no está? Igual conversemos: el método es el mismo.</p>
           <OpenModalButton
             location="rubros"

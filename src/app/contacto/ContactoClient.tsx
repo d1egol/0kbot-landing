@@ -88,7 +88,7 @@ export default function ContactoClient() {
               <div className="bg-muted rounded-xl p-6 space-y-3">
                 {[
                   "Conversación de 30 minutos sin costo",
-                  "Resultados con números reales",
+                  "Te decimos con franqueza si conviene un diagnóstico",
                   "Recomendación honesta aunque no trabajemos juntos",
                 ].map((item) => (
                   <div key={item} className="flex items-center gap-3">
