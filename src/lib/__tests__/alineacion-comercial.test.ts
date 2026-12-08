@@ -283,7 +283,9 @@ describe("ajustes de texto para los correos del 9-dic (auditoría del 8-dic, C1,
   it("C10: mejora-de-procesos habla de quien dirige el proyecto (Green Belt), no de un «equipo», y sin «probada»", () => {
     const t = plano("src/app/mejora-de-procesos/page.tsx");
     expect(t).not.toMatch(/El equipo tiene formación/i);
-    expect(t).toMatch(/Quien dirige cada proyecto tiene certificación Lean Six Sigma Green Belt/);
+    expect(t).toMatch(/Los proyectos los dirige un ingeniero civil industrial con certificación Lean Six Sigma Green Belt/);
+    expect(t).toMatch(/equipos en terreno/);
+    expect(t).not.toMatch(/cada proyecto/i);
     expect(t).not.toMatch(/Lean probada/i);
   });
 });

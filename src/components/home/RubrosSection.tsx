@@ -91,7 +91,7 @@ export default function RubrosSection() {
               location="rubros_turnos"
               className="font-semibold text-primary hover:underline"
             >
-              prueba la demo de turnos →
+              prueba la demo de turnos <span aria-hidden="true">→</span>
             </TrackedLink>
           </p>
           <p className="text-muted-foreground font-body mb-4">¿Tu rubro no está? Igual conversemos: el método es el mismo.</p>
