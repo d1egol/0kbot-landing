@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import DemoTurnos from "@/components/demos/DemoTurnos";
 import OpenModalButton from "@/components/ui/OpenModalButton";
 import TrackedLink from "@/components/ui/TrackedLink";
-import { WHATSAPP_URL } from "@/lib/constants";
+import WhatsAppLink from "@/components/ui/WhatsAppLink";
 import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 const TITULO = "Optimizador de turnos de 40 horas (demo gratis) — 0kbot";
@@ -105,14 +105,13 @@ export default function DemoTurnosPage() {
             >
               Agendar 30 minutos →
             </OpenModalButton>
-            <TrackedLink
-              href={WHATSAPP_URL}
+            <WhatsAppLink
               ctaName="Escribir por WhatsApp"
               location="demo_turnos"
               className="inline-flex items-center justify-center px-6 py-3 border border-white/50 text-white rounded-md font-medium font-body text-sm hover:bg-white/10 transition-colors"
             >
               Escribir por WhatsApp
-            </TrackedLink>
+            </WhatsAppLink>
           </div>
         </div>
       </section>

@@ -1,7 +1,11 @@
 import Link from "next/link";
 import { Linkedin, Mail, MapPin } from "lucide-react";
-import { CONTACT_EMAIL, AGENDA_URL, WHATSAPP_URL, BROCHURE_URL } from "@/lib/constants";
+import { CONTACT_EMAIL, AGENDA_URL, BROCHURE_URL } from "@/lib/constants";
 import Logo from "@/components/ui/Logo";
+import WhatsAppLink from "@/components/ui/WhatsAppLink";
+
+// Marca interna: el enlace de WhatsApp se arma con WhatsAppLink (mensaje con la página de origen).
+const HREF_WHATSAPP = "#whatsapp";
 
 const footerLinks = [
   {
@@ -49,7 +53,7 @@ const footerLinks = [
     title: "Contacto",
     links: [
       { label: "Agendar 30 minutos", href: AGENDA_URL },
-      { label: "WhatsApp", href: WHATSAPP_URL },
+      { label: "WhatsApp", href: HREF_WHATSAPP },
       { label: "Brochure (PDF)", href: BROCHURE_URL },
       { label: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}` },
     ],
@@ -92,6 +96,20 @@ export default function Footer() {
               </h4>
               <ul className="space-y-2.5">
                 {col.links.map((link) => {
+                  if (link.href === HREF_WHATSAPP) {
+                    return (
+                      <li key={`${col.title}-${link.label}`}>
+                        <WhatsAppLink
+                          ctaName="WhatsApp footer"
+                          location="footer"
+                          nuevaPestana
+                          className="text-sm text-primary-foreground/70 hover:text-primary-foreground transition-colors"
+                        >
+                          {link.label}
+                        </WhatsAppLink>
+                      </li>
+                    );
+                  }
                   const isDownload = link.href === BROCHURE_URL;
                   const isExternal = link.href.startsWith("http") || link.href.startsWith("mailto:");
                   return (
