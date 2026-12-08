@@ -2,7 +2,7 @@
 
 > 0kbot (0KBOT CONSULTING SPA, RUT 78.389.758-K, Santiago de Chile) hace ingeniería de sistemas con IA: analiza cómo funciona una operación, diseña soluciones a medida, automatiza el trabajo manual con revisión humana y resuelve decisiones operativas (turnos, rutas, producción, asignación, inventario) con modelos de optimización matemática y simulación que el cliente puede revisar. Servicios a precio fijo, facturados con IVA.
 
-Rubros: logística y puertos, agroindustria y packing, acuicultura, minería e industria, comercio y retail, servicios y salud. Cada solución se diseña a la medida de la operación del cliente.
+Rubros: logística y puertos, agroindustria y packing, acuicultura, minería e industria, comercio y retail, servicios y salud, y operaciones con turnos y cobertura (seguridad privada, contact center, courier y última milla, aseo). Cada solución se diseña a la medida de la operación del cliente.
 
 Enfoque: primero sentar las bases —consolidar la información y los procesos dispersos en una fuente de verdad con permisos, trazabilidad y reglas— y sobre esa base agregar capas útiles (automatización, tableros, optimización, agentes de IA). No construir por construir.
 

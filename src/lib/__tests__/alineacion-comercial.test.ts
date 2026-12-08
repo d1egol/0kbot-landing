@@ -113,7 +113,9 @@ describe("alineación comercial PR #2 (4-dic / salida 7-dic)", () => {
       "src/app/comparar/automatizar-vs-contratar-mas-gente/page.tsx",
       "src/lib/email-templates/diagnostico-confirmation.ts",
     ]) {
-      const t = leer(f);
+      // JSX y MDX parten las frases con saltos de línea y sangría: se colapsa el
+      // espacio en blanco antes de buscar (si no, un «12» seguido de un salto de línea y «semanas» se escapaba).
+      const t = leer(f).replace(/\s+/g, " ");
       expect(t, f).not.toMatch(/diagnóstico gratuito|diagnostico gratuito|diagnóstico gratis|diagnóstico inicial es gratuito|12 semanas|doce semanas|semanas 11|sem\. 11|plan de implementación gratis|en\s+60 minutos|30 minutos de diagnóstico|diagnóstico de 30 minutos|llamada de diagnóstico|propuesta con supuestos verificados|Agendar diagnóstico/i);
     }
   });
@@ -217,5 +219,73 @@ describe("blog alineado con los correos del 9-dic (auditoría del 8-dic, B1 y B2
     const seccion = precios.split("### 1. Diagnóstico operacional")[1].split("### 2.")[0];
     expect(seccion).toMatch(/5 a 7 días hábiles/);
     expect(seccion).not.toMatch(/2 a 4 semanas/);
+  });
+});
+
+describe("ajustes de texto para los correos del 9-dic (auditoría del 8-dic, C1, C2, C3, C6, C7 y C10)", () => {
+  const plano = (rel: string) => leer(rel).replace(/\s+/g, " ");
+
+  it("C1: la tarjeta de datos no promete algo absoluto sobre el entrenamiento de modelos", () => {
+    for (const f of ["src/components/home/GarantiasSection.tsx", "public/llms.txt"]) {
+      const t = plano(f);
+      expect(t, f).not.toMatch(/Nada de lo tuyo alimenta/i);
+      expect(t, f).not.toMatch(/Tus datos no entrenan IA/i);
+    }
+    expect(plano("src/components/home/GarantiasSection.tsx")).toMatch(/Tus datos no entrenan modelos/);
+    expect(plano("src/components/home/GarantiasSection.tsx")).toMatch(/solo servicios que no entrenan con ellos; lo sensible se anonimiza/i);
+  });
+
+  it("C2: privacidad y términos hablan de la página de citas de Google, no de Calendly, con fecha de diciembre de 2026", () => {
+    for (const f of ["src/app/privacidad/page.tsx", "src/app/terminos/page.tsx"]) {
+      const t = plano(f);
+      expect(t, f).not.toMatch(/Calendly/i);
+      expect(t, f).toMatch(/Última actualización: diciembre de 2026/);
+    }
+    // el formulario de diagnóstico no se renderiza en ninguna página: no se menciona
+    expect(plano("src/app/privacidad/page.tsx")).not.toMatch(/formulario de diagnóstico/i);
+  });
+
+  it("C3: /herramientas no vende el proyecto Lean de 12 semanas (también con salto de línea en medio)", () => {
+    const t = plano("src/app/herramientas/page.tsx");
+    expect(t).not.toMatch(/12 semanas/i);
+    expect(t).toMatch(/con plazo y precio cerrados según el diagnóstico/);
+  });
+
+  it("C6: la portada nombra seguridad privada, contact center, courier y aseo y lleva a la demo de turnos", () => {
+    const rubros = plano("src/components/home/RubrosSection.tsx");
+    expect(rubros).toMatch(/\/demos\/turnos/);
+    for (const r of ["Seguridad privada", "contact center", "courier", "aseo"]) {
+      expect(rubros).toMatch(new RegExp(r, "i"));
+    }
+    const llms = plano("public/llms.txt");
+    for (const r of ["seguridad privada", "contact center", "courier", "aseo"]) {
+      expect(llms).toMatch(new RegExp(r, "i"));
+    }
+  });
+
+  it("C7: la conversación gratis de 30 minutos no promete lo que entrega el diagnóstico pagado", () => {
+    for (const f of [
+      "src/app/contacto/page.tsx",
+      "src/app/contacto/ContactoClient.tsx",
+      "src/app/automatizacion-procesos-chile/page.tsx",
+      "src/content/blog/comprar-software-no-arregla-proceso-roto.mdx",
+    ]) {
+      const t = plano(f);
+      expect(t, f).not.toMatch(/números reales/i);
+      expect(t, f).not.toMatch(/exactamente cómo/i);
+      expect(t, f).not.toMatch(/consultoría gratis/i);
+      expect(t, f).not.toMatch(/dónde pierde(?:s)? (?:tiempo y dinero|plata)/i);
+      expect(t, f).not.toMatch(/dónde se te está yendo el tiempo/i);
+    }
+    expect(plano("src/app/contacto/page.tsx")).toMatch(/entendemos tu operación/i);
+  });
+
+  it("C10: mejora-de-procesos habla de quien dirige el proyecto (Green Belt), no de un «equipo», y sin «probada»", () => {
+    const t = plano("src/app/mejora-de-procesos/page.tsx");
+    expect(t).not.toMatch(/El equipo tiene formación/i);
+    expect(t).toMatch(/Los proyectos los dirige un ingeniero civil industrial con certificación Lean Six Sigma Green Belt/);
+    expect(t).toMatch(/equipos en terreno/);
+    expect(t).not.toMatch(/cada proyecto/i);
+    expect(t).not.toMatch(/Lean probada/i);
   });
 });

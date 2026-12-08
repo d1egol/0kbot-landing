@@ -17,7 +17,7 @@ export default function TerminosPage() {
             Términos de Servicio
           </h1>
           <p className="text-primary-foreground/70 mt-3 font-body">
-            Última actualización: marzo de 2026
+            Última actualización: diciembre de 2026
           </p>
         </div>
       </section>
@@ -74,7 +74,7 @@ export default function TerminosPage() {
 
             <h2>7. Links a terceros</h2>
             <p>
-              El sitio puede contener links a sitios externos (Calendly, LinkedIn, etc.). 0kbot no es responsable del contenido ni las prácticas de privacidad de esos sitios.
+              El sitio puede contener links a sitios externos (Google Calendar, LinkedIn, etc.). 0kbot no es responsable del contenido ni las prácticas de privacidad de esos sitios.
             </p>
 
             <h2>8. Ley aplicable</h2>

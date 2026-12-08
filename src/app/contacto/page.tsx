@@ -5,18 +5,17 @@ import ContactoClient from "./ContactoClient";
 export const metadata: Metadata = {
   title: "Agendar 30 minutos sin costo",
   description:
-    "Agenda una llamada de 30 minutos sin compromiso. Te mostramos dónde pierde tiempo y dinero tu empresa con números reales. Consultora de procesos para pymes en Chile.",
+    "En 30 minutos, sin costo, entendemos tu operación y te decimos con franqueza si conviene un diagnóstico y qué esperar de él. Consultora de procesos para pymes en Chile.",
   keywords: [
     "diagnóstico procesos pymes Chile",
     "agendar consultoría procesos",
     "conversación inicial sin costo automatización",
-    "consultoría gratis pymes Chile",
   ],
   alternates: { canonical: "https://0kbot.com/contacto" },
   openGraph: {
     title: "Agendar 30 minutos sin costo | 0kbot",
     description:
-      "Agenda una llamada de 30 minutos sin compromiso. Te mostramos dónde pierde tiempo y dinero tu empresa.",
+      "En 30 minutos, sin costo, entendemos tu operación y te decimos con franqueza si conviene un diagnóstico.",
     url: "https://0kbot.com/contacto",
     siteName: "0kbot",
     locale: "es_CL",
@@ -26,7 +25,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Agendar 30 minutos sin costo | 0kbot",
     description:
-      "30 minutos sin compromiso. Te mostramos dónde pierde tiempo y dinero tu empresa con números reales.",
+      "30 minutos sin costo: entendemos tu operación y te decimos con franqueza si conviene un diagnóstico.",
   },
 };
 
@@ -74,7 +73,7 @@ export default function ContactoPage() {
             Agenda 30 minutos sin costo para revisar tu operación
           </h1>
           <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
-            30 minutos para entender dónde pierde tiempo y dinero tu empresa.
+            30 minutos para entender tu operación y ver si conviene un diagnóstico.
             Sin compromiso. Sin teoría.
           </p>
         </div>

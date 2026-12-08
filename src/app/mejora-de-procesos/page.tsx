@@ -84,7 +84,7 @@ const faqItems = [
   },
   {
     q: "¿Qué metodología usan para mejorar procesos?",
-    a: "Usamos principalmente Lean Manufacturing adaptado a servicios y pymes, y elementos de Six Sigma para análisis de calidad cuando el proyecto lo requiere. El equipo tiene formación Lean Six Sigma y experiencia en operaciones reales.",
+    a: "Usamos principalmente Lean Manufacturing adaptado a servicios y pymes, y elementos de Six Sigma para análisis de calidad cuando el proyecto lo requiere. Los proyectos los dirige un ingeniero civil industrial con certificación Lean Six Sigma Green Belt y experiencia en operaciones reales con equipos en terreno: puertos, acuicultura, minería y servicios.",
   },
   {
     q: "¿Cuánto tiempo toma ver resultados de la mejora de procesos?",
@@ -137,7 +137,7 @@ export default function MejoraDeProcesosPage() {
           </h1>
           <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
             Identificamos dónde se pierde tiempo y dinero en tu operación, y lo resolvemos
-            con metodología Lean probada. Sin teoría. Con resultados medibles.
+            con metodología Lean. Sin teoría. Con resultados medibles.
           </p>
           <div className="mt-8 flex flex-wrap gap-4">
             <Link
