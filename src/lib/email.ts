@@ -131,7 +131,8 @@ const ASUNTO_MAX = 150;
 // Los asuntos de los avisos internos llevan nombre y empresa escritos por la persona:
 // sin saltos de línea ni tabulaciones y con largo acotado.
 function limpiarAsunto(asunto: string): string {
-  const limpio = asunto.replace(/[\r\n\t]+/g, " ").trim();
+  // Ningún carácter de control llega a la cabecera (no solo \r, \n y \t).
+  const limpio = asunto.replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/ {2,}/g, " ").trim();
   const letras = Array.from(limpio);
   return letras.length > ASUNTO_MAX ? letras.slice(0, ASUNTO_MAX).join("").trimEnd() : limpio;
 }

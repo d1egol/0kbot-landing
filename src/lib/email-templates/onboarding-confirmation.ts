@@ -2,6 +2,8 @@ import type { OnboardingInput } from "@/lib/validations";
 import { EMAIL_COLORS as C, escaparHtml, pieConfirmacionHtml, saludoHtml, textoReflejable, urlWhatsappCorreo } from "./shared";
 
 export function onboardingConfirmationHtml(d: OnboardingInput): string {
+  const empresa = textoReflejable(d.empresa, 80);
+  const lineaEmpresa = empresa ? `→ El proceso que nos contaste de ${empresa}<br>` : "→ El proceso que nos contaste<br>";
   return `
 <!DOCTYPE html>
 <html lang="es">
@@ -19,7 +21,7 @@ export function onboardingConfirmationHtml(d: OnboardingInput): string {
       <div style="background: ${C.bg}; border-radius: 6px; padding: 20px; margin: 24px 0; border-left: 4px solid ${C.accent};">
         <p style="color: ${C.textDark}; font-size: 13px; font-weight: 600; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.05em;">Lo que revisamos antes de vernos</p>
         <p style="color: ${C.textMid}; font-size: 14px; line-height: 1.8; margin: 0;">
-          → El proceso que nos contaste de ${textoReflejable(d.empresa, 80)}<br>
+          ${lineaEmpresa}
           → Qué datos y herramientas suelen intervenir en ese proceso en el rubro ${textoReflejable(d.rubro, 80)}<br>
           → Una primera idea de por dónde partir
         </p>

@@ -124,14 +124,16 @@ export function htmlATexto(html: string): string {
 
 /**
  * Enlace `https://wa.me/<dígitos>` para el teléfono que dejó la persona, o null si no sirve.
- * Deja solo dígitos; 9 dígitos que parten en 9 son un móvil chileno (se antepone 56);
- * menos de 8 dígitos (o más de 15, el máximo E.164) no tiene enlace.
+ * Deja solo dígitos. 9 dígitos son un número chileno, móvil o fijo (se antepone 56);
+ * de 10 a 15 se dejan igual; con menos de 9 (o más de 15, el máximo E.164) no hay enlace.
  */
 export function enlaceWhatsappTelefono(telefono: string | null | undefined): string | null {
   const digitos = (telefono ?? "").replace(/\D/g, "");
-  if (digitos.length < 8 || digitos.length > 15) return null;
-  const numero = digitos.length === 9 && digitos.startsWith("9") ? `56${digitos}` : digitos;
-  return `https://wa.me/${numero}`;
+  // En Chile todo número (móvil o fijo) tiene 9 dígitos: se antepone 56. Con 8 es un formato
+  // antiguo ambiguo; de 10 a 15 se asume que ya trae código de país.
+  if (digitos.length === 9) return `https://wa.me/56${digitos}`;
+  if (digitos.length < 10 || digitos.length > 15) return null;
+  return `https://wa.me/${digitos}`;
 }
 
 /** Celda de teléfono de los avisos internos: número escapado y, si sirve, enlace a WhatsApp. */

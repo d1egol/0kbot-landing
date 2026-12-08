@@ -170,6 +170,18 @@ describe("enlaceWhatsappTelefono", () => {
     expect(enlaceWhatsappTelefono("+56 9 1234 5678")).toBe("https://wa.me/56912345678");
     expect(enlaceWhatsappTelefono("56912345678")).toBe("https://wa.me/56912345678");
   });
+  it("antepone 56 a cualquier número chileno de 9 dígitos, también la red fija", () => {
+    expect(enlaceWhatsappTelefono("2 2123 4567")).toBe("https://wa.me/56221234567");
+    expect(enlaceWhatsappTelefono("+56 2 2123 4567")).toBe("https://wa.me/56221234567");
+    expect(enlaceWhatsappTelefono("41 234 5678")).toBe("https://wa.me/56412345678");
+  });
+  it("con 8 dígitos el número es ambiguo (formato antiguo) y no lleva enlace", () => {
+    expect(enlaceWhatsappTelefono("22123456")).toBeNull();
+    expect(enlaceWhatsappTelefono("12345678")).toBeNull();
+  });
+  it("los internacionales de 10 a 15 dígitos quedan igual", () => {
+    expect(enlaceWhatsappTelefono("+1 415 555 0100")).toBe("https://wa.me/14155550100");
+  });
   it("no hay enlace con menos de 8 dígitos, vacío o sin dígitos", () => {
     expect(enlaceWhatsappTelefono("1234567")).toBeNull();
     expect(enlaceWhatsappTelefono("")).toBeNull();
@@ -415,7 +427,21 @@ describe("asunto de los avisos internos", () => {
     expect(c.subject).not.toMatch(/[\r\n\t]/);
     expect(c.subject.length).toBeLessThanOrEqual(150);
   });
+  it("tampoco trae otros caracteres de control (NUL, DEL, etc.)", () => {
+    const a = armarCorreo("lead", "notification", { ...leadNormal, nombre: "Ana\u0000\u0007\u001b\u007fPérez" });
+    expect(a.subject).not.toMatch(/[\u0000-\u001f\u007f]/);
+    expect(a.subject).toContain("Ana");
+    expect(a.subject).toContain("Pérez");
+  });
   it("un asunto normal queda igual", () => {
     expect(armarCorreo("lead", "notification", leadNormal).subject).toBe("Nuevo lead: Ana Pérez de ACME & Hijos");
+  });
+});
+
+describe("onboarding: empresa que queda vacía al limpiarla", () => {
+  it("no deja «nos contaste de» colgando", () => {
+    const html = onboardingConfirmationHtml({ ...onboardingNormal, empresa: "\u0001\u0002" });
+    expect(html).not.toMatch(/nos contaste de\s*<br>/);
+    expect(html).toContain("Una primera idea de por dónde partir");
   });
 });
