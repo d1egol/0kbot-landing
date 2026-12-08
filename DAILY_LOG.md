@@ -654,3 +654,32 @@ Gates: lint OK, typecheck OK, CI Linux (Lint & Build + Secret Scan) verde, Verce
 **Próximo paso:** semana 1 del motor comercial (CRM, lista de 30 empresas, mensajes a la red, generador de propuestas, LinkedIn). Pendientes del sitio: páginas por rubro, medir embudo completo, revisar páginas SEO viejas («12 semanas», paquetes en UF), `AGENDA_URL` a Google Calendar cuando Diego active las citas.
 
 ---
+
+## 2026-12-08 12:50 — @claude (sesión del director: revisión antes de los correos del 9-dic)
+
+**Status:** cuatro PR fusionados con el OK de Diego, todos con revisión cruzada de DeepSeek y verificados en producción.
+- PR #40 → `7c35e73`: el enlace de WhatsApp lleva la página de origen.
+- PR #41 → `cfde178`: el blog ya no trae testimonios inventados.
+- PR #42 → `13431d4`: seis ajustes de copy. Diego eligió «usamos solo»: los datos de clientes solo pasan por servicios que no entrenan o por modelos locales.
+- PR #43 → `572a95a`: correos automáticos.
+  - **Falla de seguridad:** ninguna de las 6 plantillas escapaba los datos del formulario, y la confirmación sale desde hola@ hacia un correo que nadie verifica. Eso servía para mandar spam o phishing con la firma de 0kbot.
+  - **Arreglo:** escape en todas las plantillas; las confirmaciones no reflejan enlaces (salen como «[enlace omitido]») ni textos largos; se agregan texto plano y `replyTo`; los asuntos quedan sin caracteres de control; los avisos internos traen WhatsApp del teléfono, también para fijos chilenos.
+  - **Copy:** nuevo en las 3 confirmaciones.
+  - **Pruebas:** `src/lib/__tests__/correos.test.ts`.
+  - **En producción [ejecutado]:** se mandó un lead de prueba con hola@ como correo y llegaron el aviso y la confirmación, con `multipart/alternative`, `Reply-To: hola@0kbot.com`, el HTML escapado y el enlace omitido. Diego borró la fila de prueba en Supabase; el control dio `prueba = 0` y `total = 23`.
+
+**Necesito (de Diego):**
+- enviar los 9 correos en frío desde Borradores de hola@, que ya están rehechos con enlaces con origen;
+- aplicar el kit de WhatsApp Business v2 (`C:/tmp/otros/2026-12-08-0kbot-revision/whatsapp/KIT-WHATSAPP-BUSINESS-v2.md`);
+- pausar `0kbot-seguridad` en Vercel;
+- volver a iniciar sesión en el conector de Supabase de claude.ai.
+
+**Bloqueos:** ninguno en el sitio. El envío desde hola@ es DRAFT-ONLY por el hook `gate-send-email`, a propósito.
+
+**Próximo paso:**
+- borrar la rama `fix/correos-automaticos` y los worktrees `ajustes-envio` y `blog-alineacion`, que ya están fusionados;
+- `DiagnosticoWizard.tsx` todavía dice «Recibimos tu diagnóstico», aunque el asistente no está en la portada.
+
+Detalle en `hermes-relay/0kbot/RETOMAR-0KBOT.md`.
+
+---
