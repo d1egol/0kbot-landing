@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { describe, expect, it } from "vitest";
 import * as serviciosMod from "../servicios";
@@ -191,5 +191,31 @@ describe("alineación comercial PR #2 (4-dic / salida 7-dic)", () => {
   it("FloatingCTA observa también <footer> para no superponerse sobre el pie de página móvil", () => {
     const floating = leer("src/components/ui/FloatingCTA.tsx");
     expect(floating).toMatch(/querySelector\(["']footer["']\)/);
+  });
+});
+
+describe("blog alineado con los correos del 9-dic (auditoría del 8-dic, B1 y B2)", () => {
+  const BLOG = "src/content/blog";
+  const articulos = () =>
+    readdirSync(resolve(ROOT, BLOG))
+      .filter((f) => f.endsWith(".mdx"))
+      .map((f) => ({ f, t: leer(`${BLOG}/${f}`) }));
+
+  it("B1: ningún artículo trae testimonios o citas de clientes inventados", () => {
+    for (const { f, t } of articulos()) {
+      expect(t, f).not.toMatch(/El dueño me dijo|Recibo a un emprendedor|La empresa que mencioné|Hace poco me senté con/i);
+      expect(t, f).not.toMatch(/"Diego,/);
+    }
+  });
+
+  it("B2: el diagnóstico tiene un solo plazo y precio (5 a 7 días hábiles, $290.000 + IVA)", () => {
+    for (const { f, t } of articulos()) {
+      expect(t, f).not.toMatch(/Diagnóstico operacional\*\* \(2.4 semanas/i);
+      expect(t, f).not.toMatch(/15.40 UF|40.80 UF en estandarización y diagnóstico/i);
+    }
+    const precios = leer(`${BLOG}/cuanto-cuesta-automatizar-pyme-chile.mdx`);
+    const seccion = precios.split("### 1. Diagnóstico operacional")[1].split("### 2.")[0];
+    expect(seccion).toMatch(/5 a 7 días hábiles/);
+    expect(seccion).not.toMatch(/2 a 4 semanas/);
   });
 });
