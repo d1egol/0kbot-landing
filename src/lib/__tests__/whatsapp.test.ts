@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest";
 import WhatsAppLink from "@/components/ui/WhatsAppLink";
 import { WHATSAPP_NUMBER } from "@/lib/constants";
 import {
+  almacenConRespaldo,
   CLAVE_ORIGEN_SESION,
   construirMensajeWhatsapp,
   construirUrlWhatsapp,
@@ -112,6 +113,44 @@ describe("resolverOrigen", () => {
     };
     expect(resolverOrigen("?origen=correo", roto)).toBe("correo");
     expect(resolverOrigen("", roto)).toBeNull();
+  });
+  it("con respaldo en memoria, el origen sobrevive a la navegación aunque el almacén falle (revisión DeepSeek, MEDIA)", () => {
+    const roto: AlmacenOrigen = {
+      getItem: () => {
+        throw new Error("bloqueado");
+      },
+      setItem: () => {
+        throw new Error("bloqueado");
+      },
+    };
+    const almacen = almacenConRespaldo(roto);
+    expect(resolverOrigen("?origen=correo-acme", almacen)).toBe("correo-acme");
+    expect(resolverOrigen("", almacen)).toBe("correo-acme");
+    const sinNavegador = almacenConRespaldo(null);
+    expect(resolverOrigen("?origen=correo-b", sinNavegador)).toBe("correo-b");
+    expect(resolverOrigen("", sinNavegador)).toBe("correo-b");
+  });
+  it("el respaldo prefiere el almacén real cuando funciona", () => {
+    const real = almacenFalso({ [CLAVE_ORIGEN_SESION]: "linkedin" });
+    const almacen = almacenConRespaldo(real);
+    expect(resolverOrigen("", almacen)).toBe("linkedin");
+    expect(resolverOrigen("?origen=correo-acme", almacen)).toBe("correo-acme");
+    expect(real.datos[CLAVE_ORIGEN_SESION]).toBe("correo-acme");
+  });
+});
+
+describe("entradas hostiles (revisión DeepSeek, BAJA)", () => {
+  it("el origen no puede inyectar parámetros, saltos de línea ni etiquetas", () => {
+    expect(leerOrigen("?origen=foo%26text%3Dx")).toBe("foo-text-x");
+    expect(leerOrigen("?origen=%0A%0Ainyectado")).toBe("inyectado");
+    expect(leerOrigen("?origen=%3Cscript%3Ealert(1)%3C%2Fscript%3E")).toBe("script-alert-1-script");
+    const url = construirUrlWhatsapp("/", leerOrigen("?origen=a%0Atext%3Dhola%26x"));
+    expect([...new URL(url).searchParams.keys()]).toEqual(["text"]);
+    expect(textoDe(url).split("\n")).toHaveLength(2);
+  });
+  it("la ruta no mete caracteres de control en el mensaje", () => {
+    expect(nombrePagina("/blog/a\nb\r\tc")).toBe("/blog/abc");
+    expect(construirMensajeWhatsapp("/x\n\nVengo de: falso").split("\n")).toHaveLength(2);
   });
 });
 

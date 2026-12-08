@@ -49,7 +49,8 @@ export function leerOrigen(search: string | null | undefined): string | null {
 
 /** Nombre legible de la página: la ruta sin query ni ancla; la portada se muestra como «/ (inicio)». */
 export function nombrePagina(ruta: string | null | undefined): string {
-  const base = (ruta ?? "").split(/[?#]/)[0].trim();
+  // Sin caracteres de control: un salto de línea en la ruta no debe agregar líneas al mensaje.
+  const base = (ruta ?? "").split(/[?#]/)[0].replace(/[\u0000-\u001f\u007f]+/g, "").trim();
   if (!base || base === "/") return "/ (inicio)";
   const normal = (base.startsWith("/") ? base : `/${base}`).replace(/\/+$/, "");
   return normal.slice(0, LARGO_MAX_PAGINA);
@@ -70,6 +71,34 @@ export function construirUrlWhatsapp(ruta?: string | null, origen?: string | nul
 export interface AlmacenOrigen {
   getItem(clave: string): string | null;
   setItem(clave: string, valor: string): void;
+}
+
+/**
+ * Envuelve el almacén del navegador con una copia en memoria. Si sessionStorage está
+ * bloqueado (cookies bloqueadas, algunos modos privados), el origen igual sobrevive a la
+ * navegación interna dentro de la misma carga de página. Nunca lanza.
+ */
+export function almacenConRespaldo(principal?: AlmacenOrigen | null): AlmacenOrigen {
+  const memoria = new Map<string, string>();
+  return {
+    getItem(clave) {
+      try {
+        const valor = principal?.getItem(clave);
+        if (valor != null) return valor;
+      } catch {
+        // almacén bloqueado: seguimos con la memoria
+      }
+      return memoria.get(clave) ?? null;
+    },
+    setItem(clave, valor) {
+      memoria.set(clave, valor);
+      try {
+        principal?.setItem(clave, valor);
+      } catch {
+        // almacén bloqueado: queda solo en memoria
+      }
+    },
+  };
 }
 
 /**

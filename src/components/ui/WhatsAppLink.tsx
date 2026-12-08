@@ -3,19 +3,29 @@
 import { useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { trackCTAClick } from "@/lib/analytics";
-import { construirUrlWhatsapp, resolverOrigen } from "@/lib/whatsapp";
+import { almacenConRespaldo, construirUrlWhatsapp, resolverOrigen, type AlmacenOrigen } from "@/lib/whatsapp";
 
 // El origen no cambia dentro de una misma carga de página: no hay nada a qué suscribirse.
 const suscribir = () => () => {};
 
-function leerOrigenDelNavegador(): string | null {
-  let almacen: Storage | null = null;
-  try {
-    almacen = window.sessionStorage;
-  } catch {
-    // storage bloqueado: seguimos solo con la URL
+// Uno por carga de página (solo se crea en el navegador): sessionStorage con copia en memoria.
+let almacen: AlmacenOrigen | null = null;
+
+function almacenDelNavegador(): AlmacenOrigen {
+  if (!almacen) {
+    let sesion: Storage | null = null;
+    try {
+      sesion = window.sessionStorage;
+    } catch {
+      // storage bloqueado: queda la copia en memoria
+    }
+    almacen = almacenConRespaldo(sesion);
   }
-  return resolverOrigen(window.location.search, almacen);
+  return almacen;
+}
+
+function leerOrigenDelNavegador(): string | null {
+  return resolverOrigen(window.location.search, almacenDelNavegador());
 }
 
 interface WhatsAppLinkProps {
