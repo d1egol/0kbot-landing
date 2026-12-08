@@ -2,7 +2,7 @@ import { Resend } from "resend";
 import type { LeadInput, DiagnosticoInput, OnboardingInput } from "@/lib/validations";
 import { CONTACT_EMAIL } from "@/lib/constants";
 import { categoriaEnvioResend } from "@/lib/describir-error";
-import { TIMELINE_LABELS } from "@/lib/email-templates/shared";
+import { TIMELINE_LABELS, htmlATexto } from "@/lib/email-templates/shared";
 import { leadConfirmationHtml } from "@/lib/email-templates/lead-confirmation";
 import { leadNotificationHtml } from "@/lib/email-templates/lead-notification";
 import { diagnosticoConfirmationHtml } from "@/lib/email-templates/diagnostico-confirmation";
@@ -50,6 +50,9 @@ type Variant<F extends EmailFlow> = {
   fromLabel: string;
   to: (p: FlowPayload[F]) => string;
   subject: (p: FlowPayload[F]) => string;
+  // A quién le llega la respuesta: en las confirmaciones, hola@; en los avisos internos,
+  // la persona que escribió, para que Diego le responda directo.
+  replyTo: (p: FlowPayload[F]) => string;
   html: (p: FlowPayload[F]) => string;
 };
 
@@ -62,7 +65,8 @@ const VARIANTS: VariantMap = {
     confirmation: {
       fromLabel: "0kbot",
       to: (l) => l.email,
-      subject: () => "Recibimos tus datos — 0kbot",
+      subject: () => "Recibimos tu mensaje — 0kbot",
+      replyTo: () => CONTACT_EMAIL,
       html: (l) => leadConfirmationHtml(l),
     },
     notification: {
@@ -72,6 +76,7 @@ const VARIANTS: VariantMap = {
         const empresa = l.empresa?.trim();
         return empresa ? `Nuevo lead: ${l.nombre} de ${empresa}` : `Nuevo lead: ${l.nombre}`;
       },
+      replyTo: (l) => l.email,
       html: (l) => leadNotificationHtml(l),
     },
   },
@@ -79,7 +84,8 @@ const VARIANTS: VariantMap = {
     confirmation: {
       fromLabel: "0kbot",
       to: (d) => d.email,
-      subject: () => "Recibimos tu diagnóstico — 0kbot",
+      subject: () => "Recibimos tus respuestas — 0kbot",
+      replyTo: () => CONTACT_EMAIL,
       html: (d) => diagnosticoConfirmationHtml(d),
     },
     notification: {
@@ -89,6 +95,7 @@ const VARIANTS: VariantMap = {
         const label = TIMELINE_LABELS[d.timeline] ?? d.timeline;
         return `[Diagnóstico] ${d.nombre} · ${label}`;
       },
+      replyTo: (d) => d.email,
       html: (d) => diagnosticoNotificationHtml(d),
     },
   },
@@ -97,33 +104,60 @@ const VARIANTS: VariantMap = {
       fromLabel: "0kbot",
       to: (d) => d.email,
       subject: () => "Todo listo para nuestra reunión — 0kbot",
+      replyTo: () => CONTACT_EMAIL,
       html: (d) => onboardingConfirmationHtml(d),
     },
     notification: {
       fromLabel: "0kbot Leads",
       to: () => NOTIFICATION_TO(),
       subject: (d) => `[Onboarding] ${d.nombre} · ${d.empresa} · ${d.rubro}`,
+      replyTo: (d) => d.email,
       html: (d) => onboardingNotificationHtml(d),
     },
   },
 };
+
+export type CorreoArmado = {
+  from: string;
+  to: string;
+  subject: string;
+  html: string;
+  text: string;
+  replyTo: string;
+};
+
+/**
+ * Arma el correo tal como se le pasa a Resend (sin enviarlo): permite probar asunto,
+ * destinatarios, texto plano y replyTo sin red.
+ */
+export function armarCorreo<F extends EmailFlow>(
+  flow: F,
+  kind: EmailKind,
+  payload: FlowPayload[F]
+): CorreoArmado {
+  const variant = VARIANTS[flow][kind] as Variant<F>;
+  const html = variant.html(payload);
+  return {
+    from: `${variant.fromLabel} <${FROM()}>`,
+    to: variant.to(payload),
+    subject: variant.subject(payload),
+    html,
+    text: htmlATexto(html),
+    replyTo: variant.replyTo(payload),
+  };
+}
 
 export async function sendTransactionalEmail<F extends EmailFlow>(
   flow: F,
   kind: EmailKind,
   payload: FlowPayload[F]
 ): Promise<void> {
-  const variant = VARIANTS[flow][kind] as Variant<F>;
+  const correo = armarCorreo(flow, kind, payload);
   const resend = getResend();
   // Resend no lanza en errores de API: devuelve { error }. Lo convertimos en
   // excepción para que los llamadores (Promise.allSettled o try/catch) sepan
   // que el correo no salió.
-  const result = await resend.emails.send({
-    from: `${variant.fromLabel} <${FROM()}>`,
-    to: variant.to(payload),
-    subject: variant.subject(payload),
-    html: variant.html(payload),
-  });
+  const result = await resend.emails.send(correo);
   if (result?.error) {
     throw new ResendSendError(
       `Resend: ${result.error.message ?? String(result.error)}`,

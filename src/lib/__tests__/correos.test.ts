@@ -1,0 +1,307 @@
+import { describe, expect, it } from "vitest";
+import { AGENDA_URL, CONTACT_EMAIL } from "@/lib/constants";
+import type { DiagnosticoInput, LeadInput, OnboardingInput } from "@/lib/validations";
+import { armarCorreo } from "@/lib/email";
+import {
+  enlaceWhatsappTelefono,
+  escaparHtml,
+  htmlATexto,
+} from "@/lib/email-templates/shared";
+import { leadConfirmationHtml } from "@/lib/email-templates/lead-confirmation";
+import { leadNotificationHtml } from "@/lib/email-templates/lead-notification";
+import { diagnosticoConfirmationHtml } from "@/lib/email-templates/diagnostico-confirmation";
+import { diagnosticoNotificationHtml } from "@/lib/email-templates/diagnostico-notification";
+import { onboardingConfirmationHtml } from "@/lib/email-templates/onboarding-confirmation";
+import { onboardingNotificationHtml } from "@/lib/email-templates/onboarding-notification";
+
+const ENLACE = '<a href="https://phishing.example">x</a>';
+const SCRIPT = '"><script>alert(1)</script>';
+const ATAQUE = `${ENLACE} ${SCRIPT}`;
+
+// Todos los campos de texto libre (y los de lista, forzados) con el ataque.
+const leadAtaque = {
+  nombre: ATAQUE,
+  email: `${ATAQUE}@ejemplo.cl`,
+  empresa: ATAQUE,
+  cargo: ATAQUE,
+  tamano_empresa: ATAQUE,
+  problema: ATAQUE,
+  fuente: ATAQUE,
+  estado: "nuevo",
+  consent: true,
+} as unknown as LeadInput;
+
+const diagnosticoAtaque = {
+  nombre: ATAQUE,
+  email: `${ATAQUE}@ejemplo.cl`,
+  telefono: ATAQUE,
+  empresa: ATAQUE,
+  tamano: ATAQUE,
+  industria: ATAQUE,
+  dolor: ATAQUE,
+  intentadoAntes: true,
+  intentadoDetalle: ATAQUE,
+  timeline: ATAQUE,
+  servicioInteres: ATAQUE,
+  consent: true,
+} as unknown as DiagnosticoInput;
+
+const onboardingAtaque = {
+  nombre: ATAQUE,
+  email: `${ATAQUE}@ejemplo.cl`,
+  empresa: ATAQUE,
+  telefono: ATAQUE,
+  rubro: ATAQUE,
+  tamano: ATAQUE,
+  proceso_principal: ATAQUE,
+  intentado_antes: ATAQUE,
+  resultado_ideal: ATAQUE,
+  plazo: ATAQUE,
+  presupuesto: ATAQUE,
+  consent: true,
+} as unknown as OnboardingInput;
+
+const leadNormal: LeadInput = {
+  nombre: "Ana Pérez",
+  email: "ana@ejemplo.cl",
+  empresa: "ACME & Hijos",
+  cargo: "Gerenta",
+  tamano_empresa: "20-50",
+  problema: "Tenemos planillas por todos lados",
+  fuente: "landing_hero",
+  estado: "nuevo",
+  consent: true,
+};
+
+const diagnosticoNormal: DiagnosticoInput = {
+  nombre: "Ana Pérez",
+  email: "ana@ejemplo.cl",
+  telefono: "+56 9 1234 5678",
+  empresa: "ACME",
+  tamano: "20-50",
+  industria: "Retail",
+  dolor: "Inventario descuadrado",
+  intentadoAntes: false,
+  timeline: "En los próximos 3 meses",
+  consent: true,
+};
+
+const onboardingNormal: OnboardingInput = {
+  nombre: "Ana Pérez",
+  email: "ana@ejemplo.cl",
+  empresa: "ACME",
+  telefono: "9 1234 5678",
+  rubro: "Retail / Comercio",
+  tamano: "6-20",
+  proceso_principal: "Conciliar ventas con bodega",
+  intentado_antes: "Excel / hojas de cálculo",
+  resultado_ideal: "Saber el stock real cada día",
+  plazo: "1-3 meses",
+  presupuesto: "12 a 40 UF",
+  consent: true,
+};
+
+const PLANTILLAS: Array<[string, () => string]> = [
+  ["lead-confirmation", () => leadConfirmationHtml(leadAtaque)],
+  ["lead-notification", () => leadNotificationHtml(leadAtaque)],
+  ["diagnostico-confirmation", () => diagnosticoConfirmationHtml(diagnosticoAtaque)],
+  ["diagnostico-notification", () => diagnosticoNotificationHtml(diagnosticoAtaque)],
+  ["onboarding-confirmation", () => onboardingConfirmationHtml(onboardingAtaque)],
+  ["onboarding-notification", () => onboardingNotificationHtml(onboardingAtaque)],
+];
+
+describe("escaparHtml", () => {
+  it("escapa & < > \" '", () => {
+    expect(escaparHtml(`&<>"'`)).toBe("&amp;&lt;&gt;&quot;&#39;");
+  });
+  it("devuelve cadena vacía con null o undefined", () => {
+    expect(escaparHtml(null)).toBe("");
+    expect(escaparHtml(undefined)).toBe("");
+  });
+  it("no vuelve a escapar texto sin caracteres especiales y convierte números", () => {
+    expect(escaparHtml("Hola Ana")).toBe("Hola Ana");
+    expect(escaparHtml(42 as unknown as string)).toBe("42");
+  });
+});
+
+describe("las 6 plantillas escapan lo que escribe la persona", () => {
+  it.each(PLANTILLAS)("%s no deja enlaces ni scripts activos", (_nombre, generar) => {
+    const html = generar();
+    expect(html).not.toContain('<a href="https://phishing.example"');
+    expect(html).not.toContain("<script");
+    expect(html).toContain("&lt;a");
+  });
+});
+
+describe("htmlATexto", () => {
+  it("convierte saltos, quita etiquetas y junta líneas en blanco", () => {
+    const t = htmlATexto("<p>Hola</p><p>Mundo<br>otra línea</p><div></div><div></div><p>Fin</p>");
+    expect(t).toBe("Hola\n\nMundo\notra línea\n\nFin");
+    expect(t).not.toMatch(/<[^>]+>/);
+  });
+  it("conserva la URL de los enlaces: T (U), o solo U si coinciden", () => {
+    expect(htmlATexto('<a href="https://0kbot.com/privacidad">Política</a>')).toBe(
+      "Política (https://0kbot.com/privacidad)"
+    );
+    expect(htmlATexto('<a href="https://0kbot.com">https://0kbot.com</a>')).toBe("https://0kbot.com");
+  });
+  it("decodifica las 5 entidades de escaparHtml y &nbsp;", () => {
+    expect(htmlATexto("<p>a &amp; b &lt;c&gt; &quot;d&quot; &#39;e&#39;&nbsp;f</p>")).toBe(
+      `a & b <c> "d" 'e' f`
+    );
+  });
+  it("ignora la cabecera y no decodifica dos veces", () => {
+    expect(htmlATexto("<head><meta charset=\"UTF-8\"></head><body><p>&amp;lt;</p></body>")).toBe("&lt;");
+  });
+  it("separa las celdas de una fila con dos puntos", () => {
+    expect(htmlATexto("<table><tr><td>Empresa</td><td>ACME</td></tr><tr><td>Rubro</td><td>Retail</td></tr></table>")).toBe(
+      "Empresa: ACME\nRubro: Retail"
+    );
+  });
+});
+
+describe("enlaceWhatsappTelefono", () => {
+  it("deja solo dígitos y antepone 56 a los móviles de 9 dígitos", () => {
+    expect(enlaceWhatsappTelefono("9 1234 5678")).toBe("https://wa.me/56912345678");
+    expect(enlaceWhatsappTelefono("912345678")).toBe("https://wa.me/56912345678");
+  });
+  it("deja igual los que ya empiezan con 56", () => {
+    expect(enlaceWhatsappTelefono("+56 9 1234 5678")).toBe("https://wa.me/56912345678");
+    expect(enlaceWhatsappTelefono("56912345678")).toBe("https://wa.me/56912345678");
+  });
+  it("no hay enlace con menos de 8 dígitos, vacío o sin dígitos", () => {
+    expect(enlaceWhatsappTelefono("1234567")).toBeNull();
+    expect(enlaceWhatsappTelefono("")).toBeNull();
+    expect(enlaceWhatsappTelefono(undefined)).toBeNull();
+    expect(enlaceWhatsappTelefono("sin número")).toBeNull();
+  });
+});
+
+describe("avisos internos con teléfono", () => {
+  it("diagnóstico: enlace wa.me junto al número", () => {
+    const html = diagnosticoNotificationHtml(diagnosticoNormal);
+    expect(html).toContain('href="https://wa.me/56912345678"');
+    expect(html).toContain("+56 9 1234 5678");
+  });
+  it("onboarding: enlace wa.me junto al número", () => {
+    const html = onboardingNotificationHtml(onboardingNormal);
+    expect(html).toContain('href="https://wa.me/56912345678"');
+  });
+  it("teléfono corto: solo el texto, sin enlace wa.me", () => {
+    const corto = { ...diagnosticoNormal, telefono: "123" };
+    const html = diagnosticoNotificationHtml(corto);
+    expect(html).not.toContain("wa.me/");
+    expect(html).toContain("123");
+    const corto2 = { ...onboardingNormal, telefono: "<b>12</b>" };
+    const html2 = onboardingNotificationHtml(corto2);
+    expect(html2).not.toContain("wa.me/");
+    expect(html2).toContain("&lt;b&gt;12&lt;/b&gt;");
+  });
+});
+
+describe("armarCorreo", () => {
+  const casos = [
+    ["lead", leadNormal],
+    ["diagnostico", diagnosticoNormal],
+    ["onboarding", onboardingNormal],
+  ] as const;
+
+  it.each(casos)("%s: trae texto plano no vacío y sin etiquetas", (flow, payload) => {
+    for (const kind of ["confirmation", "notification"] as const) {
+      const correo = armarCorreo(flow, kind, payload as never);
+      expect(correo.html.length).toBeGreaterThan(0);
+      expect(correo.text.trim().length).toBeGreaterThan(0);
+      expect(correo.text).not.toMatch(/<\/?[a-z][^>]*>/i);
+      expect(correo.from).toContain(CONTACT_EMAIL);
+    }
+  });
+
+  it.each(casos)("%s: la confirmación va a la persona y responde a hola@", (flow, payload) => {
+    const correo = armarCorreo(flow, "confirmation", payload as never);
+    expect(correo.to).toBe(payload.email);
+    expect(correo.replyTo).toBe(CONTACT_EMAIL);
+  });
+
+  it.each(casos)("%s: el aviso interno responde a la persona", (flow, payload) => {
+    const correo = armarCorreo(flow, "notification", payload as never);
+    expect(correo.replyTo).toBe(payload.email);
+    expect(correo.to).not.toBe(payload.email);
+  });
+
+  it("el texto de la confirmación conserva las URL de los enlaces", () => {
+    const correo = armarCorreo("lead", "confirmation", leadNormal);
+    expect(correo.text).toContain(AGENDA_URL);
+    expect(correo.text).toContain("https://0kbot.com/privacidad");
+    expect(correo.text).toContain("ACME & Hijos");
+  });
+
+  it("asuntos nuevos de las confirmaciones", () => {
+    expect(armarCorreo("lead", "confirmation", leadNormal).subject).toBe("Recibimos tu mensaje — 0kbot");
+    expect(armarCorreo("diagnostico", "confirmation", diagnosticoNormal).subject).toBe(
+      "Recibimos tus respuestas — 0kbot"
+    );
+    expect(armarCorreo("onboarding", "confirmation", onboardingNormal).subject).toBe(
+      "Todo listo para nuestra reunión — 0kbot"
+    );
+  });
+});
+
+describe("copy de las confirmaciones", () => {
+  const confirmaciones: Array<[string, string, string]> = [
+    ["lead", leadConfirmationHtml(leadNormal), armarCorreo("lead", "confirmation", leadNormal).subject],
+    [
+      "diagnostico",
+      diagnosticoConfirmationHtml(diagnosticoNormal),
+      armarCorreo("diagnostico", "confirmation", diagnosticoNormal).subject,
+    ],
+    [
+      "onboarding",
+      onboardingConfirmationHtml(onboardingNormal),
+      armarCorreo("onboarding", "confirmation", onboardingNormal).subject,
+    ],
+  ];
+
+  it.each(confirmaciones)("%s: WhatsApp, razón social y privacidad", (_flow, html) => {
+    expect(html).toContain("wa.me/56940829815");
+    expect(html).toContain("0KBOT CONSULTING SPA");
+    expect(html).toContain("0kbot.com/privacidad");
+    expect(html).toContain("Usamos tus datos solo para responderte.");
+    expect(html).not.toContain("identificamos dónde están tus pérdidas");
+    expect(html).not.toContain("Cualquier consulta");
+  });
+
+  it("lead y diagnóstico traen el enlace de la agenda", () => {
+    expect(leadConfirmationHtml(leadNormal)).toContain(AGENDA_URL);
+    expect(diagnosticoConfirmationHtml(diagnosticoNormal)).toContain(AGENDA_URL);
+  });
+
+  it("lead: caja y líneas exactas", () => {
+    const html = leadConfirmationHtml(leadNormal);
+    expect(html).toContain("En la conversación (30 minutos, sin costo)");
+    expect(html).toContain("→ Revisamos lo que nos contaste de ACME &amp; Hijos");
+    expect(html).toContain("→ Entendemos cómo funciona hoy tu operación");
+    expect(html).toContain("→ Te decimos con franqueza si conviene un diagnóstico");
+    const sinEmpresa = leadConfirmationHtml({ ...leadNormal, empresa: undefined });
+    expect(sinEmpresa).not.toContain("Revisamos lo que nos contaste");
+  });
+
+  it("diagnóstico: no dice «tu diagnóstico» ni en el asunto ni en el cuerpo", () => {
+    const html = diagnosticoConfirmationHtml(diagnosticoNormal);
+    const asunto = armarCorreo("diagnostico", "confirmation", diagnosticoNormal).subject;
+    expect(html.toLowerCase()).not.toContain("tu diagnóstico");
+    expect(asunto.toLowerCase()).not.toContain("tu diagnóstico");
+    expect(html).toContain("Resumen de tus respuestas");
+    expect(html).toContain("Recibimos tus respuestas.");
+  });
+
+  it("onboarding: sin primera persona singular y con el texto propio", () => {
+    const html = onboardingConfirmationHtml(onboardingNormal);
+    expect(html).not.toMatch(/Recibí\b|revisaré|tengo todo|Ya tengo/i);
+    expect(html).toContain("Recibimos tu formulario.");
+    expect(html).toContain("Lo que revisamos antes de vernos");
+    expect(html).toContain("→ El proceso que nos contaste de ACME");
+    expect(html).toContain("→ Qué datos y herramientas suelen intervenir en ese proceso en el rubro Retail / Comercio");
+    expect(html).toContain("→ Una primera idea de por dónde partir");
+    expect(html).toContain("escríbenos por WhatsApp");
+  });
+});

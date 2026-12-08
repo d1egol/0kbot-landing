@@ -1,9 +1,9 @@
 import type { DiagnosticoInput } from "@/lib/validations";
-import { EMAIL_COLORS as C } from "./shared";
-import { CONTACT_EMAIL } from "@/lib/constants";
+import { EMAIL_COLORS as C, contactoWhatsappHtml, escaparHtml, pieConfirmacionHtml } from "./shared";
+import { AGENDA_URL } from "@/lib/constants";
 
 export function diagnosticoConfirmationHtml(d: DiagnosticoInput): string {
-  const firstName = d.nombre.split(" ")[0];
+  const firstName = escaparHtml(d.nombre.split(" ")[0]);
 
   return `
 <!DOCTYPE html>
@@ -17,35 +17,35 @@ export function diagnosticoConfirmationHtml(d: DiagnosticoInput): string {
     <div style="padding: 32px;">
       <p style="color: ${C.textDark}; font-size: 16px; margin: 0 0 16px;">Hola ${firstName},</p>
       <p style="color: ${C.textMid}; font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
-        Recibimos tus respuestas. Te contactamos en <strong>menos de 24 horas</strong> para coordinar la conversación inicial (30 min, sin costo).
+        Recibimos tus respuestas. Te escribimos en <strong>menos de 24 horas hábiles</strong> para coordinar la conversación inicial (30 minutos, sin costo). Si prefieres, <a href="${AGENDA_URL}" style="color: ${C.primary};">elige tú la hora</a>.
       </p>
       <div style="background: ${C.bg}; border-radius: 6px; padding: 20px; margin: 24px 0; border-left: 4px solid ${C.accent};">
-        <p style="color: ${C.textDark}; font-size: 13px; font-weight: 600; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.05em;">Resumen de tu diagnóstico</p>
+        <p style="color: ${C.textDark}; font-size: 13px; font-weight: 600; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.05em;">Resumen de tus respuestas</p>
         <table style="width: 100%; border-collapse: collapse;">
           <tr>
             <td style="padding: 6px 0; color: ${C.textMid}; font-size: 13px; width: 40%; vertical-align: top;">Empresa</td>
-            <td style="padding: 6px 0; color: ${C.textDark}; font-size: 13px; font-weight: 500;">${d.empresa || "(no especificada)"}</td>
+            <td style="padding: 6px 0; color: ${C.textDark}; font-size: 13px; font-weight: 500;">${escaparHtml(d.empresa) || "(no especificada)"}</td>
           </tr>
           <tr>
             <td style="padding: 6px 0; color: ${C.textMid}; font-size: 13px; vertical-align: top;">Industria</td>
-            <td style="padding: 6px 0; color: ${C.textDark}; font-size: 13px; font-weight: 500;">${d.industria}</td>
+            <td style="padding: 6px 0; color: ${C.textDark}; font-size: 13px; font-weight: 500;">${escaparHtml(d.industria)}</td>
           </tr>
           <tr>
             <td style="padding: 6px 0; color: ${C.textMid}; font-size: 13px; vertical-align: top;">Problema principal</td>
-            <td style="padding: 6px 0; color: ${C.textDark}; font-size: 13px; font-weight: 500;">${d.dolor}</td>
+            <td style="padding: 6px 0; color: ${C.textDark}; font-size: 13px; font-weight: 500;">${escaparHtml(d.dolor)}</td>
           </tr>
           <tr>
             <td style="padding: 6px 0; color: ${C.textMid}; font-size: 13px; vertical-align: top;">Cuándo empezar</td>
-            <td style="padding: 6px 0; color: ${C.textDark}; font-size: 13px; font-weight: 500;">${d.timeline}</td>
+            <td style="padding: 6px 0; color: ${C.textDark}; font-size: 13px; font-weight: 500;">${escaparHtml(d.timeline)}</td>
           </tr>
         </table>
       </div>
       <p style="color: ${C.textMid}; font-size: 14px; line-height: 1.6; margin: 0 0 8px;">
-        Cualquier consulta: <a href="mailto:${CONTACT_EMAIL}" style="color: ${C.primary};">${CONTACT_EMAIL}</a>
+        ${contactoWhatsappHtml()}
       </p>
     </div>
     <div style="border-top: 1px solid ${C.border}; padding: 20px 32px; text-align: center;">
-      <p style="color: ${C.textMid}; font-size: 12px; margin: 0;">0kbot · Santiago, Chile</p>
+      ${pieConfirmacionHtml()}
     </div>
   </div>
 </body>

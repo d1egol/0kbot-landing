@@ -1,3 +1,5 @@
+import { construirUrlWhatsapp } from "@/lib/whatsapp";
+
 /**
  * Tokens compartidos para los 6 email templates de 0kbot.
  * Single source of truth para colores, labels reutilizables y helpers.
@@ -24,6 +26,107 @@ export const TIMELINE_LABELS: Record<string, string> = {
   "En el segundo semestre": "🟢 Segundo semestre",
   "Estoy explorando opciones": "⚪ Explorando",
 };
+
+/**
+ * Escapa un dato escrito por la persona antes de ponerlo en el HTML del correo
+ * (texto o atributo). Sin esto, un `<a href>` en «empresa» saldría como enlace activo
+ * en un correo enviado desde hola@0kbot.com.
+ */
+export function escaparHtml(valor: string | null | undefined): string {
+  if (valor === null || valor === undefined) return "";
+  return String(valor)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+const ENTIDADES: Record<string, string> = {
+  amp: "&",
+  lt: "<",
+  gt: ">",
+  quot: '"',
+  "#39": "'",
+  nbsp: " ",
+};
+
+function decodificarEntidades(texto: string): string {
+  // Una sola pasada: «&amp;lt;» queda «&lt;», no «<».
+  return texto.replace(/&(amp|lt|gt|quot|#39|nbsp);/g, (_m, e: string) => ENTIDADES[e]);
+}
+
+/**
+ * Versión en texto plano de un correo HTML (parte `text` del envío).
+ * Los enlaces conservan su URL: `<a href="U">T</a>` pasa a `T (U)`, o solo `U` si coinciden.
+ */
+export function htmlATexto(html: string): string {
+  const sinMarcado = html
+    .replace(/<head[\s\S]*?<\/head>/gi, "")
+    .replace(/<(style|script)[\s\S]*?<\/\1>/gi, "")
+    // El HTML no distingue saltos del código fuente: se colapsa antes de marcar los saltos reales.
+    .replace(/\s+/g, " ")
+    .replace(
+      /<a\s[^>]*?href="([^"]*)"[^>]*>([\s\S]*?)<\/a>/gi,
+      (_m, url: string, texto: string) => {
+        const t = texto.replace(/<[^>]+>/g, "").trim();
+        const u = url.trim();
+        if (!u) return t;
+        if (t === u) return u;
+        if (u.toLowerCase().startsWith("mailto:") && t === u.slice(7)) return t;
+        return `${t} (${u})`;
+      }
+    )
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<\/t[dh]>\s*<t[dh][^>]*>/gi, ": ")
+    .replace(/<\/(?:p|h[1-6])>/gi, "\n\n")
+    .replace(/<\/(?:div|tr|li|table)>/gi, "\n")
+    .replace(/<[^>]+>/g, "");
+
+  return decodificarEntidades(sinMarcado)
+    .split("\n")
+    .map((linea) => linea.replace(/[ \t]+/g, " ").trim())
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+/**
+ * Enlace `https://wa.me/<dígitos>` para el teléfono que dejó la persona, o null si no sirve.
+ * Deja solo dígitos; 9 dígitos que parten en 9 son un móvil chileno (se antepone 56);
+ * menos de 8 dígitos (o más de 15, el máximo E.164) no tiene enlace.
+ */
+export function enlaceWhatsappTelefono(telefono: string | null | undefined): string | null {
+  const digitos = (telefono ?? "").replace(/\D/g, "");
+  if (digitos.length < 8 || digitos.length > 15) return null;
+  const numero = digitos.length === 9 && digitos.startsWith("9") ? `56${digitos}` : digitos;
+  return `https://wa.me/${numero}`;
+}
+
+/** Celda de teléfono de los avisos internos: número escapado y, si sirve, enlace a WhatsApp. */
+export function telefonoHtml(telefono: string): string {
+  const url = enlaceWhatsappTelefono(telefono);
+  const texto = escaparHtml(telefono);
+  return url
+    ? `${texto} · <a href="${escaparHtml(url)}" style="color: ${EMAIL_COLORS.primary};">WhatsApp</a>`
+    : texto;
+}
+
+/** Enlace de WhatsApp de las confirmaciones (con origen «correo-confirmacion»). */
+export function urlWhatsappCorreo(): string {
+  return construirUrlWhatsapp(null, "correo-confirmacion");
+}
+
+/** Pie común de las 3 confirmaciones, en 2 líneas. */
+export function pieConfirmacionHtml(): string {
+  return `<p style="color: ${EMAIL_COLORS.textMid}; font-size: 12px; margin: 0 0 6px;">0KBOT CONSULTING SPA · Santiago, Chile · <a href="https://0kbot.com" style="color: ${EMAIL_COLORS.textMid};">0kbot.com</a></p>
+      <p style="color: ${EMAIL_COLORS.textMid}; font-size: 12px; margin: 0;">Usamos tus datos solo para responderte. <a href="https://0kbot.com/privacidad" style="color: ${EMAIL_COLORS.textMid};">Política de privacidad</a>.</p>`;
+}
+
+/** Bloque de contacto común de las confirmaciones de lead y diagnóstico. */
+export function contactoWhatsappHtml(): string {
+  return `¿Prefieres WhatsApp? <a href="${escaparHtml(urlWhatsappCorreo())}" style="color: ${EMAIL_COLORS.primary};">Escríbenos al +56 9 4082 9815</a> o responde este correo.`;
+}
 
 export function formatSantiagoTimestamp(): string {
   return new Date().toLocaleString("es-CL", { timeZone: "America/Santiago" });

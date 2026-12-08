@@ -1,12 +1,11 @@
 import type { LeadInput } from "@/lib/validations";
-import { EMAIL_COLORS as C } from "./shared";
-import { CONTACT_EMAIL } from "@/lib/constants";
+import { EMAIL_COLORS as C, contactoWhatsappHtml, escaparHtml, pieConfirmacionHtml } from "./shared";
+import { AGENDA_URL } from "@/lib/constants";
 
 export function leadConfirmationHtml(lead: LeadInput): string {
-  const firstName = lead.nombre.split(" ")[0];
-  const empresaLine = lead.empresa?.trim()
-    ? `→ Revisamos la información de ${lead.empresa.trim()}<br>`
-    : "";
+  const firstName = escaparHtml(lead.nombre.split(" ")[0]);
+  const empresa = lead.empresa?.trim();
+  const empresaLine = empresa ? `→ Revisamos lo que nos contaste de ${escaparHtml(empresa)}<br>` : "";
   return `
 <!DOCTYPE html>
 <html lang="es">
@@ -19,21 +18,21 @@ export function leadConfirmationHtml(lead: LeadInput): string {
     <div style="padding: 32px;">
       <p style="color: ${C.textDark}; font-size: 16px; margin: 0 0 16px;">Hola ${firstName},</p>
       <p style="color: ${C.textMid}; font-size: 15px; line-height: 1.6; margin: 0 0 20px;">
-        Recibimos tu solicitud. Si ya elegiste una hora en la agenda, te llega la invitación aparte. Si no alcanzaste, te escribimos en <strong>menos de 24 horas hábiles</strong> para coordinar la conversación de 30 minutos.
+        Recibimos tu solicitud. Si ya elegiste una hora en la agenda, la invitación te llega aparte. Si no alcanzaste, <a href="${AGENDA_URL}" style="color: ${C.primary};">elige una hora aquí</a> o te escribimos en <strong>menos de 24 horas hábiles</strong> para coordinarla.
       </p>
       <div style="background: ${C.bg}; border-radius: 6px; padding: 20px; margin: 24px 0; border-left: 4px solid ${C.accent};">
-        <p style="color: ${C.textDark}; font-size: 13px; font-weight: 600; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.05em;">Lo que pasa ahora</p>
+        <p style="color: ${C.textDark}; font-size: 13px; font-weight: 600; margin: 0 0 12px; text-transform: uppercase; letter-spacing: 0.05em;">En la conversación (30 minutos, sin costo)</p>
         <p style="color: ${C.textMid}; font-size: 14px; line-height: 1.8; margin: 0;">
-          ${empresaLine}→ Te llamamos o escribimos para confirmar horario<br>
-          → En 30 minutos identificamos dónde están tus pérdidas
+          ${empresaLine}→ Entendemos cómo funciona hoy tu operación<br>
+          → Te decimos con franqueza si conviene un diagnóstico
         </p>
       </div>
       <p style="color: ${C.textMid}; font-size: 14px; line-height: 1.6; margin: 0 0 8px;">
-        Cualquier consulta: <a href="mailto:${CONTACT_EMAIL}" style="color: ${C.primary};">${CONTACT_EMAIL}</a>
+        ${contactoWhatsappHtml()}
       </p>
     </div>
     <div style="border-top: 1px solid ${C.border}; padding: 20px 32px; text-align: center;">
-      <p style="color: ${C.textMid}; font-size: 12px; margin: 0;">0kbot · Santiago, Chile</p>
+      ${pieConfirmacionHtml()}
     </div>
   </div>
 </body>
