@@ -1,4 +1,3 @@
-import MotionSection from "@/components/ui/MotionSection";
 import {
   TrendingUp,
   BarChart3,
@@ -27,35 +26,16 @@ const CAPACIDADES = [
 
 export default function AbanicoSection() {
   return (
-    <section id="abanico" className="bg-background py-20 lg:py-28">
-      <div className="container-content">
-        <MotionSection className="text-center max-w-2xl mx-auto mb-12">
-          <p className="text-xs font-mono font-semibold text-primary uppercase tracking-widest mb-3">Abanico de soluciones</p>
-          <h2 className="font-heading text-4xl md:text-5xl font-bold tracking-tight leading-[1.12] text-foreground mb-4">
-            Lo que tu operación necesite, combinado a tu medida.
-          </h2>
-          <p className="text-base text-muted-foreground font-body leading-relaxed">
-            Cada proyecto se evalúa en particular. Tomamos solo las piezas que sirven para tu caso.
-          </p>
-        </MotionSection>
-
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {CAPACIDADES.map((c, i) => {
-            const Icon = c.icon;
-            return (
-              <MotionSection key={c.titulo} delay={i * 0.04}>
-                <div className="group h-full rounded-2xl border border-muted bg-white p-4 sm:p-5 hover:border-primary/40 hover:shadow-card transition-all">
-                  <span className="mb-3 w-11 h-11 rounded-xl bg-primary/10 text-primary flex items-center justify-center group-hover:bg-primary group-hover:text-white transition-colors">
-                    <Icon className="w-5 h-5" aria-hidden />
-                  </span>
-                  <p className="font-heading font-bold text-foreground leading-snug mb-1">{c.titulo}</p>
-                  <p className="text-xs sm:text-sm text-muted-foreground font-body leading-relaxed">{c.texto}</p>
-                </div>
-              </MotionSection>
-            );
-          })}
-        </div>
+    <details id="abanico" className="grupo">
+      <summary>Qué podemos automatizar</summary>
+      <div>
+        {CAPACIDADES.map(({icon: Icon, titulo, texto}) => (
+          <details key={titulo}>
+            <summary><Icon size={21} aria-hidden />{titulo}</summary>
+            <p>{texto}</p>
+          </details>
+        ))}
       </div>
-    </section>
+    </details>
   );
 }

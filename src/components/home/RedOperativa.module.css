@@ -1,0 +1,74 @@
+.portada {
+  background: radial-gradient(ellipse at 68% 50%, #09245a 0, #030e28 47%, #02091d 82%);
+  color: #fff;
+}
+.escena {
+  position: relative;
+  width: 100%;
+  max-width: 520px;
+  margin-inline: auto;
+  aspect-ratio: 1334 / 1179;
+}
+.lienzo {
+  position: absolute;
+  inset: 0;
+  mask-image: linear-gradient(90deg, transparent, black 14%, black 90%, transparent),
+    linear-gradient(transparent, black 18%, black 84%, transparent);
+  mask-composite: intersect;
+}
+@media (max-width: 1023px) {
+  .escena { order: 2; width: min(100%, 42vh); }
+}
+@media (max-width: 1023px) and (max-height: 799px) {
+  .escena { order: 6; width: min(100%, 390px); }
+}
+@media (min-width: 1024px) {
+  .lienzo { inset: -12% -18% -12% -6%; }
+}
+.senales { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.fibra, .nodo { fill: none; opacity: 0; }
+.control { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .fibra {
+    stroke: white;
+    stroke-linecap: round;
+    stroke-width: 6;
+    stroke-dasharray: 5 95;
+    animation: recorrido 3.8s linear infinite;
+  }
+  .nodo {
+    stroke: #9bf6ff;
+    stroke-width: 3;
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: pulso 3.1s ease-out infinite;
+  }
+  .escena[data-activa="false"] :is(.fibra, .nodo) { animation-play-state: paused; }
+  .control {
+    position: absolute;
+    right: 2%;
+    bottom: 2%;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    color: white;
+    border: 1px solid #88bcf8;
+    background: #061938ed;
+    cursor: pointer;
+    transition: background-color .2s ease;
+  }
+  .control:hover { background: #13438a; }
+  .control:focus-visible { outline: 3px solid white; outline-offset: 4px; }
+}
+@keyframes recorrido {
+  0% { stroke-dashoffset: 5; opacity: 0; }
+  12%, 80% { opacity: 1; }
+  100% { stroke-dashoffset: -95; opacity: 0; }
+}
+@keyframes pulso {
+  0% { transform: scale(.35); opacity: 0; }
+  12% { opacity: .95; }
+  65%, 100% { transform: scale(2.1); opacity: 0; }
+}

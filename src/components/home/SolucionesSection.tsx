@@ -57,7 +57,7 @@ const SOLUCIONES: Solucion[] = [
   },
   {
     antes: "Sistemas que no se hablan entre sí",
-    despues: "Ventas, bodega, terreno y finanzas conectados",
+    despues: "Ventas, atención al cliente y finanzas conectadas",
     iconoAntes: Unplug,
     iconoDespues: Cable,
   },

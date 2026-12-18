@@ -3,11 +3,26 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { ArrowUpRight, Menu, X } from "lucide-react";
 import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
 import OpenModalButton from "@/components/ui/OpenModalButton";
 import { trackCTAClick, trackMobileMenuOpen } from "@/lib/analytics";
 import Logo from "@/components/ui/Logo";
+
+const inicio = [
+  { label: "Cómo funciona", href: "#enfoque" },
+  { label: "Simulador", href: "/simulador" },
+  { label: "Rubros", href: "#rubros" },
+  { label: "Servicios", href: "#servicios" },
+  { label: "Preguntas", href: "#preguntas" },
+];
+
+const simulador = [
+  { label: "Inicio", href: "/#inicio" },
+  { label: "Simulador", href: "#capacidad" },
+  { label: "Demo de turnos", href: "#demo" },
+  { label: "Servicios", href: "/#servicios" },
+];
 
 const navItems = [
   { label: "Soluciones", href: "/#abanico" },
@@ -33,6 +48,18 @@ export default function Navbar() {
     return () => window.removeEventListener("scroll", handler);
   }, []);
 
+  useEffect(() => {
+    if (pathname !== "/" || window.location.protocol === "file:") return;
+    const recuperarAncla = () => {
+      if (["#capacidad", "#demo"].includes(window.location.hash)) {
+        window.location.replace("/simulador" + window.location.hash);
+      }
+    };
+    recuperarAncla();
+    window.addEventListener("hashchange", recuperarAncla);
+    return () => window.removeEventListener("hashchange", recuperarAncla);
+  }, [pathname]);
+
   // Close on route change
   useEffect(() => {
     // eslint-disable-next-line react-hooks/set-state-in-effect -- sync con sistema externo (router pathname): cerrar menú mobile en navegación
@@ -46,6 +73,36 @@ export default function Navbar() {
       return next;
     });
   };
+
+  if (pathname === "/" || pathname === "/simulador") {
+    const enlaces = pathname === "/" ? inicio : simulador;
+    return (
+      <nav className="navegacion" aria-label="Principal" data-scroll={scrolled}
+        onKeyDown={e => {
+          if (e.key === "Escape" && mobileOpen) {
+            setMobileOpen(false);
+            document.getElementById("menu-inicio")?.focus();
+          }
+        }}
+        onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setMobileOpen(false); }}>
+        <a href={pathname === "/" ? "#inicio" : "/#inicio"} title="Ir al inicio" onClick={() => setMobileOpen(false)}><Logo alto={36} /></a>
+        <div className="enlaces">
+          {enlaces.map(i => <a key={i.href} href={i.href}>{i.label}</a>)}
+        </div>
+        <OpenModalButton location="navbar" className="conversar" onBeforeOpen={() => setMobileOpen(false)}>
+          Hablemos <ArrowUpRight size={18} aria-hidden />
+        </OpenModalButton>
+        <button id="menu-inicio" onClick={toggleMobile} aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
+          aria-expanded={mobileOpen} aria-controls="enlaces-inicio">
+          {mobileOpen ? <X /> : <Menu />}
+        </button>
+        <div id="enlaces-inicio" hidden={!mobileOpen}>
+          {[...enlaces, { label: "Blog", href: "/blog" }].map(i =>
+            <a key={i.href} href={i.href} onClick={() => setMobileOpen(false)}>{i.label}<ArrowUpRight size={18} aria-hidden /></a>)}
+        </div>
+      </nav>
+    );
+  }
 
   return (
     <nav

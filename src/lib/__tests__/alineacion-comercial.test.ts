@@ -59,13 +59,18 @@ describe("alineación comercial PR #2 (4-dic / salida 7-dic)", () => {
     }
   });
 
-  it("page.tsx ubica DemoPreviewSection antes de ServiciosSection y sin JSON-LD con anclas huérfanas", () => {
+  it("la portada conserva servicios y permite abrir el simulador sin montar los dos bloques de prueba", () => {
     const page = leer("src/app/page.tsx");
-    const posDemo = page.indexOf("<DemoPreviewSection");
-    const posServicios = page.indexOf("<ServiciosSection");
-    expect(posDemo).toBeGreaterThan(-1);
-    expect(posServicios).toBeGreaterThan(-1);
-    expect(posDemo).toBeLessThan(posServicios);
+    expect(page).toContain("<ServiciosSection");
+    expect(page).not.toMatch(/<(CapacidadSection|DemoPreviewSection)\b/);
+    expect(leer("src/components/home/HeroSection.tsx")).toContain('href="/simulador"');
+  });
+
+  it("la página del simulador incluye el cálculo de horas y después la demo de turnos", () => {
+    const pagina = leer("src/app/simulador/page.tsx");
+    expect(pagina.indexOf("<CapacidadSection")).toBeGreaterThan(-1);
+    expect(pagina.indexOf("<DemoPreviewSection")).toBeGreaterThan(pagina.indexOf("<CapacidadSection"));
+    expect(leer("src/components/home/DemoPreviewSection.tsx")).toContain('href="/demos/turnos"');
   });
 
   it("FAQ #1 refleja los 3 cupos de diciembre, descuento a 30 días y garantía", () => {

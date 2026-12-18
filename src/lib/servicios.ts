@@ -2,7 +2,7 @@
  * Catálogo de servicios 2027 — única fuente de verdad para portada, brochure y
  * datos estructurados. Precios netos + IVA, facturados por 0KBOT CONSULTING SPA.
  * Alineado con las decisiones de Diego del 3 y 4-dic-2026 (PLAN-V2.1 v4 §9):
- * sin precio de lista, diagnóstico versión breve (1 proceso, 3 frentes de
+ * sin precios comparativos tachados, diagnóstico versión breve (1 proceso, 3 frentes de
  * ahorro, 100 % descontable a 30 días y garantía de devolución del anticipo),
  * 3 cupos de diagnóstico en diciembre dentro de 5 cupos al 31-ene-2027,
  * ordenado de menor a mayor compromiso.
@@ -23,14 +23,19 @@ export const CUPOS_DIAGNOSTICO_DICIEMBRE = 3;
 export const CUPOS_LANZAMIENTO = 5;
 export const FIN_LANZAMIENTO = "31 de enero de 2027";
 
+export const CONDICIONES_DIAGNOSTICO =
+  "El diagnóstico es 100 % descontable si avanzas en 30 días. Si a la fecha pactada falta algún entregable comprometido, no cobramos el saldo y hacemos la devolución del anticipo.";
+const RESUMEN_DIAGNOSTICO =
+  "Un proceso mapeado, al menos 3 frentes de ahorro potencial en pesos y una propuesta a precio cerrado.";
+
 export const SERVICIOS: Servicio[] = [
   {
     slug: "radiografia",
-    corto: "Un proceso mapeado, al menos 3 frentes de ahorro en pesos y propuesta a precio cerrado.",
+    corto: RESUMEN_DIAGNOSTICO,
     paso: "Partir",
     nombre: "Diagnóstico de tu operación",
     queTeLlevas:
-      "Mapeamos tu proceso clave, cuantificamos al menos tres frentes de ahorro en pesos con supuestos que puedes recalcular y te entregamos una propuesta a precio cerrado. 100 % descontable si avanzas en 30 días y con garantía de devolución del anticipo si falta algún entregable comprometido.",
+      "Mapeamos tu proceso clave, cuantificamos al menos tres frentes de ahorro potencial en pesos con supuestos que puedes recalcular y te entregamos una propuesta a precio cerrado. " + CONDICIONES_DIAGNOSTICO,
     plazo: "5 a 7 días hábiles",
     precio: "$290.000",
     destacado: true,
@@ -127,9 +132,9 @@ export const PUERTAS_PORTADA: Puerta[] = [
     slug: "radiografia",
     icono: "radiografia",
     nombre: "Diagnóstico de tu operación",
-    corto: "Un proceso mapeado, al menos 3 frentes de ahorro en pesos y propuesta a precio cerrado.",
+    corto: RESUMEN_DIAGNOSTICO,
     detalle:
-      "El valor del diagnóstico es 100 % descontable si avanzas con el proyecto dentro de 30 días. Garantía: si a la fecha pactada falta algún entregable comprometido, no cobramos el saldo y devolvemos el anticipo.",
+      CONDICIONES_DIAGNOSTICO,
     plazo: "5 a 7 días hábiles",
     desde: "$290.000",
     precioFijo: true,

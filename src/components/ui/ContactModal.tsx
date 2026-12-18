@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { createPortal } from "react-dom";
 import Link from "next/link";
 import { X } from "lucide-react";
@@ -9,6 +9,7 @@ import { AGENDA_URL, LEAD_SOURCES, TAMANO_OPTIONS } from "@/lib/constants";
 
 interface ContactModalProps {
   isOpen: boolean;
+  resumenLocal?: string;
   onClose: () => void;
 }
 
@@ -28,7 +29,8 @@ function validate(nombre: string, email: string, consent: boolean): FieldErrors 
   return errors;
 }
 
-function ModalContent({ isOpen, onClose }: ContactModalProps) {
+function ModalContent({ isOpen, onClose, resumenLocal }: ContactModalProps) {
+  const dialogo = useRef<HTMLDivElement>(null);
   const [nombre, setNombre] = useState("");
   const [email, setEmail] = useState("");
   const [empresa, setEmpresa] = useState("");
@@ -53,6 +55,16 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
   const handleKeyDown = useCallback(
     (e: KeyboardEvent) => {
       if (e.key === "Escape") onClose();
+      if (e.key !== "Tab") return;
+      const elementos = dialogo.current?.querySelectorAll<HTMLElement>(
+        "button:enabled, input:enabled, select:enabled, a[href]"
+      );
+      if (!elementos?.length) return;
+      const primero = elementos[0], ultimo = elementos[elementos.length - 1];
+      if (document.activeElement === (e.shiftKey ? primero : ultimo)) {
+        e.preventDefault();
+        (e.shiftKey ? ultimo : primero).focus();
+      }
     },
     [onClose]
   );
@@ -63,9 +75,13 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
   }, [handleKeyDown]);
 
   useEffect(() => {
+    const anterior = document.activeElement;
+    const overflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
+    dialogo.current?.querySelector("button")?.focus({ preventScroll: true });
     return () => {
-      document.body.style.overflow = "";
+      document.body.style.overflow = overflow;
+      if (anterior instanceof HTMLElement) anterior.focus({ preventScroll: true });
     };
   }, []);
 
@@ -74,6 +90,7 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
     const clientErrors = validate(nombre, email, consent);
     if (Object.keys(clientErrors).length > 0) {
       setErrors(clientErrors);
+      requestAnimationFrame(() => dialogo.current?.querySelector<HTMLElement>('[aria-invalid="true"]')?.focus());
       return;
     }
 
@@ -135,6 +152,7 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
   return (
     <div
       className="fixed inset-0 z-50 flex items-center justify-center p-4"
+      ref={dialogo}
       aria-modal="true"
       role="dialog"
       aria-labelledby="modal-title"
@@ -153,6 +171,11 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
             >
               Agenda 30 minutos
             </h2>
+              {resumenLocal && (
+                <p data-resumen-local className="mt-2 text-sm font-semibold text-primary">
+                  {resumenLocal} Solo tú ves esta estimación. No se adjunta al formulario.
+                </p>
+              )}
             <p className="text-sm text-muted-foreground font-sans mt-1">
               Datos mínimos para reservar. Empresa y tamaño son opcionales — nos ayudan a preparar mejor la llamada.
             </p>
@@ -266,7 +289,8 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
                   }}
                   disabled={submitting}
                   className="mt-0.5 w-4 h-4 accent-primary shrink-0 cursor-pointer"
-                  aria-describedby="modal-consent-help"
+                  aria-invalid={Boolean(errors.consent)}
+                  aria-describedby={errors.consent ? "modal-consent-help error-consent" : "modal-consent-help"}
                 />
                 <span className="text-xs text-muted-foreground font-sans leading-relaxed">
                   He leído y acepto la{" "}
@@ -280,7 +304,7 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
                 Usamos tu nombre y correo solo para coordinar la conversación de 30 minutos. Los guardan nuestros proveedores de base de datos y correo, según la política de privacidad; no los vendemos ni los usamos para otra cosa.
               </p>
               {errors.consent && (
-                <p className="text-xs text-destructive mt-1 font-sans">
+                <p id="error-consent" className="text-xs text-destructive mt-1 font-sans">
                   {errors.consent}
                 </p>
               )}
@@ -304,7 +328,7 @@ function ModalContent({ isOpen, onClose }: ContactModalProps) {
   );
 }
 
-export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
+export default function ContactModal({ isOpen, onClose, resumenLocal }: ContactModalProps) {
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
@@ -315,7 +339,7 @@ export default function ContactModal({ isOpen, onClose }: ContactModalProps) {
   if (!mounted || !isOpen) return null;
 
   return createPortal(
-    <ModalContent isOpen={isOpen} onClose={onClose} />,
+    <ModalContent resumenLocal={resumenLocal} isOpen={isOpen} onClose={onClose} />,
     document.body
   );
 }

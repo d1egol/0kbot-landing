@@ -2,6 +2,8 @@
  * Preguntas frecuentes de la portada. Única fuente para el acordeón y el
  * JSON-LD FAQPage de page.tsx (así no se contradicen).
  */
+import { CONDICIONES_DIAGNOSTICO } from "./servicios";
+
 export type PreguntaFAQ = {
   pregunta: string;
   respuesta: string;
@@ -12,7 +14,7 @@ export const FAQ_HOME: PreguntaFAQ[] = [
   {
     pregunta: "¿Cuánto cuesta?",
     respuesta:
-      "Depende de lo que necesites, siempre con precio cerrado antes de partir. El diagnóstico operativo cuesta $290.000 + IVA (3 cupos de lanzamiento en diciembre), entrega un proceso mapeado con al menos tres frentes de ahorro en pesos y propuesta cerrada, es 100 % descontable si avanzas en 30 días y tiene garantía de devolución del anticipo si falta algún entregable. La primera conversación de 30 minutos no tiene costo.",
+      "Depende de lo que necesites, siempre con precio cerrado antes de partir. El diagnóstico operativo cuesta $290.000 + IVA (3 cupos de lanzamiento en diciembre), entrega un proceso mapeado con al menos tres frentes de ahorro potencial en pesos y propuesta cerrada. " + CONDICIONES_DIAGNOSTICO + " La primera conversación de 30 minutos no tiene costo.",
   },
   {
     pregunta: "¿Sirve para mi rubro?",
