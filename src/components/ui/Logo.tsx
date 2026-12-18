@@ -45,7 +45,7 @@ function CeroDibujado() {
 export default function Logo({ tono = "claro", alto = 30, soloIcono = false, className = "" }: Props) {
   const color = tono === "claro" ? "#1E40AF" : "#FFFFFF";
   return (
-    <span className={`inline-flex items-center gap-2 ${className}`} aria-label="0kbot">
+    <span className={`inline-flex items-center gap-2 ${className}`} role="img" aria-label="0kbot">
       <LogoMarca color={color} alto={alto} />
       {!soloIcono && (
         <span

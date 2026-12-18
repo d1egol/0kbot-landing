@@ -1,37 +1,63 @@
+"use client";
+
 import Image from "next/image";
-import { Database } from "lucide-react";
+import { Pause, Play } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import styles from "./RedOperativa.module.css";
 
-/**
- * Imagen principal: ecosistema de una empresa chilena (puerto, packing,
- * salmonicultura, minería, bodega, flota, oficina, ERP, POS, nube) integrado
- * en una base de datos central. Generada con GPT Image vía Codex (plan de
- * ChatGPT, 3-dic-2026). El texto va en HTML encima para que se lea nítido.
- */
+// Coordenadas del original de 1334 × 1179. Cada pulso sigue una fibra de la ilustración.
+const fibras = [
+  "M266 576 C355 613 350 582 411 653 Q435 679 510 682 Q597 658 659 708",
+  "M1083 615 C1003 614 1048 688 933 676 Q882 670 831 683 Q745 659 669 708",
+  "M319 871 Q359 823 467 833 C618 846 596 771 659 708",
+  "M669 708 C760 720 741 813 832 843 Q863 852 922 848",
+  "M659 708 C657 556 664 519 618 477 Q539 417 492 449",
+  "M664 708 C679 555 625 529 752 437 Q810 397 846 367",
+  "M568 387 Q593 313 601 296 Q600 220 643 212",
+  "M713 273 Q746 251 746 315 Q808 354 810 431",
+];
+const nodos = [[266,576],[1083,615],[467,833],[832,843],[568,387],[752,437],[601,296],[713,273],[664,708]];
+
 export default function HeroImagen() {
+  const zona = useRef<HTMLDivElement>(null);
+  const [visible, setVisible] = useState(false);
+  const [pausa, setPausa] = useState(false);
+  useEffect(() => {
+    const el = zona.current;
+    if (!el || !window.IntersectionObserver) return;
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
+
   return (
-    <div className="relative max-w-[360px] sm:max-w-none mx-auto w-full">
-      <div className="relative aspect-[1176/1024] w-full">
+    <div ref={zona} className={styles.escena} data-activa={visible && !pausa}>
+      <div className={styles.lienzo}>
         <Image
-          src="/hero/ecosistema-integrado.webp"
-          alt="Maqueta de una empresa chilena —puerto, packing de cerezas, salmonicultura, minería, bodega, camiones, oficina, punto de venta y servidores— conectada por líneas de datos a una base central"
-          fill
+          src="/red/operacion.webp"
+          alt="Una red neuronal luminosa conecta un puerto, una planta, un camión y una oficina."
+          width={1334}
+          height={1179}
+          sizes="(max-width: 700px) 100vw, 680px"
           priority
-          sizes="(max-width: 1024px) 100vw, 560px"
-          className="object-contain mix-blend-multiply"
+          className="block w-full h-auto"
         />
+        <svg viewBox="0 0 1334 1179" aria-hidden="true" className={styles.senales}>
+          {fibras.map((d, i) => (
+            <path key={d} d={d} pathLength="100" className={styles.fibra}
+              style={{ animationDelay: `-${i * 0.71}s` }} />
+          ))}
+          {nodos.map(([cx, cy], i) => (
+            <circle key={cx} cx={cx} cy={cy} r={i < 4 ? 15 : 19}
+              className={styles.nodo} style={{ animationDelay: `-${i * 0.63}s` }} />
+          ))}
+        </svg>
       </div>
-
-      {/* Etiqueta de la base, sobre el núcleo de la imagen */}
-      <div className="hidden sm:block absolute left-0 top-[78%] rounded-xl bg-white/90 backdrop-blur border border-primary/20 shadow-lg px-3 py-2 max-w-[58%]">
-        <p className="flex items-center gap-1.5 text-[11px] sm:text-xs font-semibold text-primary font-body">
-          <Database className="w-3.5 h-3.5" aria-hidden />
-          Todo conectado
-        </p>
-        <p className="text-[10px] sm:text-[11px] text-muted-foreground font-body leading-snug">
-          Ventas, bodega, terreno y finanzas en una sola base
-        </p>
-      </div>
-
+      <button type="button" className={styles.control}
+        onClick={() => setPausa((p) => !p)}
+        aria-label={pausa ? "Reanudar animación de la red" : "Pausar animación de la red"}>
+        {pausa ? <Play size={17} aria-hidden /> : <Pause size={17} aria-hidden />}
+      </button>
     </div>
   );
 }

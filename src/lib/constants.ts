@@ -38,7 +38,7 @@ export const WHATSAPP_MENSAJE_BASE =
   "Hola, vi 0kbot.com y quiero conversar sobre un proceso de mi empresa.";
 
 // Brochure descargable (PDF de 2 páginas)
-export const BROCHURE_URL = "/0kbot-brochure.pdf";
+export const BROCHURE_URL = "/0kbot-brochure.pdf?v=06a6e7ce";
 
 // Contact email — single source of truth
 export const CONTACT_EMAIL = "hola@0kbot.com";

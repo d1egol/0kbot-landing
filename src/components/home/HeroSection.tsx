@@ -1,66 +1,61 @@
-import TrackedLink from "@/components/ui/TrackedLink";
+"use client";
+
+import { useExperiencia } from "./Experiencia";
+import Cristal from "./Cristal";
+import { areas } from "./casosRed";
+import { ArrowDown, ArrowUpRight, Pause, Play, Plus } from "lucide-react";
 import OpenModalButton from "@/components/ui/OpenModalButton";
-import HeroImagen from "./HeroImagen";
-import WhatsAppLink from "@/components/ui/WhatsAppLink";
+import Red from "./Red";
+import "./micelio.css";
 
 export default function HeroSection() {
+  const { elegir, liviano, pausa, alternar } = useExperiencia();
+
+  const control = !liviano && (
+    <button className="pausa" type="button" onClick={alternar}
+      aria-label={pausa ? "Reanudar movimiento" : "Pausar movimiento"}>
+      {pausa ? <Play size={16} fill="currentColor" /> : <Pause size={16} fill="currentColor" />}
+    </button>
+  );
+
   return (
-    <section className="relative bg-background pt-20 pb-14 lg:pt-36 lg:pb-24 overflow-hidden">
-      {/* Background grid pattern */}
-      <div
-        className="absolute inset-0 pointer-events-none opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "linear-gradient(hsl(var(--primary)) 1px, transparent 1px), linear-gradient(to right, hsl(var(--primary)) 1px, transparent 1px)",
-          backgroundSize: "60px 60px",
-        }}
-      />
-
-      <div className="container-content relative">
-        <div className="grid lg:grid-cols-[1fr_1.08fr] gap-8 lg:gap-6 items-center">
-          <div className="space-y-6">
-            <div className="hero-fade hero-fade-0 inline-flex items-center gap-2 text-xs font-medium text-primary bg-primary/8 px-3 py-1.5 rounded-full font-body border border-primary/15">
-              <span className="inline-block w-1.5 h-1.5 rounded-full bg-primary animate-scan" />
-              0kbot · Ingeniería de sistemas con IA
-            </div>
-
-            <h1 className="hero-fade hero-fade-1 font-heading text-[2.05rem] sm:text-[2.4rem] md:text-[3rem] lg:text-[2.6rem] font-bold text-foreground leading-[1.06] tracking-[-0.03em]">
-              Entiende tu operación.
-              <br />
-              Automatiza lo repetitivo.
-              <br />
-              <span className="text-primary">Decide con mejores datos.</span>
-            </h1>
-
-            <p className="hero-fade hero-fade-2 text-lg text-muted-foreground font-body leading-relaxed max-w-xl">
-              Ordenamos la información de tu empresa, automatizamos lo que hoy se hace a mano y te
-              ayudamos a decidir mejor. Soluciones a la medida de tu operación, en cualquier rubro.
-            </p>
-
-            <div className="hero-fade hero-fade-4 flex flex-col sm:flex-row gap-3 pt-2">
-              <OpenModalButton
-                location="hero"
-                className="inline-flex items-center justify-center whitespace-nowrap px-5 py-3.5 bg-primary text-primary-foreground rounded-md font-medium font-body text-sm hover:bg-primary/90 transition-colors"
-              >
-                Agendar 30 minutos →
-              </OpenModalButton>
-              <WhatsAppLink
-                ctaName="WhatsApp hero"
-                location="hero_secondary"
-                className="inline-flex items-center justify-center whitespace-nowrap px-5 py-3.5 border-2 border-primary/40 text-primary rounded-md font-medium font-body text-sm hover:border-primary hover:bg-primary/5 transition-colors"
-              >
-                Escríbenos por WhatsApp
-              </WhatsAppLink>
-            </div>
-
-            <p className="hero-fade hero-fade-5 text-xs text-muted-foreground font-body">
-              30 minutos sin costo · Sin cambiar tus sistemas · Tus datos siguen siendo tuyos
-            </p>
+    <div className="recorrido" data-movimiento={!liviano && !pausa}>
+      <section id="inicio" aria-labelledby="titular">
+        <div className="mensaje">
+          <p className="leyenda"><span /> Ingeniería de sistemas e IA</p>
+          <h1 id="titular">Tus datos,<br /><em>en acción.</em></h1>
+          <p className="bajada">Conectamos tus correos, planillas y sistemas para automatizar tareas y que cada solicitud llegue a la persona indicada.</p>
+          <div className="acciones">
+            <OpenModalButton location="hero" className="cita">Agendar reunión <ArrowUpRight aria-hidden size={20} /></OpenModalButton>
+            <a href="/simulador">Ir al simulador <ArrowUpRight aria-hidden size={19} /></a>
           </div>
-
-          <HeroImagen />
+          <p className="nota">30 minutos sin costo · Sin cambiar tus sistemas</p>
         </div>
-      </div>
-    </section>
+        <div className="organismo">
+          <picture>
+            <source media="(max-width: 600px)" srcSet="/red/micelio-640.webp" />
+            <img alt="" fetchPriority="high" width="1280" height="1280" src="/red/micelio-1280.webp" />
+          </picture>
+          <div className="optica" aria-hidden="true">
+            <i /><i /><i /><i /><i /><i />
+          </div>
+          <svg className="via" viewBox="0 0 1000 1000" aria-hidden="true">
+            <path pathLength="100" d="M250 294 C392 238 524 103 667 140 S840 359 758 456 S335 650 173 773" />
+          </svg>
+          {areas.slice(0, 3).map((nombre, i) =>
+            <a href="#enfoque" key={nombre} className={"punto nodo" + i}
+              onClick={() => elegir(nombre)} aria-label={"Explorar " + nombre}>
+              <span>{nombre}<Plus size={14} aria-hidden /></span>
+            </a>
+          )}
+        </div>
+        <div className="pie-portada">
+          <a href="#enfoque"><ArrowDown size={18} aria-hidden /> Explora la red</a>
+        </div>
+      </section>
+      <div className="banda-pausa">{control}</div>
+      <Cristal activo={!liviano && !pausa} />
+      <Red />
+    </div>
   );
 }

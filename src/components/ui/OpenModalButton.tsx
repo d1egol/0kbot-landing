@@ -9,6 +9,7 @@ interface OpenModalButtonProps {
   className?: string;
   id?: string;
   onBeforeOpen?: () => void;
+  resumenLocal?: string;
   /**
    * Ubicación del CTA en la página (e.g. "hero", "cta_final"). Se envía a GA4
    * como parámetro `location` de `cta_click` para poder distinguir abandonos
@@ -22,6 +23,7 @@ export default function OpenModalButton({
   className,
   id,
   onBeforeOpen,
+  resumenLocal,
   location = "button",
 }: OpenModalButtonProps) {
   const [isOpen, setIsOpen] = useState(false);
@@ -31,7 +33,7 @@ export default function OpenModalButton({
       <button id={id} className={className} onClick={() => { trackCTAClick(typeof children === "string" ? children : "modal_open", location); onBeforeOpen?.(); setIsOpen(true); }}>
         {children}
       </button>
-      <ContactModal isOpen={isOpen} onClose={() => setIsOpen(false)} />
+      <ContactModal resumenLocal={resumenLocal} isOpen={isOpen} onClose={() => setIsOpen(false)} />
     </>
   );
 }

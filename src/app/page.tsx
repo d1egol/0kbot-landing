@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
+import Experiencia from "@/components/home/Experiencia";
 import HeroSection from "@/components/home/HeroSection";
-import DemoPreviewSection from "@/components/home/DemoPreviewSection";
-import SolucionesSection from "@/components/home/SolucionesSection";
-import AntesDespuesSection from "@/components/home/AntesDespuesSection";
 import RubrosSection from "@/components/home/RubrosSection";
 import AbanicoSection from "@/components/home/AbanicoSection";
 import ServiciosSection from "@/components/home/ServiciosSection";
@@ -10,7 +8,6 @@ import GarantiasSection from "@/components/home/GarantiasSection";
 import ComoTrabajamosSection from "@/components/home/ComoTrabajamosSection";
 import FAQSection from "@/components/home/FAQSection";
 import CTAFinalSection from "@/components/home/CTAFinalSection";
-import FloatingCTA from "@/components/ui/FloatingCTA";
 import { FAQ_HOME } from "@/lib/faq-home";
 import { serviciosJsonLd } from "@/lib/servicios-jsonld";
 
@@ -53,18 +50,21 @@ export default function HomePage() {
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviciosJsonLd) }} />
-      <HeroSection />
-      <SolucionesSection />
-      <AntesDespuesSection />
-      <RubrosSection />
-      <DemoPreviewSection />
-      <ComoTrabajamosSection />
-      <ServiciosSection />
-      <GarantiasSection />
-      <AbanicoSection />
-      <FAQSection />
-      <CTAFinalSection />
-      <FloatingCTA />
+      <Experiencia>
+        <HeroSection />
+        <RubrosSection />
+        <ServiciosSection />
+        <div className="consultas editorial">
+          <section aria-label="Sobre el proyecto" className="proyecto">
+            <p className="leyenda"><span /> Tu proyecto</p>
+            <AbanicoSection />
+            <ComoTrabajamosSection />
+            <GarantiasSection />
+          </section>
+          <FAQSection />
+        </div>
+        <CTAFinalSection />
+      </Experiencia>
     </>
   );
 }

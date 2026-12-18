@@ -19,6 +19,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: MetadataRoute.Sitemap[number]["changeFrequency"];
   }> = [
     { path: "", priority: 1.0, changeFrequency: "monthly" },
+    { path: "/simulador", priority: 0.85, changeFrequency: "monthly" },
     { path: "/demos/turnos", priority: 0.9, changeFrequency: "monthly" },
     { path: "/contacto", priority: 0.9, changeFrequency: "monthly" },
     { path: "/ia-para-pymes", priority: 0.9, changeFrequency: "monthly" },
@@ -45,7 +46,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter(({ path }) => !estaRedirigida(path))
     .map(({ path, priority, changeFrequency }) => ({
       url: `${baseUrl}${path}`,
-      lastModified: ULTIMA_REVISION_ESTATICAS,
+      lastModified: path === "/simulador" || path === "" ? new Date("2026-12-18") : ULTIMA_REVISION_ESTATICAS,
       changeFrequency,
       priority,
     }));

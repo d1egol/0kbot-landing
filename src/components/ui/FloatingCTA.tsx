@@ -11,16 +11,19 @@ export default function FloatingCTA() {
 
   useEffect(() => {
     const ctaEl = document.getElementById("contacto");
+    const simuladorEl = document.getElementById("capacidad");
+    let simuladorVisible = false;
     const footerEl = document.querySelector("footer");
     let ctaSectionVisible = false;
     let footerVisible = false;
 
     const sectionObserver =
-      ctaEl || footerEl
+      ctaEl || footerEl || simuladorEl
         ? new IntersectionObserver(
             (entries) => {
               for (const entry of entries) {
                 if (entry.target === ctaEl) ctaSectionVisible = entry.isIntersecting;
+                if (entry.target === simuladorEl) simuladorVisible = entry.isIntersecting;
                 if (entry.target === footerEl) footerVisible = entry.isIntersecting;
               }
               update();
@@ -30,10 +33,11 @@ export default function FloatingCTA() {
         : null;
 
     if (ctaEl && sectionObserver) sectionObserver.observe(ctaEl);
+    if (simuladorEl && sectionObserver) sectionObserver.observe(simuladorEl);
     if (footerEl && sectionObserver) sectionObserver.observe(footerEl);
 
     function update() {
-      setVisible(window.scrollY > 300 && !ctaSectionVisible && !footerVisible);
+      setVisible(window.scrollY > 300 && !ctaSectionVisible && !footerVisible && !simuladorVisible);
     }
 
     window.addEventListener("scroll", update, { passive: true });
