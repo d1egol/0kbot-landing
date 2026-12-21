@@ -1,3 +1,7 @@
+import { AgendaProceso, EvaluacionProceso } from "@/components/blog/EvaluacionProceso";
+import { Pedidos } from "@/components/blog/Pedidos";
+import { ReunionWhatsApp } from "@/components/blog/ReunionWhatsApp";
+import TrackedLink from "@/components/ui/TrackedLink";
 import { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
@@ -47,6 +51,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       locale: "es_CL",
       type: "article",
       publishedTime: post.date,
+      modifiedTime: post.updated ?? post.date,
       authors: [post.author],
     },
     twitter: {
@@ -79,7 +84,7 @@ export default async function BlogPostPage({ params }: PageProps) {
   let ctaHref: string | null = null;
   let ctaText: string | null = null;
 
-  if (ctaCategories.diagnostico.includes(post.category) && !hasDiagnosticoCta) {
+  if (ctaCategories.diagnostico.includes(post.category) && !hasDiagnosticoCta && !post.content.includes("<ReunionWhatsApp") && !post.content.includes("<AgendaProceso")) {
     ctaHref = "/#cta-diagnostico";
     ctaText = "Agenda tu conversación inicial de 30 minutos sin costo";
   } else if (ctaCategories.roi.includes(post.category) && !hasRoiCta) {
@@ -94,7 +99,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     description: post.excerpt,
     url: `${baseUrl}/blog/${post.slug}`,
     datePublished: `${post.date}T00:00:00-04:00`,
-    dateModified: `${post.date}T00:00:00-04:00`,
+    dateModified: post.updated ?? post.date,
     inLanguage: "es-CL",
     wordCount,
     keywords: post.tags.join(", "),
@@ -142,10 +147,10 @@ export default async function BlogPostPage({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
         />
       ))}
-      <main className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background">
         {/* Article header */}
         <header className="bg-white border-b border-border">
-          <div className="container-content pt-8 pb-12">
+          <div className="container-content pt-24 pb-12">
             {/* Breadcrumb */}
             <nav className="flex items-center gap-1.5 text-sm text-muted-foreground mb-8" aria-label="Breadcrumb">
               <Link href="/" className="hover:text-primary transition-colors">
@@ -180,7 +185,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Calendar className="w-4 h-4" />
-                  {formatDate(post.date)}
+                    {post.updated ? "Actualizado el "+formatDate(post.updated) : formatDate(post.date)}
                 </span>
                 <span className="flex items-center gap-1.5">
                   <Clock className="w-4 h-4" />
@@ -209,7 +214,7 @@ export default async function BlogPostPage({ params }: PageProps) {
                   prose-hr:border-border
                   prose-blockquote:border-primary prose-blockquote:bg-primary/5 prose-blockquote:py-1 prose-blockquote:pr-4 prose-blockquote:rounded-r-lg
                 ">
-                  <MDXRemote source={post.content} />
+                  <MDXRemote source={post.content} components={{ AgendaProceso, EvaluacionProceso, Pedidos, ReunionWhatsApp, TrackedLink }} />
                 </div>
 
                 {/* Tags */}
@@ -281,12 +286,16 @@ export default async function BlogPostPage({ params }: PageProps) {
                 <p className="text-sm text-muted-foreground leading-relaxed mb-4">
                   Mejora de procesos y automatización para pymes en Chile. Sin tecnología innecesaria. Resultados medibles.
                 </p>
-                <Link
-                  href="/#cta-diagnostico"
-                  className="block text-center bg-primary text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-accent transition-colors"
-                >
-                  30 minutos sin costo
-                </Link>
+                {post.content.includes("<AgendaProceso") ? (
+                  <AgendaProceso lateral origen={"lateral_" + post.slug} />
+                ) : (
+                  <Link
+                    href="/#cta-diagnostico"
+                    className="block text-center bg-primary text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-accent transition-colors"
+                  >
+                    30 minutos sin costo
+                  </Link>
+                )}
               </div>
 
               <div className="rounded-xl border border-border bg-white p-6">
@@ -314,7 +323,7 @@ export default async function BlogPostPage({ params }: PageProps) {
             </aside>
           </div>
         </div>
-      </main>
+      </div>
     </>
   );
 }

@@ -137,6 +137,10 @@ export default function HerramientasPage() {
       {/* Grid */}
       <section className="section-padding surface-warm">
         <div className="container-wide">
+          <a href="/taller" className="mb-6 block rounded-xl border border-border bg-card p-6 text-primary hover:border-primary/40">
+            <strong>Taller de archivos gratis →</strong>
+            <p className="mt-2 text-muted-foreground">Revisa un catálogo, compara precios, prepara preguntas de Moodle o genera y revisa PDF en tu navegador.</p>
+          </a>
           <div className="grid md:grid-cols-2 gap-6">
             {tools.map((t, i) => (
               <MotionSection key={t.slug} delay={i * 0.08}>

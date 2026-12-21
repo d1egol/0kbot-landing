@@ -1,0 +1,31 @@
+---
+title: "Una skill para revisar pedidos sin volver a escribir el prompt"
+excerpt: "Descarga una instrucción reutilizable, ponla a prueba con un pedido duplicado y aprende dónde conviene mantener una aprobación humana."
+date: "2026-12-18"
+author: "Equipo 0kbot"
+category: "IA para Pymes"
+tags: ["skills","logística","IA","automatización"]
+featured: false
+coverImage: "/red/operacion.webp"
+---
+
+En ventas, “listo” suele significar que el pedido tiene todos los datos. En bodega puede significar que ya se puede despachar. Si un asistente recibe ambas instrucciones, la ambigüedad viaja con el pedido.
+
+Una **skill** es una carpeta de instrucciones que un agente compatible puede usar para una tarea. El archivo SKILL.md describe cuándo usarla y cómo trabajar. Puede incluir ejemplos y recursos. Puedes leer la [especificación de Agent Skills](https://agentskills.io/specification) antes de elegir una herramienta.
+
+## Una práctica de diez minutos
+
+1. Abre [la skill de revisión de pedidos](/taller/revisar-pedidos/SKILL.md) y lee sus tres reglas. Trabaja con una copia en una carpeta llamada revisar-pedidos.
+2. Descarga [los cinco pedidos de práctica](/taller/pedidos.csv). Pide a tu asistente que aplique las reglas a las filas en orden. Si tu herramienta no carga skills, pega el texto como instrucción y compara el resultado.
+3. Busca el segundo A-41. ¿Aparece en la respuesta? ¿Se detuvo por duplicado? Si desapareció, el agente confundió revisar con limpiar la planilla.
+4. Cambia solo el folio de esa fila por A-45 y repite la prueba desde cero. Ahora debería preparar un borrador, porque los demás datos están completos.
+
+## Cómo usar el resultado en una capacitación
+
+Pídele a ventas que escriba una excepción y a bodega que prediga el resultado antes de ejecutar la prueba. Si discrepan sobre qué hacer, anoten la decisión y quién tiene autoridad para cambiarla. Acaban de identificar una regla que conviene aclarar en el [levantamiento de procesos](/servicios/levantamiento-de-procesos).
+
+## Qué queda fuera de la skill
+
+Una instrucción puede pedir que se respete una aprobación. El permiso efectivo de despacho lo controla la aplicación. Esa separación es parte del entorno de ejecución del agente, también llamado *harness*. Una forma de comprobarla es usar una cuenta de prueba que solo pueda crear borradores y revisar el registro de acciones.
+
+Guarda la pauta junto con la versión de cada cambio. Vuelve a [probar los cinco casos](/blog/probar-modelos-ia-pedidos) cuando cambie la instrucción o el modelo.

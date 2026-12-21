@@ -23,7 +23,6 @@ const PAGINAS = [
   ["/como-trabajamos", "/#como-trabajamos"],
   ["/soluciones", "/#soluciones"],
   ["/transformacion-digital-pymes", "/#servicios"],
-  ["/industria/retail", "/#rubros"],
   ["/industria/servicios-profesionales", "/#servicios"],
   ["/comparar/0kbot-vs-consultoras-tradicionales", "/#como-trabajamos"],
   ["/comparar/software-erp-vs-mejora-de-procesos", "/blog/erp-vs-mejora-procesos-cual-primero"],

@@ -1,3 +1,4 @@
+import { GuiaSector } from "@/components/home/Guia";
 import type { Metadata } from "next";
 import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
@@ -14,9 +15,9 @@ import {
 import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Consultoría de procesos para logística en Chile",
+  title: "Control de inventario y logística en Chile",
   description:
-    "Rutas, track & trace, POD digital y liquidación a proveedores para pymes logísticas en Chile. Visibilidad operacional con método Lean.",
+    "Calcula qué stock puedes ofrecer en bodega. Explora el control de inventario, la trazabilidad por lote y la planificación de rutas con ejemplos en Chile.",
   keywords: [
     "consultoría logística Chile",
     "automatización last mile pyme",
@@ -29,9 +30,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://0kbot.com/industria/logistica" },
   openGraph: {
     images: OG_DEFAULT_IMAGES,
-    title: "Consultoría de procesos para logística en Chile | 0kbot",
+    title: "Control de inventario y logística en Chile | 0kbot",
     description:
-      "Rutas, track & trace, POD digital y liquidación bajo control para pymes logísticas chilenas.",
+      "Prueba el control de inventario en bodega y simula despachos en frío.",
     url: "https://0kbot.com/industria/logistica",
     siteName: "0kbot",
     locale: "es_CL",
@@ -39,9 +40,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Consultoría de procesos para logística en Chile | 0kbot",
+    title: "Control de inventario y logística en Chile | 0kbot",
     description:
-      "Rutas, track & trace, POD digital y liquidación. Método Lean.",
+      "Prueba el control de inventario en bodega y simula despachos en frío.",
   },
 };
 
@@ -89,15 +90,15 @@ const herramientas = [
 const ejemplos = [
   {
     title: "Distribuidora de 30 personas",
-    desc: "En un proyecto típico, el operador armaba rutas a mano de 6 a 8 am y el cliente llamaba por estado de entrega todo el día. Conectamos ruteador, POD digital por app y notificaciones automáticas. Pasamos de responder llamadas a responder excepciones.",
+    desc: "Una distribuidora podría conectar la planificación de rutas con los comprobantes de entrega. Atención al cliente vería qué pedidos siguen en camino y cuáles necesitan revisión.",
   },
   {
     title: "Last-mile pyme",
-    desc: "Subcontrataban conductores y la liquidación semanal tomaba 2 días. Estructuramos registro de viajes, evidencia fotográfica y cálculo automático de liquidación por conductor con descuentos por incidencia.",
+    desc: "Un equipo de última milla podría reunir los viajes, sus respaldos y las incidencias por conductor. La propuesta de liquidación quedaría disponible para revisión antes de pagar.",
   },
   {
     title: "Operador logístico mediano",
-    desc: "Múltiples clientes corporativos con SLAs distintos. Centralizamos órdenes, dejamos portal simple de consulta para clientes y tablero de cumplimiento por cuenta con alertas de SLA en riesgo.",
+    desc: "Para clientes con compromisos de entrega distintos, se podría reunir el estado de cada pedido y destacar las entregas próximas a vencer.",
   },
 ];
 
@@ -141,42 +142,18 @@ export default function LogisticaPage() {
         />
       ))}
 
-      {/* Hero */}
-      <section className="hero-gradient text-primary-foreground py-20 md:py-28">
-        <div className="container-wide">
-          <span className="text-sm font-medium text-primary-foreground/60 uppercase tracking-wider">
-            Industria · Logística
-          </span>
-          <h1 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold mt-3 mb-4 max-w-3xl">
-            Consultoría de procesos para pymes logísticas en Chile
-          </h1>
-          <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
-            Distribuidoras, last-mile y operadores logísticos pyme. Rutas, track & trace,
-            POD digital y liquidación a proveedores bajo control.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white rounded-lg font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
-            >
-              30 minutos sin costo <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <GuiaSector slug="logistica" />
 
       {/* Dolores */}
       <section className="section-padding bg-background">
         <div className="container-wide">
           <MotionSection>
             <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4">
-              Dolores típicos de la logística pyme
+              Procesos logísticos que podemos revisar
             </h2>
             <p className="text-muted-foreground font-body mb-10 max-w-2xl">
-              En logística pyme chilena, el problema suele ser visibilidad: nadie sabe
-              con certeza dónde está cada carga ni por qué algunas rutas sangran plata.
+              Desde el ingreso de una carga hasta la entrega, cada equipo necesita datos distintos.
+              Estos ejemplos ayudan a elegir qué conviene medir primero.
             </p>
           </MotionSection>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -240,9 +217,7 @@ export default function LogisticaPage() {
               Ejemplos de proyectos en logística
             </h2>
             <p className="text-muted-foreground font-body mb-10 max-w-2xl">
-              0kbot está en fase de lanzamiento, por lo que estos son escenarios
-              hipotéticos basados en dolores que hemos visto, no testimonios con nombres
-              reales.
+              Estos escenarios son hipotéticos. Podemos revisar con tu equipo cuál tendría sentido probar y cómo medir su aporte.
             </p>
           </MotionSection>
           <div className="grid md:grid-cols-3 gap-6">
@@ -270,8 +245,7 @@ export default function LogisticaPage() {
               Herramientas frecuentes
             </h2>
             <p className="text-muted-foreground font-body mb-8">
-              Para pymes logísticas no hace falta un TMS corporativo. Con el stack
-              correcto se cubre 80% del dolor.
+              Primero revisamos qué registros y sistemas tienes. A partir de eso evaluamos qué integrar y qué conviene mantener.
             </p>
             <div className="space-y-4">
               {herramientas.map((h) => (

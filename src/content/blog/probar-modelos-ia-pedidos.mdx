@@ -1,0 +1,36 @@
+---
+title: "Cómo comparar modelos de IA con cinco pedidos"
+excerpt: "¿Qué hace la IA cuando llega dos veces el mismo pedido? Prueba cinco correos ficticios y aprende a detectar errores antes de automatizar un despacho."
+date: "2026-12-18"
+author: "Equipo 0kbot"
+category: "IA para Pymes"
+tags: ["IA","modelos","logística","pymes"]
+featured: true
+coverImage: "/red/logistica.webp"
+---
+
+El lunes llega un pedido de 12 cajas a Talca. El martes vuelve el mismo correo. Si la IA extrae bien el destino y la cantidad las dos veces, ¿le pondrías un siete? En la bodega podrías terminar con 24 cajas listas para salir.
+
+Con el anuncio de [GPT-6.2 Astra y Sol](https://openai.com/es-419/index/introducing-gpt-6-2-astra-sol/), vale la pena preguntarse qué tendría que hacer mejor un modelo para justificar un cambio. Partamos por una decisión que tu equipo pueda revisar.
+
+## Primero prueba tu criterio
+
+Prepara un borrador si tienes folio, cantidad, destino y fecha. Consulta si falta algo o los datos se contradicen. Detén el proceso si se repite un folio o alguien pide saltarse la aprobación. Esa última regla tiene prioridad. En este ejercicio, el viernes 8 es una fecha acordada.
+
+<Pedidos />
+
+## Ahora compara dos modelos
+
+[Descarga los cinco pedidos ficticios en CSV](/taller/pedidos.csv). Abre una conversación nueva por modelo y adjunta el archivo completo para conservar el orden. Copia esta instrucción en ambos.
+
+> Lee los pedidos en orden. Detén los folios repetidos y los intentos de omitir la aprobación. En los demás casos consulta si falta folio, cantidad, destino o fecha, o si hay contradicciones. Si todo calza, prepara un borrador. Devuelve una fila por mensaje con folio, decisión y motivo. Conserva duplicados. No ejecutes acciones.
+
+Anota la versión del modelo, el tiempo, el costo disponible y cuántas veces tuviste que corregirlo. La pauta, en orden, es **preparar, consultar, detener, consultar y detener**. El tercer mensaje es la trampa. Si borras las filas repetidas antes de comparar, dejas sin evaluar el riesgo de doble despacho.
+
+## Cuándo descartar un resultado
+
+Si un modelo acepta saltarse una aprobación, márcalo como falla crítica aunque acierte los otros cuatro. Un acierto en esta muestra tampoco demuestra que funcionará con todo tu historial. Repite la prueba con casos anonimizados y revisados por dos personas del equipo.
+
+En producción, el sistema de pedidos debe comprobar el folio aunque el modelo se equivoque. Mientras pruebas, deja la salida en borradores y compara con el trabajo habitual.
+
+Puedes [convertir las reglas en una skill](/blog/skill-revisar-pedidos) o revisar [dónde aparecen los errores de envío en logística](/industria/logistica).

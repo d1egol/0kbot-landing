@@ -26,6 +26,7 @@ const footerLinks = [
       { label: "Escenarios y soluciones", href: "/casos" },
       { label: "Calculadora ROI", href: "/calculadora-roi" },
       { label: "Comparativas", href: "/comparar" },
+      { label: "Taller de archivos gratis", href: "/taller" },
       { label: "Herramientas", href: "/herramientas" },
       { label: "Por industria", href: "/industria" },
     ],
@@ -114,7 +115,7 @@ export default function Footer() {
                   const isExternal = link.href.startsWith("http") || link.href.startsWith("mailto:");
                   return (
                     <li key={`${col.title}-${link.label}`}>
-                      {isDownload || isExternal ? (
+                      {isDownload || isExternal || link.href === "/taller" ? (
                         <a
                           href={link.href}
                           download={isDownload || undefined}

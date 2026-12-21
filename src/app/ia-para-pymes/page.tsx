@@ -135,6 +135,12 @@ export default function IaParaPymesPage() {
               30 minutos sin costo <ArrowRight size={16} />
             </Link>
             <Link
+              href="/servicios/ia-por-rubro"
+              className="inline-flex items-center gap-2 px-6 py-3 rounded-lg text-white font-semibold bg-white/10 hover:bg-white/20"
+            >
+              Ver ejemplos por rubro <ArrowRight size={16} />
+            </Link>
+            <Link
               href="/blog/ia-para-pymes-chile"
               className="inline-flex items-center gap-2 px-6 py-3 bg-white/10 text-white rounded-lg font-semibold font-body text-sm hover:bg-white/20 transition-colors"
             >
@@ -250,6 +256,7 @@ export default function IaParaPymesPage() {
           </h2>
           <div className="space-y-3">
             {[
+              { href: "/blog/probar-modelos-ia-pedidos", label: "Cómo probar dos modelos de IA con los mismos cinco pedidos" },
               { href: "/blog/ia-para-pymes-chile", label: "IA para pymes en 2026: lo que necesitas saber antes de empezar" },
               { href: "/blog/herramientas-ia-chile", label: "Herramientas para ordenar y automatizar procesos en Chile" },
               { href: "/blog/3-herramientas-gratuitas-pyme", label: "3 herramientas gratuitas para empezar a ordenar tu operación" },

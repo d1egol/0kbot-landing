@@ -5,6 +5,7 @@ import { ArrowUpRight, Box, ScanLine, Workflow, Zap } from "lucide-react";
 import Image from "next/image";
 import TrackedLink from "@/components/ui/TrackedLink";
 import OpenModalButton from "@/components/ui/OpenModalButton";
+import { rutaCaso, rutaCatalogo } from "@/lib/rutas-oportunidad";
 import { enfoques, rubros, type Rubro } from "./rubros";
 
 const iconos = { proceso: Workflow, gemelo: Box, video: ScanLine, automatizacion: Zap };
@@ -26,6 +27,15 @@ export default function RubrosSection() {
         </div>
         <SolucionesPorProblema key={actual.slug} actual={actual} />
         <div className="contacto-rubro">
+          <TrackedLink href={"/evaluacion#" + actual.slug} ctaName="Evaluar madurez" location="rubros_evaluacion">
+            Encontrar oportunidades para mi equipo →
+          </TrackedLink>
+          <TrackedLink href={rutaCatalogo} ctaName="Explorar servicios por rubro" location="rubros_catalogo">
+            Ver los 12 rubros y sus servicios →
+          </TrackedLink>
+          <TrackedLink href={actual.ruta} ctaName={actual.nombre} location="detalle_rubro">
+            Ver guía de {actual.nombre.toLowerCase()} →
+          </TrackedLink>
           <OpenModalButton location="rubros" className="enlace-cita">
             Conversar sobre mi rubro ↗
           </OpenModalButton>
@@ -64,6 +74,10 @@ function SolucionesPorProblema({ actual }: { actual: Rubro }) {
           <span>{actual.nombre}</span>{caso.problema}
         </h3>
       </div>
+      <TrackedLink className="ficha-ia" href={rutaCaso(actual.slug, caso.tema)}
+        ctaName={caso.tema} location="rubros_caso_ia">
+        <span>Explora este caso con IA y automatización</span><ArrowUpRight size={20} aria-hidden />
+      </TrackedLink>
       <dl id="soluciones-rubro" aria-label="Soluciones para el problema seleccionado">
         {enfoques.map(([clave, titulo]) => {
           const Icono = iconos[clave];

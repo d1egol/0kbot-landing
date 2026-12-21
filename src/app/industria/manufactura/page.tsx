@@ -89,15 +89,15 @@ const herramientas = [
 const ejemplos = [
   {
     title: "Planta de alimentos, 40 personas",
-    desc: "En un proyecto típico, las OT eran papel firmado y la trazabilidad tardaba días. Digitalizamos la OT con formulario QR por línea, dejamos trazabilidad por lote en base de datos y un tablero diario de kilos producidos, mermas y rendimientos.",
+    desc: "En una planta de alimentos, una orden de trabajo digital por línea permitiría relacionar kilos producidos, mermas y rendimiento con cada lote.",
   },
   {
     title: "Metalmecánica de 25 personas",
-    desc: "Planificación en planilla que se rehacía todos los lunes. Estandarizamos la captura de horas por OT, enganchamos la carga de trabajo real con el comercial y dejamos una vista de capacidad disponible a 2 semanas.",
+    desc: "Un taller podría comparar las horas de trabajo previstas con las registradas por máquina. Ventas tendría una referencia de capacidad antes de ofrecer una fecha.",
   },
   {
     title: "Imprenta pyme con varias líneas",
-    desc: "Tiempos de setup subestimados, clientes con plazos justos. Medimos tiempos reales por tipo de trabajo, ajustamos estándares y dejamos alertas automáticas cuando una OT se atrasa más de un 15%.",
+    desc: "Una imprenta podría registrar los tiempos de preparación por tipo de trabajo y avisar al equipo cuando una orden esté en riesgo de atraso.",
   },
 ];
 
@@ -242,9 +242,7 @@ export default function ManufacturaPage() {
               Ejemplos de proyectos en manufactura
             </h2>
             <p className="text-muted-foreground font-body mb-10 max-w-2xl">
-              0kbot está en fase de lanzamiento, por lo que estos son escenarios
-              hipotéticos basados en dolores que hemos visto, no testimonios con nombres
-              reales.
+              Estos escenarios son hipotéticos. Podemos revisar con tu equipo cuál tendría sentido probar y cómo medir su aporte.
             </p>
           </MotionSection>
           <div className="grid md:grid-cols-3 gap-6">

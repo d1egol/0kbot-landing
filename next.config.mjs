@@ -44,6 +44,12 @@ const nextConfig = {
   turbopack: {
     root: __dirname,
   },
+  async rewrites() {
+    return [
+      { source: "/taller", destination: "/archivos-taller/inicio.html" },
+      { source: "/taller/:tipo(repuestos|moodle|precios|editorial|libros)", destination: "/archivos-taller/:tipo.html" },
+    ];
+  },
   async headers() {
     return [
       {

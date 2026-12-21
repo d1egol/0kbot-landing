@@ -11,9 +11,9 @@ import CTAFinalSection from "@/components/home/CTAFinalSection";
 import { FAQ_HOME } from "@/lib/faq-home";
 import { serviciosJsonLd } from "@/lib/servicios-jsonld";
 
-const TITULO = "0kbot — Ingeniería de sistemas e IA para empresas en Chile";
+const TITULO = "0kbot | Automatización de procesos e IA para pymes en Chile";
 const DESCRIPCION =
-  "Ordenamos la información de tu empresa, automatizamos lo que hoy se hace a mano y te ayudamos a decidir mejor. Soluciones a medida para cada rubro, con precio cerrado.";
+  "Ingeniería de sistemas, automatización e inteligencia artificial para pymes y empresas en Chile. Conectamos datos, reducimos tareas manuales y optimizamos turnos.";
 
 export const metadata: Metadata = {
   title: { absolute: TITULO },

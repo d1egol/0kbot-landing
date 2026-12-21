@@ -1,3 +1,4 @@
+import { rubros } from "@/components/home/rubros";
 import type { Metadata } from "next";
 import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
@@ -57,14 +58,7 @@ const procesos = [
   },
 ];
 
-const industrias = [
-  { name: "Distribuidoras y logística", href: "/casos" },
-  { name: "Empresas de servicios técnicos", href: "/casos" },
-  { name: "Clínicas y centros de salud", href: "/casos" },
-  { name: "Empresas constructoras", href: "/casos" },
-  { name: "Bodegas e inventario", href: "/casos" },
-  { name: "Empresas de facilities", href: "/casos" },
-];
+const industrias = rubros.map(({ nombre, ruta }) => ({ name: nombre, href: ruta }));
 
 const faqItems = [
   {
@@ -235,6 +229,17 @@ export default function AutomatizacionProcesosChilePage() {
               Ver metodología completa <ArrowRight size={16} />
             </Link>
           </MotionSection>
+        </div>
+      </section>
+
+      <section className="section-padding bg-[#f1f5fd]">
+        <div className="container-narrow">
+          <h2 className="font-heading text-2xl md:text-3xl font-bold text-foreground mb-4">¿Qué puede responder WhatsApp por tu empresa?</h2>
+          <p>Prueba qué pasa cuando un cliente pide 12 cajas y la bodega solo tiene ocho disponibles.</p>
+          <div className="mt-5 flex flex-wrap gap-x-8 gap-y-4 font-semibold text-primary">
+            <Link href="/demos/whatsapp">Simular un pedido →</Link>
+            <Link href="/blog/automatizacion-whatsapp-pymes">Elegir un sistema de respuesta automática →</Link>
+          </div>
         </div>
       </section>
 

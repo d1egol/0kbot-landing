@@ -24,12 +24,12 @@ export default function HeroSection() {
         <div className="mensaje">
           <p className="leyenda"><span /> Ingeniería de sistemas e IA</p>
           <h1 id="titular">Tus datos,<br /><em>en acción.</em></h1>
-          <p className="bajada">Conectamos tus correos, planillas y sistemas para automatizar tareas y que cada solicitud llegue a la persona indicada.</p>
+          <p className="bajada">Automatizamos procesos con IA para pymes y empresas en Chile. Un pedido por correo puede quedar en tu sistema, listo para revisar.</p>
           <div className="acciones">
             <OpenModalButton location="hero" className="cita">Agendar reunión <ArrowUpRight aria-hidden size={20} /></OpenModalButton>
             <a href="/simulador">Ir al simulador <ArrowUpRight aria-hidden size={19} /></a>
           </div>
-          <p className="nota">30 minutos sin costo · Sin cambiar tus sistemas</p>
+          <p className="nota">30 minutos sin costo · Revisemos un caso tuyo</p>
         </div>
         <div className="organismo">
           <picture>

@@ -1,0 +1,67 @@
+---
+title: "¿Qué pallets revisar tras una alerta en la cadena de frío?"
+seo_title: "Trazabilidad de la cadena de frío por pallet"
+excerpt: "Una carga cambió de cámara durante una alerta de temperatura. Prueba cómo cruzar el control de inventario por lote con las lecturas de los sensores."
+date: "2026-12-19"
+author: "Equipo 0kbot"
+category: "Mejora de Procesos"
+tags: ["cadena de frío", "trazabilidad", "control de inventario", "logística"]
+featured: true
+coverImage: "/red/agro.webp"
+---
+
+Son las 08:40. Al abrir el inventario de la cámara 1 aparecen los pallets B y C. El sensor de esa cámara estuvo fuera de rango entre las 08:10 y las 08:30. ¿Mandarías a revisar ambos?
+
+Hay un detalle. Mientras el equipo atendía la operación, un pallet salió de la cámara y otro entró. **La lista de las 08:40 responde qué hay ahora. Para revisar la alerta hay que saber qué había durante esos veinte minutos.**
+
+[Reproduce los movimientos en el simulador de cadena de frío →](/demos/cadena-de-frio)
+
+## El pallet que ya no estaba
+
+En este ejemplo ficticio, dos cámaras comparten cuatro pallets. Al cruzar los movimientos de bodega con la hora de la alerta, la historia cambia.
+
+- **A** pasó de la cámara 1 a la 2 a las 08:15. Coincidió con la alerta durante cinco minutos.
+- **B** estuvo en la cámara 1 los veinte minutos.
+- **C** entró a las 08:35, cinco minutos después de que terminó la alerta.
+- **D** permaneció en la cámara 2.
+
+La primera revisión corresponde a **A y B**. Si el equipo se hubiera guiado solo por la ubicación actual, habría dejado fuera a A e incluido a C.
+
+Prueba cambiar la alerta a las 08:15–08:35. A sale justo al inicio y C entra al final. Con los horarios exactos del ejemplo, solo B coincide. En una operación real conviene comprobar si las horas registradas corresponden al traslado físico o al momento en que alguien lo digitó.
+
+## Cómo cruzar temperatura e inventario
+
+Para probarlo en una bodega puedes partir con tres registros que compartan identificadores y horarios.
+
+1. **Lecturas y alertas.** Identifica el sensor, la cámara a la que pertenece, la hora de inicio y la de recuperación. Conserva las lecturas originales.
+2. **Movimientos del inventario.** Reúne el pallet, sus lotes, la ubicación de origen y destino y la hora de cada traslado. Si se dividió la carga, conserva la relación entre los identificadores.
+3. **Revisión de Calidad.** Registra qué partidas quedaron en evaluación, qué antecedentes se revisaron y quién autorizó la decisión.
+
+Para cada estadía en la cámara, toma la hora más tardía entre el ingreso y el inicio de la alerta. Luego toma la más temprana entre la salida y el fin de la alerta. Si la segunda es posterior a la primera, ese tiempo es la coincidencia. Si el pallet entró dos veces, revisa ambas estadías.
+
+Antes de sacar conclusiones, comprueba que los relojes del sensor y del sistema de bodega estén sincronizados. Si falta una salida o hay lecturas incompletas, deja la partida pendiente de verificación.
+
+**Una lectura del aire de la cámara no equivale a la temperatura de la fruta.** La coincidencia permite orientar la revisión. Calidad determina qué antecedentes adicionales necesita y si corresponde liberar la carga. El simulador no calcula daño ni descuenta vida útil por una desviación.
+
+## Cuando doce horas de espera cambian el despacho
+
+Volvamos a la primera alerta. A y B siguen en revisión. Supongamos que C y D están liberados, contienen el mismo producto y cumplen el resto de los requisitos del pedido. El cliente pide al menos 48 horas de vida útil al recibir. Las cifras son ficticias.
+
+A C le quedan 80 horas al salir y a D, 110. Si el viaje completo toma 24 horas, llegarían con 56 y 86 horas respectivamente. Ambos cumplen. Con el criterio FEFO, que prioriza lo que vence primero, sale **C**.
+
+Ahora agrega doce horas de espera en destino. Con 36 horas de traslado y espera, C llegaría con 44 horas y D con 74. **La prioridad cambia a D**, aunque C venza antes. Si el tiempo sube a 64 horas, ninguno alcanza el mínimo.
+
+En la etapa de despacho del [simulador](/demos/cadena-de-frio), cambia el viaje de 24 a 36 horas. También puedes ajustar el mínimo que exige el cliente para ver cuánto margen queda.
+
+## Una primera prueba con tu equipo
+
+Elige una alerta que ya haya revisado Calidad. Pide a una persona que reconstruya el caso con los registros de ese turno y compara el resultado con la revisión original. ¿Cuánto tardó? ¿Encontró los mismos pallets? ¿Qué dato faltó para explicar las diferencias?
+
+En 0kbot podemos hacer esa prueba con una muestra anonimizada de la operación. Si el equipo ya resuelve el caso en minutos y sin diferencias, conviene revisar otra decisión antes de invertir en una integración.
+
+Conoce cómo trabajamos en [agroindustria y packing](/industria/agroindustria) y [logística](/industria/logistica).
+
+## Referencias para profundizar
+
+- [GS1, guía de implementación de EPCIS y CBV](https://ref.gs1.org/guidelines/epcis-cbv/), para estructurar eventos de trazabilidad.
+- [Microsoft Learn, planificación de productos con vida útil limitada](https://learn.microsoft.com/es-es/dynamics365/supply-chain/master-planning/planning-optimization/shelf-life), para revisar el criterio FEFO y los requisitos de vida útil al recibir.

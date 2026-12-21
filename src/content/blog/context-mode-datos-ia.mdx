@@ -1,0 +1,32 @@
+---
+title: "Context Mode y el costo de leer una planilla completa"
+excerpt: "Repositorio de la semana. Un ejercicio sencillo para decidir cuándo conviene filtrar datos antes de enviarlos a un agente y cuándo perderías información."
+date: "2026-12-18"
+author: "Equipo 0kbot"
+category: "IA para Pymes"
+tags: ["IA","GitHub","datos","pymes"]
+featured: false
+coverImage: "/red/enfoque.webp"
+---
+
+En la lista [semanal de GitHub](https://github.com/trending?since=weekly) del 18 de diciembre encontramos [Context Mode](https://github.com/mksglu/context-mode). Lo elegimos por una idea práctica para equipos que trabajan con archivos grandes. Si solo necesitas investigar pedidos repetidos, ¿para qué llevar todas las columnas de la planilla a la conversación?
+
+## Qué hace el repositorio
+
+Esta herramienta para agentes de programación permite procesar resultados de herramientas y buscar fragmentos en un índice local. El agente puede recibir una selección en lugar de incorporar toda la salida a su contexto. El proyecto explica [cómo funciona el filtrado](https://github.com/mksglu/context-mode/blob/main/docs/how-it-works.md). El siguiente ejercicio reproduce el principio con una planilla, sin instalar el complemento.
+
+## Haz la prueba con cinco filas
+
+Abre [el archivo de ejemplo](/taller/pedidos.csv) en una hoja de cálculo. Conserva el orden original. Crea una tabla dinámica con folio en las filas y recuento de folio en los valores.
+
+Filtra los recuentos mayores que uno. Verás A-41 con dos apariciones. Para explicar la coincidencia a una persona basta mostrar las dos filas originales y su posición. Mantén la referencia a ambas para poder comprobar si se trata de una corrección.
+
+Ahora cambia la pregunta. ¿Alguien pidió saltarse una aprobación? Si conservaste solo los duplicados, el mensaje A-44 se perdió. El ahorro de contexto tuvo un costo.
+
+## Qué revisar antes de adoptarlo
+
+Mide por separado el volumen de datos que recibió el agente, el tiempo que tardó el proceso completo y los casos que omitió. Antes de trabajar con información interna revisa qué conserva el índice, dónde queda y quién puede consultarlo.
+
+Cuando la pregunta depende de una política escrita, puedes usar recuperación aumentada con generación, conocida como **RAG**. El sistema busca los fragmentos pertinentes y los entrega al modelo junto con la pregunta. Exige que cite la versión del documento y que avise si no tiene respaldo. Para contar duplicados, la tabla dinámica ya resuelve el cálculo.
+
+Sigue con [la prueba de cinco pedidos](/blog/probar-modelos-ia-pedidos) y compara lo que se pierde al filtrar demasiado pronto.

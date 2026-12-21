@@ -1,3 +1,4 @@
+import { GuiaSector } from "@/components/home/Guia";
 import type { Metadata } from "next";
 import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
@@ -89,15 +90,15 @@ const herramientas = [
 const ejemplos = [
   {
     title: "Clínica dental pyme, 10 personas",
-    desc: "En un proyecto típico, la recepción perdía más de 2 horas diarias enviando recordatorios. Estructuramos datos de paciente en Airtable, dejamos recordatorios automáticos por WhatsApp a 48h y 24h, y un tablero de ocupación de box por especialista.",
+    desc: "Una clínica dental podría revisar la ocupación de los boxes y ofrecer recordatorios a pacientes que los hayan solicitado. El equipo mediría cuántos cupos logra reasignar.",
   },
   {
     title: "Centro kinesiológico",
-    desc: "Alta tasa de no-show y bonos no cobrados. Conectamos la agenda con recordatorios automáticos, dejamos cola de bonos pendientes con alertas y proceso mensual estándar de cierre de convenios.",
+    desc: "Un centro de kinesiología podría coordinar cambios de hora y revisar bonos pendientes de cobro antes del cierre mensual de convenios.",
   },
   {
     title: "Laboratorio dermatológico pyme",
-    desc: "Resultados entregados por correo a mano. Digitalizamos flujo de toma de muestra, entrega al paciente y registro de cobro por convenio. Cierre mensual con isapres pasó de semanas a días.",
+    desc: "Un laboratorio podría separar las etapas de recepción de una muestra, entrega de resultados por un canal autorizado y conciliación de cobros. El equipo mediría el tiempo de cada etapa.",
   },
 ];
 
@@ -141,32 +142,7 @@ export default function SaludPage() {
         />
       ))}
 
-      {/* Hero */}
-      <section className="hero-gradient text-primary-foreground py-20 md:py-28">
-        <div className="container-wide">
-          <span className="text-sm font-medium text-primary-foreground/60 uppercase tracking-wider">
-            Industria · Salud (operación)
-          </span>
-          <h1 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold mt-3 mb-4 max-w-3xl">
-            Mejora de procesos para centros de salud pyme en Chile
-          </h1>
-          <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
-            Agendas, recordatorios, registros y facturación a isapres bajo control. Foco
-            en operación de clínicas, centros y laboratorios pyme — no en software
-            clínico regulado.
-          </p>
-          <div className="mt-8 flex flex-wrap gap-4">
-            <Link
-              href={CALENDLY_URL}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-6 py-3 bg-accent text-white rounded-lg font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
-            >
-              30 minutos sin costo <ArrowRight size={16} />
-            </Link>
-          </div>
-        </div>
-      </section>
+      <GuiaSector slug="servicios" />
 
       {/* Aviso alcance */}
       <section className="section-padding bg-background">
@@ -194,8 +170,7 @@ export default function SaludPage() {
               Dolores típicos en salud pyme
             </h2>
             <p className="text-muted-foreground font-body mb-10 max-w-2xl">
-              Lo que vemos en centros de 10 a 100 personas en Chile: el box funciona,
-              pero la operación alrededor del box sangra horas.
+              La agenda, los pagos y la disponibilidad de boxes son tres puntos de partida para revisar la operación de un centro de salud.
             </p>
           </MotionSection>
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -259,9 +234,7 @@ export default function SaludPage() {
               Ejemplos de proyectos en salud
             </h2>
             <p className="text-muted-foreground font-body mb-10 max-w-2xl">
-              0kbot está en fase de lanzamiento, por lo que estos son escenarios
-              hipotéticos basados en dolores que hemos visto, no testimonios con nombres
-              reales.
+              Estos escenarios son hipotéticos. Podemos revisar con tu equipo cuál tendría sentido probar y cómo medir su aporte.
             </p>
           </MotionSection>
           <div className="grid md:grid-cols-3 gap-6">

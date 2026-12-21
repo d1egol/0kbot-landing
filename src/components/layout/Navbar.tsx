@@ -74,8 +74,14 @@ export default function Navbar() {
     });
   };
 
-  if (pathname === "/" || pathname === "/simulador") {
-    const enlaces = pathname === "/" ? inicio : simulador;
+  const catalogo = pathname === "/servicios/ia-por-rubro" || pathname === "/evaluacion";
+  if (pathname === "/" || pathname === "/simulador" || catalogo) {
+    const enlaces = catalogo ? [
+      { label: "Inicio", href: "/#inicio" },
+      { label: "Cómo funciona", href: "/#enfoque" },
+      { label: "Simulador", href: "/simulador" },
+      { label: "Servicios", href: "/#servicios" },
+    ] : pathname === "/" ? inicio : simulador;
     return (
       <nav className="navegacion" aria-label="Principal" data-scroll={scrolled}
         onKeyDown={e => {

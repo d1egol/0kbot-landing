@@ -241,6 +241,9 @@
   display:block;margin-bottom:12px;color:#c3deff;font:600 12px/1.35 ui-monospace,monospace;
   letter-spacing:.045em;text-transform:uppercase;
 }
+#sector .ficha-ia {display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:48px;margin:11px 0 0;padding:12px 16px;background:var(--hielo);border-radius:13px;color:#123bd6;font-size:16px;line-height:1.3;letter-spacing:-.025em;font-weight:580}
+#sector .ficha-ia svg {flex:none}
+#sector .ficha-ia:hover {text-decoration:underline;text-underline-offset:4px}
 #sector dl>div {display:grid;grid-template-columns:31% 1fr;gap:4%;padding:16px 0;border-bottom:1px solid #ccd5e9}
 #sector dt {display:flex;align-items:flex-start;gap:9px;color:#123bd6;font-size:16px;line-height:1.35;font-weight:600;letter-spacing:-.025em}
 #sector dt svg {flex:none;width:19px;height:19px;margin-top:1px;stroke-width:1.7}

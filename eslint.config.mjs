@@ -8,7 +8,7 @@ const __dirname = path.dirname(__filename);
 
 export default defineConfig([
   // Copias generadas de HiGHS (scripts/copy-highs-wasm.mjs); no son código del repo.
-  { ignores: ["public/demos/**"] },
+  { ignores: ["public/demos/**", "public/archivos-taller/**"] },
   {
     extends: [...nextCoreWebVitals],
   },
