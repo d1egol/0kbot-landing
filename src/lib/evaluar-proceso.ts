@@ -2,7 +2,7 @@ export const procesos = [
   { nombre: "Un proceso de mi empresa", ejemplo: "Elige una tarea repetida y piensa en la última vez que alguien la terminó.",
     medida: "Minutos de trabajo y correcciones por caso", recurso: "/servicios/levantamiento-de-procesos", enlace: "Cómo levantar un proceso" },
   { nombre: "Pedidos e inventario", ejemplo: "Piensa en el recorrido desde que entra un pedido hasta que confirmas el stock disponible.",
-    medida: "Pedidos corregidos por falta de stock y minutos por confirmación", recurso: "/industria/logistica#inventario", enlace: "Probar el cálculo de inventario" },
+    medida: "Pedidos corregidos por falta de stock y minutos por confirmación", recurso: "/casos/bodegas-inventario", enlace: "Probar el cálculo de inventario" },
   { nombre: "Turnos y dotación", ejemplo: "Piensa en cómo armas el turno semanal y qué haces cuando hay una ausencia.",
     medida: "Horas de planificación y turnos que quedan sin cubrir", recurso: "/demos/turnos", enlace: "Probar la planificación de turnos" },
   { nombre: "Cadena de frío", ejemplo: "Sigue un lote desde que entra a la cámara hasta que se autoriza su despacho.",

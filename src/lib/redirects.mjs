@@ -11,7 +11,6 @@
 
 /** Retiradas antes de este PR (sin información personal / casos sin respaldo). */
 const HEREDADAS = [
-  ["/nosotros", "/#como-trabajamos"],
   ["/blog/caso-real-distribuidora-ahorro-5-8-millones", "/blog"],
   ["/blog/casos-exito-automatizacion", "/blog"],
   ["/blog/ia-para-pymes-2025", "/blog/ia-para-pymes-chile"],
@@ -33,7 +32,6 @@ const PAGINAS = [
   ["/casos/distribuidoras", "/industria/logistica"],
   ["/casos/clinicas-centros-salud", "/#servicios"],
   ["/casos/empresas-constructoras", "/#servicios"],
-  ["/casos/bodegas-inventario", "/industria/logistica"],
 ];
 
 /** Artículos del blog fusionados, retirados o trasladados a /research. */

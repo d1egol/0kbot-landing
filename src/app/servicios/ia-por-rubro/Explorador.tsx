@@ -3,6 +3,7 @@
 import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import TrackedLink from "@/components/ui/TrackedLink";
 import { ArrowUpRight, ArrowRight, ArrowDown, Snowflake, Forklift, Truck, Utensils, Factory, Shield, type LucideIcon, ChartNoAxesCombined, Database, Download, ShieldCheck } from "lucide-react";
 import { paquetes, rutaEvaluacion, sectores, seleccion } from "@/lib/oportunidades";
 import { rutaCaso } from "@/lib/rutas-oportunidad";
@@ -36,9 +37,9 @@ function elegir(slug: string, tema: string, etapa: string) {
 
 export function IrAEvaluacion() {
   const hash = useSyncExternalStore(escuchar, leer, inicial);
-  return <Link className={s.evaluar} href={rutaEvaluacion(hash)}>
+  return <TrackedLink className={s.evaluar} href={rutaEvaluacion(hash)} ctaName="evaluar" location="catalogo">
     Evaluar mi operación <ArrowUpRight size={17} aria-hidden />
-  </Link>;
+  </TrackedLink>;
 }
 
 export default function Explorador({ diagnostico }: { diagnostico: Puerta }) {

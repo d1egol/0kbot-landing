@@ -5,6 +5,7 @@ import Cristal from "./Cristal";
 import { areas } from "./casosRed";
 import { ArrowDown, ArrowUpRight, Pause, Play, Plus } from "lucide-react";
 import OpenModalButton from "@/components/ui/OpenModalButton";
+import TrackedLink from "@/components/ui/TrackedLink";
 import Red from "./Red";
 import "./micelio.css";
 
@@ -22,16 +23,17 @@ export default function HeroSection() {
     <div className="recorrido" data-movimiento={!liviano && !pausa}>
       <section id="inicio" aria-labelledby="titular">
         <div className="mensaje">
-          <p className="leyenda"><span /> Ingeniería de sistemas e IA</p>
+          <p className="leyenda"><span /> Ingeniería de sistemas e IA · Chile</p>
           <h1 id="titular">Tus datos,<br /><em>en acción.</em></h1>
-          <p className="bajada">Automatizamos procesos con IA para pymes y empresas en Chile. Un pedido por correo puede quedar en tu sistema, listo para revisar.</p>
+          <p className="bajada">Conectamos tus datos, automatizamos procesos con IA y simulamos cambios para que sepas dónde invertir.</p>
           <div className="acciones">
             <OpenModalButton location="hero" className="cita">Agendar reunión <ArrowUpRight aria-hidden size={20} /></OpenModalButton>
-            <a href="/simulador">Ir al simulador <ArrowUpRight aria-hidden size={19} /></a>
+            <TrackedLink href="/evaluacion" ctaName="evaluar" location="hero">Evaluar mi empresa <ArrowUpRight aria-hidden size={19} /></TrackedLink>
           </div>
-          <p className="nota">30 minutos sin costo · Revisemos un caso tuyo</p>
+          <p className="nota">30 minutos sin costo · Elijamos qué proceso mejorar</p>
         </div>
         <div className="organismo">
+          {/* El micelio es decorativo. Los enlaces están fuera de la imagen. */}
           <picture>
             <source media="(max-width: 600px)" srcSet="/red/micelio-640.webp" />
             <img alt="" fetchPriority="high" width="1280" height="1280" src="/red/micelio-1280.webp" />

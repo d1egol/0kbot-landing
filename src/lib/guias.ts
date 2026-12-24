@@ -39,12 +39,12 @@ export const guias = {
     resumen: "Convertimos imágenes de una zona de trabajo en conteos, tiempos y alertas para que el equipo pueda intervenir donde se forma una fila.",
     pregunta: "¿Cómo detectar una línea detenida sin identificar personas?",
     pasos: [
-      "Delimita la zona de paso de las cajas y acuerda qué pausa amerita atención. Revisa permisos y encuadre antes de usar imágenes.",
-      "Contrasta el conteo con una muestra manual en distintos turnos. Incluye reflejos, cajas superpuestas y cambios de iluminación.",
+      "Delimita la zona de paso del producto y acuerda qué pausa amerita atención. Revisa permisos y encuadre antes de usar imágenes.",
+      "Contrasta el conteo con una muestra manual en distintos turnos. Incluye reflejos, objetos superpuestos y cambios de iluminación.",
       "Prueba el aviso en silencio. Cuenta detenciones omitidas y falsas alarmas. Define quién valida cada evento y cuánto tiempo conservar los datos.",
     ],
     entrega: "Prueba acotada a una zona, matriz de errores, criterio de alerta y propuesta de integración con el sistema de operación.",
-    prueba: "Ver el caso de una línea de packing", destino: "/industria/agroindustria", rubro: "mineria",
+    prueba: "Ver el caso de una línea de packing", destino: "/industria/agroindustria", rubro: "agro",
   },
   "optimizacion-de-turnos": {
     titulo: "Optimización de turnos y recursos",

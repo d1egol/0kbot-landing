@@ -28,7 +28,7 @@ export default function Page(){
       </div>
       <div>
         <ReunionWhatsApp origen="demo_whatsapp"/>
-        <Link href="/industria/logistica#inventario">Probar el cálculo de stock disponible →</Link>
+        <Link href="/casos/bodegas-inventario">Probar el cálculo de stock disponible →</Link>
       </div>
     </div>
   </div>;

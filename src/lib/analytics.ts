@@ -102,6 +102,11 @@ export function trackLeadSaveFailed(
 
 export function trackCTAClick(ctaName: string, location: string): void {
   trackEvent(ANALYTICS_EVENTS.CTA_CLICK, { cta_name: ctaName, location });
+  // Hitos agregados para GA4 sin registrar respuestas ni depender de dimensiones personalizadas.
+  if (ctaName === "evaluar") trackEvent("evaluacion_entrada", { location });
+  if (location === "evaluacion" && ctaName === "iniciar") trackEvent("evaluacion_inicio");
+  if (location === "evaluacion" && ctaName === "ver_propuesta") trackEvent("evaluacion_propuesta");
+  if (location.startsWith("evaluacion_") && ctaName === "abrir_agenda") trackEvent("evaluacion_clic_agenda");
 }
 
 export function trackMobileMenuOpen(): void {

@@ -24,6 +24,13 @@ Método: «La IA redacta y explica. La matemática decide. El código verifica.�
 - Acompañamiento mensual: desde 5 UF/mes + IVA.
 - Mentoría 1:1 en IA: jefaturas 12 UF, directivos 25 UF.
 
+## Operaciones y equipo
+
+- [Evaluación por rubro](https://0kbot.com/evaluacion) para explorar oportunidades de automatización e IA.
+- [Control de inventario industrial](https://0kbot.com/casos/bodegas-inventario) con un pedido ficticio, reservas y bloqueos de calidad.
+- [Videoanalítica con CCTV](https://0kbot.com/servicios/videoanalitica) para operaciones e integradores. El ejemplo de packing es una simulación.
+- [Sobre 0kbot](https://0kbot.com/nosotros) y la experiencia de su fundador.
+
 ## Demos
 
 - [Optimizador de turnos](https://0kbot.com/demos/turnos): programación lineal entera resuelta con HiGHS en el navegador; dotación mínima por turno con dos días libres seguidos y 40 horas semanales. Incluye escenarios de local de comida, centro de atención, packing y seguridad privada 24/7. Datos sintéticos.

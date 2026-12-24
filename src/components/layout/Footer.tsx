@@ -16,12 +16,17 @@ const footerLinks = [
       { label: "Diseño de solución a medida", href: "/#servicio-diseno-a-medida" },
       { label: "Planificación óptima", href: "/#servicio-optimizacion" },
       { label: "Simulador de cambios", href: "/#servicio-gemelo-de-proceso" },
+      { label: "Videoanalítica con CCTV", href: "/servicios/videoanalitica" },
+      { label: "Control de inventario", href: "/casos/bodegas-inventario" },
       { label: "Demo: optimizador de turnos", href: "/demos/turnos" },
     ],
   },
   {
     title: "Empresa",
     links: [
+      { label: "Nosotros", href: "/nosotros" },
+      { label: "Evaluación por rubro", href: "/evaluacion" },
+      { label: "Preguntas frecuentes", href: "/#preguntas" },
       { label: "Cómo trabajamos", href: "/#como-trabajamos" },
       { label: "Escenarios y soluciones", href: "/casos" },
       { label: "Calculadora ROI", href: "/calculadora-roi" },

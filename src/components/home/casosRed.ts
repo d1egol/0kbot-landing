@@ -14,13 +14,13 @@ type Caso = {
 // El mapa y el relato usan los mismos destinatarios para que coincidan al cambiar de área.
 export const casos: Record<Area, Caso> = {
   Clientes: {
-    titulo: "Una solicitud de cambio", dato: "Solicitud", color: "#65f4cc",
-    hitos: ["Correo recibido", "Caso asignado", "Caso resuelto"],
+    titulo: "Un pedido por correo", dato: "Solicitud", color: "#65f4cc",
+    hitos: ["Correo recibido", "Pedido revisado", "Retiro confirmado"],
     invitacion: "Conversemos sobre cómo responder a tus clientes a tiempo.",
-    entrada: "Un correo se clasifica como cambio de servicio y queda asociado a la cuenta del cliente.",
+    entrada: "La IA extrae productos y cantidades del correo. El pedido queda en tu sistema para revisión.",
     destinos: [
-      { area: "Servicios", accion: "La solicitud se asigna a la persona a cargo de la cuenta, que confirma el cambio." },
-      { area: "Operaciones", accion: "El equipo sigue el caso hasta que el cliente recibe la respuesta y se registra el cierre." },
+      { area: "Servicios", accion: "El equipo revisa los datos contra el correo original y pide lo que falta." },
+      { area: "Operaciones", accion: "Bodega verifica el stock y reserva la carga. El cliente recibe el horario de retiro." },
     ],
   },
   Proveedores: {

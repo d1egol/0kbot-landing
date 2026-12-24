@@ -67,6 +67,11 @@ export default async function BlogPostPage({ params }: PageProps) {
   const post = getPostBySlug(slug);
   if (!post) notFound();
 
+  const evaluacion = slug === "trazabilidad-cadena-de-frio"
+    ? ["/evaluacion#frio", "Evaluar mi cadena de frío"]
+    : ["probar-modelos-ia-pedidos", "skill-revisar-pedidos"].includes(slug)
+      ? ["/evaluacion#logistica", "Evaluar la gestión de pedidos"]
+      : ["/evaluacion", "Descubre qué podrías mejorar en tu empresa"];
   const related = getRelatedPosts(slug, post.category, 3, post.tags);
 
   const baseUrl = process.env.NEXT_PUBLIC_APP_URL ?? "https://0kbot.com";
@@ -217,7 +222,11 @@ export default async function BlogPostPage({ params }: PageProps) {
                   <MDXRemote source={post.content} components={{ AgendaProceso, EvaluacionProceso, Pedidos, ReunionWhatsApp, TrackedLink }} />
                 </div>
 
-                {/* Tags */}
+                <TrackedLink href={evaluacion[0]} ctaName="evaluar" location={"blog_" + slug}
+                  className="mt-6 inline-block py-3 font-semibold text-primary hover:underline">
+                  {evaluacion[1]} →
+                </TrackedLink>
+
                 {post.tags.length > 0 && (
                   <div className="mt-10 pt-8 border-t border-border">
                     <div className="flex items-center gap-2 flex-wrap">

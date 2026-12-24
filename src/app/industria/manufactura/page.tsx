@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import TrackedLink from "@/components/ui/TrackedLink";
 import MotionSection from "@/components/ui/MotionSection";
 import { CALENDLY_URL } from "@/lib/constants";
 import {
@@ -164,6 +165,10 @@ export default function ManufacturaPage() {
             >
               30 minutos sin costo <ArrowRight size={16} />
             </Link>
+            <TrackedLink href="/evaluacion#manufactura" ctaName="evaluar" location="industria_manufactura"
+              className="inline-flex items-center gap-2 py-3 text-white underline underline-offset-4">
+              Evaluar mi planta →
+            </TrackedLink>
           </div>
         </div>
       </section>

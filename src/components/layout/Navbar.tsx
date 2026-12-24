@@ -9,18 +9,24 @@ import OpenModalButton from "@/components/ui/OpenModalButton";
 import { trackCTAClick, trackMobileMenuOpen } from "@/lib/analytics";
 import Logo from "@/components/ui/Logo";
 
+const comunes = [
+  { label: "Evaluación", href: "/evaluacion" },
+  { label: "Nosotros", href: "/nosotros" },
+];
+
 const inicio = [
   { label: "Cómo funciona", href: "#enfoque" },
   { label: "Simulador", href: "/simulador" },
   { label: "Rubros", href: "#rubros" },
   { label: "Servicios", href: "#servicios" },
-  { label: "Preguntas", href: "#preguntas" },
+  ...comunes,
 ];
 
 const simulador = [
   { label: "Inicio", href: "/#inicio" },
   { label: "Simulador", href: "#capacidad" },
   { label: "Demo de turnos", href: "#demo" },
+  ...comunes,
   { label: "Servicios", href: "/#servicios" },
 ];
 
@@ -28,6 +34,7 @@ const navItems = [
   { label: "Soluciones", href: "/#abanico" },
   { label: "Rubros", href: "/#rubros" },
   { label: "Servicios", href: "/#servicios" },
+  ...comunes,
   { label: "Blog", href: "/blog" },
 ];
 
@@ -81,6 +88,7 @@ export default function Navbar() {
       { label: "Cómo funciona", href: "/#enfoque" },
       { label: "Simulador", href: "/simulador" },
       { label: "Servicios", href: "/#servicios" },
+      ...comunes,
     ] : pathname === "/" ? inicio : simulador;
     return (
       <nav className="navegacion" aria-label="Principal" data-scroll={scrolled}
@@ -93,7 +101,7 @@ export default function Navbar() {
         onBlur={e => { if (!e.currentTarget.contains(e.relatedTarget)) setMobileOpen(false); }}>
         <a href={pathname === "/" ? "#inicio" : "/#inicio"} title="Ir al inicio" onClick={() => setMobileOpen(false)}><Logo alto={36} /></a>
         <div className="enlaces">
-          {enlaces.map(i => <a key={i.href} href={i.href}>{i.label}</a>)}
+          {enlaces.map(i => <a key={i.href} href={i.href} aria-current={pathname === i.href ? "page" : undefined}>{i.label}</a>)}
         </div>
         <OpenModalButton location="navbar" className="conversar" onBeforeOpen={() => setMobileOpen(false)}>
           Hablemos <ArrowUpRight size={18} aria-hidden />
@@ -177,7 +185,7 @@ export default function Navbar() {
               transition={{ duration: 0.2 }}
               className="lg:hidden bg-background border-b border-border overflow-hidden"
             >
-              <div className="container-wide py-5 flex flex-col gap-2">
+              <div className="container-wide py-5 flex flex-col gap-2 max-h-[calc(100dvh-64px)] overflow-y-auto">
                 {navItems.map((item) => {
                   const active = isLinkActive(pathname, item.href);
                   return (

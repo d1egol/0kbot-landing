@@ -4,7 +4,6 @@ import Link from "next/link";
 import { guias, rutasServicio } from "@/lib/guias";
 import { enfoques, rubros } from "./rubros";
 import css from "./guia.module.css";
-import { Inventario } from "./Inventario";
 import { AGENDA_URL } from "@/lib/constants";
 import TrackedLink from "@/components/ui/TrackedLink";
 
@@ -19,7 +18,7 @@ function sector(slug: string) {
   return dato;
 }
 
-function meta(title: string, description: string, ruta: string, img: string): Metadata {
+export function meta(title: string, description: string, ruta: string, img: string): Metadata {
   const url = "https://0kbot.com" + ruta;
   return { title, description, alternates: { canonical: url },
     twitter: { card: "summary_large_image", title, description, images: ["/red/" + img + ".webp"] },
@@ -38,7 +37,8 @@ export function metaServicio(slug: Servicio) {
   return meta(g.titulo + " para empresas en Chile", g.resumen, "/servicios/" + slug, g.imagen);
 }
 
-function Cabecera({ imagen, titulo, resumen, industria }: {
+function Cabecera({ imagen, titulo, resumen, industria, children }: {
+  children?: React.ReactNode;
   imagen: string; titulo: string; resumen: string; industria?: boolean;
 }) {
   return <header className={css.inicio}>
@@ -46,6 +46,7 @@ function Cabecera({ imagen, titulo, resumen, industria }: {
       <Link href={industria ? "/industria" : "/#servicios"}>← {industria ? "Por industria" : "Servicios"}</Link>
       <h1>{titulo}</h1>
       <p>{resumen}</p>
+      {children}
     </div>
     <Image src={"/red/" + imagen + ".webp"} alt="" width={720} height={480} priority
       sizes="(max-width:760px) 90vw, 40vw" />
@@ -55,7 +56,10 @@ function Cabecera({ imagen, titulo, resumen, industria }: {
 export function GuiaSector({ slug }: { slug: string }) {
   const r = sector(slug);
   return <div className={css.guia}>
-    <Cabecera imagen={slug} titulo={r.nombre} resumen={r.medicion} industria />
+    <Cabecera imagen={slug} titulo={r.nombre} resumen={r.medicion} industria>
+      {slug === "logistica" && <div><Link href="/casos/bodegas-inventario">Probar el control de inventario →</Link></div>}
+      <TrackedLink href={"/evaluacion#" + slug} ctaName="evaluar" location={"industria_" + slug}>Evaluar mi operación →</TrackedLink>
+    </Cabecera>
     <section className={css.cuerpo}>
       <div><h2>Tres problemas que puedes abordar.</h2>
         <p>Ejemplos de cómo aplicar la automatización en {r.nombre.toLowerCase()}. Elige una situación para explorar las alternativas.</p>
@@ -71,7 +75,11 @@ export function GuiaSector({ slug }: { slug: string }) {
         </details>
       )}</div>
     </section>
-    {slug === "logistica" && <Inventario />}
+    {slug === "logistica" && <section id="inventario" className={css.cuerpo + " " + css.stock}>
+      <h2>¿Cuánta carga puedes comprometer hoy?</h2>
+      <div><p>Compara lo que hay en bodega con lo reservado y lo que sigue en control de calidad.</p>
+        <Link href="/casos/bodegas-inventario">Probar el cálculo de stock disponible →</Link></div>
+    </section>}
     {(slug === "logistica" || slug === "agro") && <section className={css.cuerpo}>
       <div>
         <h2>Una alerta de frío, dos cámaras y cuatro pallets.</h2>
@@ -90,7 +98,9 @@ export function GuiaSector({ slug }: { slug: string }) {
 export function GuiaServicio({ slug }: { slug: Servicio }) {
   const g = guias[slug], r = sector(g.rubro);
   return <div className={css.guia}>
-    <Cabecera imagen={g.imagen} titulo={g.titulo} resumen={g.resumen} />
+    <Cabecera imagen={g.imagen} titulo={g.titulo} resumen={g.resumen}>
+      <TrackedLink href="/evaluacion" ctaName="evaluar" location={"servicio_" + slug}>Evaluar oportunidades en mi empresa →</TrackedLink>
+    </Cabecera>
     <section className={css.cuerpo}>
       <div><h2>{g.pregunta}</h2><Link href={g.destino}>{g.prueba} ↗</Link></div>
       <div>

@@ -129,29 +129,19 @@ export const escenarios: Escenario[] = [
   },
   {
     slug: "bodegas-inventario",
-    industria: "Empresa de distribución o bodega",
-    tamano: "30–60 personas",
-    problema:
-      "El inventario no cuadra. El cierre mensual toma 2–3 días de tres personas, y siempre aparecen diferencias que nadie puede explicar. El equipo pasa tiempo valioso buscando errores en vez de operar.",
-    raizDelProblema:
-      "El registro de movimientos se hace al final del día o al cierre del mes, no en el momento que ocurre. Los errores se acumulan.",
+    industria: "Control de inventario en bodega",
+    tamano: "Ejemplo interactivo · 24 cajas",
+    problema: "Un cliente pide 12 cajas. ¿Cuántas puedes comprometer si hay pedidos reservados y lotes en revisión?",
+    raizDelProblema: "Contar existencias físicas por sí solo deja fuera las reservas y los bloqueos de calidad.",
     enfoque: [
-      "Registro de movimiento en el momento que ocurre, desde el celular o tablet",
-      "Responsable asignado por zona con visibilidad de su stock en tiempo real",
-      "Conciliación automática al final de cada jornada",
-      "Alerta de diferencias por encima de umbral definido",
+      "Cruzar las existencias con las reservas de ventas y los bloqueos de calidad",
+      "Revisar las diferencias por pallet, lote y ubicación",
+      "Confirmar el saldo antes de ofrecer el retiro",
     ],
-    impactoEsperado:
-      "El registro inmediato elimina la acumulación de errores. El cuadre mensual de días se convierte en una verificación de minutos.",
-    metaTitle: "Control de inventario para pymes en Chile",
-    metaDescription:
-      "Optimizamos el control de inventario en bodegas y distribuidoras chilenas. Registro en tiempo real, conciliación automática y alertas de diferencias. Menos errores, menos tiempo en cierres.",
-    keywords: [
-      "control inventario pymes Chile",
-      "gestión bodega Chile",
-      "optimización inventario empresa Chile",
-      "registro stock tiempo real pyme",
-    ],
+    impactoEsperado: "Medir cuántos pedidos hay que corregir por falta de stock y cuánto demora confirmar cada uno.",
+    metaTitle: "Control de inventario industrial en bodegas de Chile",
+    metaDescription: "Prueba cuánto stock puedes ofrecer. Conecta tu ERP o WMS con reservas, calidad y movimientos de pallets para automatizar el control de bodega.",
+    keywords: ["control de inventario industrial", "control de bodega automatizado", "trazabilidad de pallets"],
   },
   {
     slug: "empresas-facilities",

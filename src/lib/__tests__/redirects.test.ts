@@ -38,7 +38,8 @@ describe("tabla de redirecciones 308", () => {
     expect(mapa.get("/servicios")).toBe("/#servicios");
     expect(mapa.get("/como-trabajamos")).toBe("/#como-trabajamos");
     expect(mapa.get("/soluciones")).toBe("/#soluciones");
-    expect(mapa.get("/nosotros")).toBe("/#como-trabajamos");
+    expect(mapa.has("/nosotros")).toBe(false);
+    expect(mapa.has("/casos/bodegas-inventario")).toBe(false);
     expect(mapa.get("/casos/distribuidoras")).toBe("/industria/logistica");
   });
 
@@ -110,7 +111,7 @@ describe("tabla de redirecciones 308", () => {
     for (const r of REDIRECCIONES) {
       if (r.source.startsWith("/blog/") || r.source.startsWith("/recursos/")) continue;
       const pagina = path.join(RAIZ, "src/app", r.source, "page.tsx");
-      if (r.source.startsWith("/casos/") || r.source === "/nosotros") continue; // casos: plantilla dinámica
+      if (r.source.startsWith("/casos/")) continue; // casos: plantilla dinámica
       expect(fs.existsSync(pagina), r.source).toBe(false);
     }
   });
@@ -131,6 +132,13 @@ describe("sitemap y robots coherentes con las redirecciones", () => {
     expect(rutas).toContain("/demos/turnos");
     expect(rutas).toContain("/research/mcp-atlas-tool-use-benchmark-latam-2026-W21");
     expect(rutas).not.toContain("/blog/mcp-atlas-tool-use-benchmark-latam-2026-W21");
+  });
+
+  it("publica las fichas recuperadas con una sola URL cada una", () => {
+    for (const ruta of ["/casos/bodegas-inventario", "/nosotros", "/servicios/videoanalitica"]) {
+      expect(rutas.filter(r => r === ruta)).toHaveLength(1);
+      expect(FUENTES_REDIRIGIDAS.has(ruta)).toBe(false);
+    }
   });
 
   it("no repite URLs", () => {

@@ -46,3 +46,41 @@
  .inicio img {max-height:260px}
  .cuerpo summary {font-size:1.18em}
 }
+
+.etiqueta {display:block;font:500 clamp(11px,1vw,14px)/1.5 var(--font-jetbrains-mono),monospace;color:var(--azul);letter-spacing:.035em;text-transform:uppercase;margin-bottom:16px}
+.inicio em {color:var(--azul);font-style:normal}
+.inicio .enlaces {display:flex;flex-wrap:wrap;gap:0 24px}
+.inicio .enlaces a,.guia .stock a,.guia .origen a {font-family:inherit;font-size:1rem}
+.inicio .enlaces a:first-child,.guia .origen>div:first-child a,.guia .stock.inicio a {padding:12px 20px;background:var(--azul);color:white;border-radius:40px;text-decoration:none}
+.inicio .enlaces a:first-child:hover,.guia .origen>div:first-child a:hover,.guia .stock.inicio a:hover {background:#091333}
+.guia .stock.inicio,.guia .origen {grid-template-columns:1fr 1fr;gap:4vw}
+@media(min-width:761px) {.guia .stock.inicio h1 {font-size:clamp(36px,4.55vw,72px)}}
+.inicio .panel,.camara {background:white;border-radius:24px;box-shadow:0 18px 54px #19366912;border:1px solid #dbe4f6;overflow:hidden}
+.panel,.camara figcaption {padding:clamp(20px,2.4vw,38px)}
+.panel p,.camara p {font-size:16px;line-height:1.45}
+.panel p:first-child {font-size:14px}
+.camara .escena {position:relative}
+.camara img {aspect-ratio:2/1;border-radius:0}
+.escena span {position:absolute;left:16px;bottom:14px;background:#091333e6;border-radius:6px;font:12px/1.5 var(--font-jetbrains-mono),monospace;padding:5px 10px;color:#92ffe2}
+.camara fieldset div {display:flex;gap:8px;margin:14px 0}
+.camara button {border:1px solid var(--linea);flex:1;border-radius:40px;min-height:44px;color:var(--azul);cursor:pointer;font-weight:550;font-size:16px}
+.camara button[aria-pressed=true] {background:var(--azul);color:white}
+.camara button:hover {border-color:var(--azul)}
+.camara p {min-height:3em;margin:0}
+.guia .alianza,.fundador {background:#091840;color:white;--linea:#344369;--azul:#86f1ce;scroll-margin-top:64px}
+.guia :is(.alianza,.fundador) p {color:#d2def8}
+.guia .alianza li {margin-bottom:10px}
+.fundador {padding:clamp(24px,3vw,52px);border-radius:24px;background:linear-gradient(115deg,#041338 48%,#041338d9),url('/red/micelio-640.webp') center/cover}
+.fundador h2 {font-size:clamp(32px,4vw,66px);margin-bottom:20px}
+.guia :is(a,button,input,summary):focus-visible {outline:3px solid #1742d9;outline-offset:3px}
+.guia :is(.alianza,.fundador) a:focus-visible {outline-color:#86f1ce}
+.guia input:focus-visible {outline:3px solid #1742d9;outline-offset:1px;border-radius:4px}
+@media(max-width:760px) {
+  .guia .stock.inicio,.guia .origen {grid-template-columns:minmax(0,1fr);gap:24px}
+  .guia .inicio {padding-top:96px}
+  .inicio .enlaces {align-items:center}
+  .panel input {height:38px}
+  .panel label {font-size:14px}
+  .panel strong {font-size:clamp(16px,4.6vw,22px)}
+  .camara img {aspect-ratio:2.35}
+}

@@ -19,7 +19,8 @@
 }
 .navegacion[data-scroll=true] {height:68px; background:#f5f8fff5; border-bottom:1px solid #142b6b15}
 .navegacion > a {display:flex;align-items:center;min-height:44px}
-.enlaces {gap:clamp(20px,2.6vw,48px)}
+.enlaces {gap:clamp(16px,2vw,38px)}
+.enlaces a:is([aria-current], [href="/evaluacion"]) {color:var(--azul)}
 .enlaces a {padding:14px 0}
 .enlaces a:hover,.pie-portada a:hover {color:var(--azul)}
 .conversar {border:1px solid; border-radius:40px; padding:0 21px; min-height:44px; gap:16px; background:#ffffff80}
@@ -129,7 +130,7 @@
   .enlaces {display:none}
   #menu-inicio {display:grid;place-items:center;width:44px;height:44px;margin-right:-9px;margin-left:10px}
   .conversar {margin-left:auto}
-  #enlaces-inicio:not([hidden]) {display:grid;position:absolute;inset:100% 0 auto;padding:8px var(--margen) 26px;background:var(--hielo);box-shadow:0 22px 32px #07174420}
+  #enlaces-inicio:not([hidden]) {display:grid;max-height:calc(100dvh - 68px);overflow-y:auto;position:absolute;inset:100% 0 auto;padding:8px var(--margen) 26px;background:var(--hielo);box-shadow:0 22px 32px #07174420}
   .navegacion:has([aria-expanded=true]) {background:var(--hielo)}
   #enlaces-inicio a {display:flex;align-items:center;justify-content:space-between;padding:13px 0;font-size:20px;border-top:1px solid #d2dcf6}
   .acciones > * {padding:0 16px;gap:10px;font-size:14px}
@@ -172,7 +173,8 @@
   #enfoque {padding-block:var(--alto-red) 46px}
 }
 @media(max-width:365px) {
-  .acciones > * {padding:0 6px;gap:3px}
+  .acciones > * {padding:0 6px;gap:3px;text-align:center}
+  .acciones svg {display:none}
   .centro {width:63px}
   .centro span {font-size:11px}
   .punto::after {width:10px}

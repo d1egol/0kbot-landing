@@ -44,7 +44,7 @@ describe("enlaces internos de páginas afectadas", () => {
     ] as const) revisarHtml(renderToStaticMarkup(createElement(pagina)), ruta);
 
     const params = await generateStaticParams();
-    expect(params.map((p) => p.industry).sort()).toEqual(["empresas-facilities", "empresas-servicios-tecnicos"]);
+    expect(params.map((p) => p.industry).sort()).toEqual(["bodegas-inventario", "empresas-facilities", "empresas-servicios-tecnicos"]);
     for (const { industry } of params) {
       const pagina = await CasoPage({ params: Promise.resolve({ industry }) });
       revisarHtml(renderToStaticMarkup(pagina), `/casos/${industry}`);

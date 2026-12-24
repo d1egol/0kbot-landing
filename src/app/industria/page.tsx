@@ -97,22 +97,20 @@ export default function IndustriaHubPage() {
         <div className="container-narrow space-y-5">
           <MotionSection>
             <p className="text-muted-foreground font-body leading-relaxed">
-              Si al confirmar un pedido hay que consultar una planilla, llamar a bodega y esperar
-              la respuesta de ventas, podemos medir cuánto demora cada paso. Con esos tiempos
-              evaluamos si conviene cambiar la forma de trabajar, conectar los sistemas o probar
-              una herramienta nueva.
+              ¿Cuánto demora confirmar un pedido? Medimos el tiempo entre la consulta de ventas y la respuesta de bodega.
+              Luego probamos un cambio y comparamos pedidos similares.
             </p>
-            <p className="text-muted-foreground font-body leading-relaxed">
-              Elige tu rubro para ver ejemplos de proyectos y qué mediríamos en cada caso.
-              Si ya tienes una tarea en mente, evalúala con 12 preguntas y guarda un plan para tu equipo.
-            </p>
+            <TrackedLink href="/evaluacion" ctaName="evaluar" location="industria"
+              className="mt-5 inline-flex items-center gap-2 py-3 font-semibold text-primary hover:underline">
+              Descubre qué podrías mejorar en tu empresa <ArrowRight size={17} />
+            </TrackedLink>
             <Link href="/servicios/ia-por-rubro" className="block py-2 font-semibold text-primary underline underline-offset-4">
               Explora proyectos de IA y automatización en 12 rubros →
             </Link>
             <TrackedLink href="/blog/checklist-pyme-lista-para-automatizar#evaluacion"
               ctaName="Evaluar un proceso" location="industria"
               className="inline-flex items-center gap-2 text-primary font-semibold mt-5 hover:underline">
-              Evaluar mi proceso sin costo <ArrowRight size={17} />
+              Evaluar un proceso en 12 preguntas <ArrowRight size={17} />
             </TrackedLink>
           </MotionSection>
         </div>

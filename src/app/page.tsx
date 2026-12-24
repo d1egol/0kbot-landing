@@ -13,7 +13,7 @@ import { serviciosJsonLd } from "@/lib/servicios-jsonld";
 
 const TITULO = "0kbot | Automatización de procesos e IA para pymes en Chile";
 const DESCRIPCION =
-  "Ingeniería de sistemas, automatización e inteligencia artificial para pymes y empresas en Chile. Conectamos datos, reducimos tareas manuales y optimizamos turnos.";
+  "Ingeniería de sistemas, automatización e inteligencia artificial para pymes y empresas en Chile. Conectamos tus datos y simulamos cambios antes de invertir.";
 
 export const metadata: Metadata = {
   title: { absolute: TITULO },
