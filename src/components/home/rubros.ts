@@ -13,6 +13,8 @@ type Problema = {
 
 export type Rubro = {
   slug: string;
+  ruta: string;
+  medicion: string;
   nombre: string;
   problemas: readonly [Problema, ...Problema[]];
 };
@@ -20,6 +22,8 @@ export type Rubro = {
 export const rubros: readonly Rubro[] = [
   {
     slug: "logistica",
+    ruta: "/industria/logistica",
+    medicion: "Registra llegada, ingreso a andén y salida por camión. Compara la espera por franja horaria antes de sumar otro andén.",
     nombre: "Logística y puertos",
     problemas: [
       {
@@ -50,6 +54,8 @@ export const rubros: readonly Rubro[] = [
   },
   {
     slug: "agro",
+    ruta: "/industria/agroindustria",
+    medicion: "Sigue un lote desde la recepción hasta el frío. Mide minutos de espera y porcentaje de descarte por variedad y turno.",
     nombre: "Agroindustria y packing",
     problemas: [
       {
@@ -80,6 +86,8 @@ export const rubros: readonly Rubro[] = [
   },
   {
     slug: "acuicultura",
+    ruta: "/industria/acuicultura",
+    medicion: "Compara kilos programados y recibidos por hora con la capacidad de proceso. Ubica el primer tramo donde se acumula producto.",
     nombre: "Acuicultura",
     problemas: [
       {
@@ -110,6 +118,8 @@ export const rubros: readonly Rubro[] = [
   },
   {
     slug: "mineria",
+    ruta: "/industria/mineria",
+    medicion: "Separa las horas de detención en espera de permiso, traslado, reparación y prueba. Compara equipos del mismo tipo.",
     nombre: "Minería e industria",
     problemas: [
       {
@@ -140,6 +150,8 @@ export const rubros: readonly Rubro[] = [
   },
   {
     slug: "comercio",
+    ruta: "/industria/retail",
+    medicion: "Contrasta el inventario en sistema con la disponibilidad en góndola. Mide cuánto tarda la reposición desde el primer aviso.",
     nombre: "Comercio y retail",
     problemas: [
       {
@@ -170,6 +182,8 @@ export const rubros: readonly Rubro[] = [
   },
   {
     slug: "servicios",
+    ruta: "/industria/salud",
+    medicion: "Cruza horas ofrecidas, confirmadas y utilizadas por especialidad. Separa cancelaciones de inasistencias sin incluir la ficha clínica.",
     nombre: "Servicios y salud",
     problemas: [
       {

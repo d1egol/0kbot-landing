@@ -11,7 +11,6 @@
 
 /** Retiradas antes de este PR (sin información personal / casos sin respaldo). */
 const HEREDADAS = [
-  ["/nosotros", "/#como-trabajamos"],
   ["/blog/caso-real-distribuidora-ahorro-5-8-millones", "/blog"],
   ["/blog/casos-exito-automatizacion", "/blog"],
   ["/blog/ia-para-pymes-2025", "/blog/ia-para-pymes-chile"],
@@ -23,7 +22,6 @@ const PAGINAS = [
   ["/como-trabajamos", "/#como-trabajamos"],
   ["/soluciones", "/#soluciones"],
   ["/transformacion-digital-pymes", "/#servicios"],
-  ["/industria/retail", "/#rubros"],
   ["/industria/servicios-profesionales", "/#servicios"],
   ["/comparar/0kbot-vs-consultoras-tradicionales", "/#como-trabajamos"],
   ["/comparar/software-erp-vs-mejora-de-procesos", "/blog/erp-vs-mejora-procesos-cual-primero"],
@@ -34,7 +32,6 @@ const PAGINAS = [
   ["/casos/distribuidoras", "/industria/logistica"],
   ["/casos/clinicas-centros-salud", "/#servicios"],
   ["/casos/empresas-constructoras", "/#servicios"],
-  ["/casos/bodegas-inventario", "/industria/logistica"],
 ];
 
 /** Artículos del blog fusionados, retirados o trasladados a /research. */

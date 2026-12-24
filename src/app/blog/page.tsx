@@ -1,3 +1,4 @@
+import TrackedLink from "@/components/ui/TrackedLink";
 import { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
@@ -68,9 +69,9 @@ export default function BlogPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(blogJsonLd) }}
       />
-      <main className="min-h-screen bg-background">
+      <div className="min-h-screen bg-background">
         {/* Header */}
-        <section className="bg-white border-b border-border">
+        <section className="bg-[#f1f5fd] border-b border-border">
           <div className="container-content section-padding pb-12 pt-20">
             <div className="flex items-start justify-between gap-6 flex-wrap">
               <div>
@@ -86,13 +87,12 @@ export default function BlogPage() {
                     Blog
                   </span>
                 </div>
-                <h1 className="font-heading text-4xl md:text-5xl font-bold text-foreground mb-4">
-                  Procesos y<br />
-                  <span className="text-gradient-accent">Automatización</span>
+                <h1 className="font-body tracking-tight text-3xl md:text-6xl font-semibold text-foreground mb-4">
+                  IA aplicada y<br />
+                  <span className="text-[#123dfa]">automatización</span>
                 </h1>
                 <p className="text-muted-foreground text-lg max-w-xl leading-relaxed">
-                  Guías prácticas, escenarios y análisis sobre mejora de
-                  procesos y automatización para pymes chilenas.
+                  Pruebas con modelos, herramientas y procesos que puedes repetir con tu equipo. Ejemplos para pymes y empresas en Chile.
                 </p>
               </div>
 
@@ -114,6 +114,11 @@ export default function BlogPage() {
           {featuredPost && featuredPost.category !== "AI Research" && (
             <div className="mb-12">
               <BlogCard post={featuredPost} featured />
+              <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-3 border-y border-[#cbd9f2] py-6 text-base">
+                <Link className="font-semibold text-[#123bd6] hover:underline" href="/blog/automatizacion-whatsapp-pymes">Cómo responder WhatsApp automáticamente →</Link>
+                <Link className="font-semibold text-[#123bd6] hover:underline" href="/demos/whatsapp">Probar la demo de pedidos →</Link>
+                <TrackedLink ctaName="Evaluar un proceso" location="blog" className="font-semibold text-[#123bd6] hover:underline" href="/blog/checklist-pyme-lista-para-automatizar#evaluacion">Evaluar mi proceso en 12 preguntas →</TrackedLink>
+              </div>
             </div>
           )}
 
@@ -148,7 +153,7 @@ export default function BlogPage() {
             </Link>
           </div>
         </section>
-      </main>
+      </div>
     </>
   );
 }

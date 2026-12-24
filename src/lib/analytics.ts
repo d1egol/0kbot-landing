@@ -12,8 +12,11 @@ export function trackEvent(
   params?: Record<string, string | number>
 ): void {
   try {
-    if (typeof window !== "undefined" && typeof window.gtag === "function") {
+    if (typeof window === "undefined") return;
+    if (typeof window.gtag === "function") {
       window.gtag("event", eventName, params);
+    } else if ("dataLayer" in window && Array.isArray(window.dataLayer)) {
+      window.dataLayer.push({ ...params, event: eventName });
     }
   } catch {
     // never block the user flow
@@ -98,16 +101,12 @@ export function trackLeadSaveFailed(
 }
 
 export function trackCTAClick(ctaName: string, location: string): void {
-  try {
-    if (typeof window !== "undefined" && typeof window.gtag === "function") {
-      window.gtag("event", ANALYTICS_EVENTS.CTA_CLICK, {
-        cta_name: ctaName,
-        location,
-      });
-    }
-  } catch {
-    // never block the user flow
-  }
+  trackEvent(ANALYTICS_EVENTS.CTA_CLICK, { cta_name: ctaName, location });
+  // Hitos agregados para GA4 sin registrar respuestas ni depender de dimensiones personalizadas.
+  if (ctaName === "evaluar") trackEvent("evaluacion_entrada", { location });
+  if (location === "evaluacion" && ctaName === "iniciar") trackEvent("evaluacion_inicio");
+  if (location === "evaluacion" && ctaName === "ver_propuesta") trackEvent("evaluacion_propuesta");
+  if (location.startsWith("evaluacion_") && ctaName === "abrir_agenda") trackEvent("evaluacion_clic_agenda");
 }
 
 export function trackMobileMenuOpen(): void {

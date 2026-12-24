@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Bodega } from "@/components/home/Bodega";
 import { notFound } from "next/navigation";
 import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
@@ -60,6 +61,13 @@ export default async function CasoIndustriaPage({ params }: PageProps) {
       { "@type": "ListItem", position: 3, name: escenario.industria, item: `${baseUrl}/casos/${industry}` },
     ],
   };
+
+  if (industry === "bodegas-inventario") {
+    return <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }} />
+      <Bodega />
+    </>;
+  }
 
   const faqJsonLd = {
     "@context": "https://schema.org",

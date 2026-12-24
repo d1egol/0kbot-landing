@@ -12,6 +12,7 @@ export interface BlogPost {
   seoTitle?: string;
   excerpt: string;
   date: string;
+  updated?: string;
   author: string;
   category: string;
   tags: string[];
@@ -43,6 +44,7 @@ export type Category = (typeof CATEGORIES)[number];
 export function formatDate(dateStr: string): string {
   const date = new Date(dateStr);
   return date.toLocaleDateString("es-CL", {
+    timeZone: "UTC",
     year: "numeric",
     month: "long",
     day: "numeric",

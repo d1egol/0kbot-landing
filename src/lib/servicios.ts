@@ -24,7 +24,7 @@ export const CUPOS_LANZAMIENTO = 5;
 export const FIN_LANZAMIENTO = "31 de enero de 2027";
 
 export const CONDICIONES_DIAGNOSTICO =
-  "El diagnóstico es 100 % descontable si avanzas en 30 días. Si a la fecha pactada falta algún entregable comprometido, no cobramos el saldo y hacemos la devolución del anticipo.";
+  "El diagnóstico es 100 % descontable si avanzas en 30 días. Al contratar el proyecto en ese plazo, restamos del precio lo que pagaste por el diagnóstico. Si a la fecha pactada falta algún entregable comprometido, no cobramos el saldo y hacemos la devolución del anticipo.";
 const RESUMEN_DIAGNOSTICO =
   "Un proceso mapeado, al menos 3 frentes de ahorro potencial en pesos y una propuesta a precio cerrado.";
 

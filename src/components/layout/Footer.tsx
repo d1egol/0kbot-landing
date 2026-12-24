@@ -16,16 +16,22 @@ const footerLinks = [
       { label: "Diseño de solución a medida", href: "/#servicio-diseno-a-medida" },
       { label: "Planificación óptima", href: "/#servicio-optimizacion" },
       { label: "Simulador de cambios", href: "/#servicio-gemelo-de-proceso" },
+      { label: "Videoanalítica con CCTV", href: "/servicios/videoanalitica" },
+      { label: "Control de inventario", href: "/casos/bodegas-inventario" },
       { label: "Demo: optimizador de turnos", href: "/demos/turnos" },
     ],
   },
   {
     title: "Empresa",
     links: [
+      { label: "Nosotros", href: "/nosotros" },
+      { label: "Evaluación por rubro", href: "/evaluacion" },
+      { label: "Preguntas frecuentes", href: "/#preguntas" },
       { label: "Cómo trabajamos", href: "/#como-trabajamos" },
       { label: "Escenarios y soluciones", href: "/casos" },
       { label: "Calculadora ROI", href: "/calculadora-roi" },
       { label: "Comparativas", href: "/comparar" },
+      { label: "Taller de archivos gratis", href: "/taller" },
       { label: "Herramientas", href: "/herramientas" },
       { label: "Por industria", href: "/industria" },
     ],
@@ -114,7 +120,7 @@ export default function Footer() {
                   const isExternal = link.href.startsWith("http") || link.href.startsWith("mailto:");
                   return (
                     <li key={`${col.title}-${link.label}`}>
-                      {isDownload || isExternal ? (
+                      {isDownload || isExternal || link.href === "/taller" ? (
                         <a
                           href={link.href}
                           download={isDownload || undefined}

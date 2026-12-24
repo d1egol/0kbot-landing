@@ -63,7 +63,8 @@ describe("alineación comercial PR #2 (4-dic / salida 7-dic)", () => {
     const page = leer("src/app/page.tsx");
     expect(page).toContain("<ServiciosSection");
     expect(page).not.toMatch(/<(CapacidadSection|DemoPreviewSection)\b/);
-    expect(leer("src/components/home/HeroSection.tsx")).toContain('href="/simulador"');
+    expect(leer("src/components/home/HeroSection.tsx")).toContain('href="/evaluacion"');
+    expect(leer("src/components/layout/Navbar.tsx")).toContain('href: "/simulador"');
   });
 
   it("la página del simulador incluye el cálculo de horas y después la demo de turnos", () => {

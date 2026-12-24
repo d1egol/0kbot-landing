@@ -1,9 +1,12 @@
+import { AGENDA_URL } from "@/lib/constants";
+import { rubros } from "@/components/home/rubros";
 import type { Metadata } from "next";
+import TrackedLink from "@/components/ui/TrackedLink";
 import Link from "next/link";
 import MotionSection from "@/components/ui/MotionSection";
 import {
   Factory,
-  Stethoscope,
+  Stethoscope, Leaf, Waves, HardHat, Store,
   Truck,
   ArrowRight,
   Building2,
@@ -11,9 +14,9 @@ import {
 import { OG_DEFAULT_IMAGES } from "@/lib/seo";
 
 export const metadata: Metadata = {
-  title: "Consultoría de procesos por industria",
+  title: "Consultoría en optimización de procesos en Chile",
   description:
-    "Mejora de procesos y automatización para pymes chilenas por sector: retail, manufactura, servicios profesionales, salud y logística. Metodología Lean.",
+    "Consultoría para empresas en Chile. Explora ejemplos por industria y evalúa en 12 preguntas si conviene ordenar, integrar o automatizar un proceso.",
   keywords: [
     "consultoría procesos por industria Chile",
     "automatización pymes Chile",
@@ -26,9 +29,9 @@ export const metadata: Metadata = {
   alternates: { canonical: "https://0kbot.com/industria" },
   openGraph: {
     images: OG_DEFAULT_IMAGES,
-    title: "Consultoría de procesos por industria | 0kbot",
+    title: "Consultoría en optimización de procesos en Chile | 0kbot",
     description:
-      "Mismo método Lean, adaptado a los dolores y herramientas de cada sector.",
+      "Evalúa tu proceso y revisa ejemplos de automatización, simulación y análisis de datos por industria.",
     url: "https://0kbot.com/industria",
     siteName: "0kbot",
     locale: "es_CL",
@@ -36,9 +39,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Consultoría de procesos por industria | 0kbot",
+    title: "Consultoría en optimización de procesos en Chile | 0kbot",
     description:
-      "Retail, manufactura, servicios profesionales, salud y logística. Método Lean.",
+      "Compara proyectos por sector y guarda un plan de tres pasos para tu equipo.",
   },
 };
 
@@ -49,18 +52,12 @@ const industrias = [
     title: "Manufactura y producción",
     desc: "Órdenes de trabajo en papel, trazabilidad de lote y mermas. Llevamos planta a tableros con datos reales.",
   },
-  {
-    slug: "salud",
-    icon: Stethoscope,
-    title: "Salud (operación)",
-    desc: "Agendas, recordatorios y registros administrativos. Foco en operación, no en software clínico regulado.",
-  },
-  {
-    slug: "logistica",
-    icon: Truck,
-    title: "Logística y distribución",
-    desc: "Rutas, track & trace, POD digital y liquidaciones. Visibilidad operacional para el día a día.",
-  },
+  ...rubros.map(({ slug, ruta, nombre, medicion }) => ({
+    slug: ruta.split("/").pop(),
+    icon: ({ agro: Leaf, acuicultura: Waves, mineria: HardHat, comercio: Store, servicios: Stethoscope } as Record<string, typeof Truck>)[slug] ?? Truck,
+    title: nombre,
+    desc: medicion,
+  })),
 ];
 
 const breadcrumbJsonLd = {
@@ -87,11 +84,10 @@ export default function IndustriaHubPage() {
             Industria
           </span>
           <h1 className="font-heading text-3xl md:text-4xl lg:text-5xl font-bold mt-3 mb-4 max-w-3xl">
-            Consultoría de procesos por industria
+            Consultoría en optimización de procesos por industria
           </h1>
           <p className="text-lg text-primary-foreground/75 max-w-2xl font-body">
-            Misma metodología Lean. Adaptada a los dolores, herramientas
-            y jerga de tu sector.
+            Comparamos cómo se trabaja hoy con una alternativa concreta. Medimos tiempos, costos y errores antes de recomendar una inversión.
           </p>
         </div>
       </section>
@@ -101,19 +97,21 @@ export default function IndustriaHubPage() {
         <div className="container-narrow space-y-5">
           <MotionSection>
             <p className="text-muted-foreground font-body leading-relaxed">
-              Trabajamos con pymes chilenas de 10 a 200 personas. El método es el mismo
-              en todos los casos: cuatro fases y resultados medibles; el plazo depende del alcance. Lo que
-              cambia es el punto de partida. No es lo mismo ordenar una planta de alimentos
-              con órdenes de trabajo en papel que un estudio de arquitectura que pierde
-              horas sin facturar.
+              ¿Cuánto demora confirmar un pedido? Medimos el tiempo entre la consulta de ventas y la respuesta de bodega.
+              Luego probamos un cambio y comparamos pedidos similares.
             </p>
-            <p className="text-muted-foreground font-body leading-relaxed">
-              Por eso agrupamos el trabajo por industria. En cada página encontrarás los
-              dolores que vemos repetirse en ese sector, las herramientas que mejor
-              funcionan para una pyme chilena y ejemplos hipotéticos del tipo de proyecto
-              que abordamos. Si tu rubro no está listado, conversemos igual: el método
-              viaja bien entre sectores operativos.
-            </p>
+            <TrackedLink href="/evaluacion" ctaName="evaluar" location="industria"
+              className="mt-5 inline-flex items-center gap-2 py-3 font-semibold text-primary hover:underline">
+              Descubre qué podrías mejorar en tu empresa <ArrowRight size={17} />
+            </TrackedLink>
+            <Link href="/servicios/ia-por-rubro" className="block py-2 font-semibold text-primary underline underline-offset-4">
+              Explora proyectos de IA y automatización en 12 rubros →
+            </Link>
+            <TrackedLink href="/blog/checklist-pyme-lista-para-automatizar#evaluacion"
+              ctaName="Evaluar un proceso" location="industria"
+              className="inline-flex items-center gap-2 text-primary font-semibold mt-5 hover:underline">
+              Evaluar un proceso en 12 preguntas <ArrowRight size={17} />
+            </TrackedLink>
           </MotionSection>
         </div>
       </section>
@@ -161,8 +159,7 @@ export default function IndustriaHubPage() {
                   ¿Otra industria? Conversemos
                 </h3>
                 <p className="text-sm text-muted-foreground font-body leading-relaxed mb-4">
-                  Si tu rubro no está en la lista pero tienes una operación desordenada,
-                  probablemente podemos ayudarte. El método se adapta.
+                  Cuéntanos qué proceso te interesa revisar y qué indicador te gustaría mejorar.
                 </p>
                 <span className="inline-flex items-center gap-1 text-sm text-primary font-medium font-body">
                   Agendar conversación <ArrowRight size={14} />
@@ -183,12 +180,12 @@ export default function IndustriaHubPage() {
             En una conversación inicial de 30 minutos sin costo revisamos tu caso y te
             decimos si conviene hacer el diagnóstico de tu operación.
           </p>
-          <Link
-            href="/contacto"
+          <TrackedLink
+            href={AGENDA_URL} ctaName="Agendar 30 minutos" location="industria"
             className="inline-flex items-center gap-2 px-8 py-4 bg-accent text-white rounded-md font-semibold font-body text-sm hover:bg-accent/90 transition-colors"
           >
             Agendar 30 minutos sin costo <ArrowRight size={16} />
-          </Link>
+          </TrackedLink>
         </div>
       </section>
     </>

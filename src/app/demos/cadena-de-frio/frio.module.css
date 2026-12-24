@@ -1,0 +1,125 @@
+.pagina {
+  --azul:#123bd6;
+  --linea:#cbd9f2;
+  --tinta:#091333;
+  font-family:var(--font-inter),sans-serif;
+  color:var(--tinta);
+  font-size:clamp(16px,1.15vw,19px);
+  line-height:1.45;
+  letter-spacing:-.025em;
+  padding:100px max(5vw,(100vw - 1280px)/2) 74px;
+  background:white;
+}
+.pagina a {color:var(--azul); font-weight:550}
+.pagina a:hover {text-decoration:underline;text-underline-offset:.22em}
+.pagina :is(a,button,input,select):focus-visible {outline:3px solid #1f55f5;outline-offset:4px}
+.intro {display:grid;grid-template-columns:1.7fr 1fr;gap:26px;align-items:end}
+.intro h1,.decision h2,.pie h2 {font:550 clamp(39px,4.25vw,70px)/1.03 var(--font-inter),sans-serif;letter-spacing:-.06em;text-wrap:balance}
+.intro h1 {margin-top:14px}
+.intro p,.pie p,.decision p {color:#38476a;max-width:55ch}
+.intro p {padding-bottom:3px}
+.intro a,.momento,.ticks {
+  font:500 14px/1.3 var(--font-jetbrains-mono),monospace;
+  letter-spacing:-.025em;
+}
+.demo {margin-top:32px;scroll-margin-top:74px}
+.demo button,.demo select,.demo input {cursor:pointer}
+.barra,.pasos,.reiniciar,.selector,.accion,.momento,.claves,.claves span,.reloj,.opciones,.ruta label,.pasos button {
+  display:flex;align-items:center;gap:9px;
+}
+.barra,.selector,.momento,.ruta label {justify-content:space-between}
+.barra {border-bottom:1px solid var(--linea)}
+.pasos {gap:26px}
+.pasos button,.reiniciar {min-height:48px;color:#445479;font-weight:550;font-size:16px;border-bottom:3px solid transparent}
+.pasos button[aria-pressed=true] {border-color:var(--azul);color:var(--azul)}
+.pasos button:hover,.reiniciar:hover {color:var(--azul)}
+.reiniciar {font-size:14px;justify-content:center;min-width:42px}
+.panel {display:grid;grid-template-columns:1.45fr 1fr;align-items:start;gap:clamp(26px,4vw,72px);margin-top:24px}
+.vista {
+  background:radial-gradient(ellipse at 50% 36%,#fafdff,#ecf3ff 80%);
+  border-radius:24px;
+  padding:22px clamp(20px,2vw,32px) 24px;
+}
+.momento {color:#244280}
+.momento strong {color:var(--azul);font-size:22px;letter-spacing:-.05em}
+.escena {width:100%;height:auto;margin:8px auto 0;overflow:visible}
+.carga {transition:transform .38s cubic-bezier(.2,.72,.24,1)}
+.claves {justify-content:center;flex-wrap:wrap;gap:6px 20px;font-size:14px;color:#283c66}
+.claves span::before {content:"";background:#2860df;border-radius:50%;width:10px;height:10px}
+.claves span:nth-child(2)::before {background:#e56b1e}
+.claves span:nth-child(3)::before {background:#008977}
+.reloj,.ruta {margin-top:20px;border-top:1px solid #c5d6f6;padding-top:16px;min-height:88px}
+.reloj {gap:18px;padding-top:10px;margin-top:14px}
+.play,.accion {background:var(--azul);color:white;border-radius:50px;min-height:46px;justify-content:center;font-weight:550}
+.accion:hover,.play:hover {background:#0a279f}
+.play {display:grid;place-items:center;width:46px;flex-shrink:0}
+.tiempo {flex:1;min-width:0;position:relative}
+.demo input[type=range] {display:block;width:100%;margin:0;height:42px;accent-color:var(--azul)}
+.tiempo input {position:relative;appearance:none;background:none;border-radius:10px}
+.riel {position:absolute;top:51px;left:10px;right:10px;height:8px;border-radius:8px;overflow:hidden;background:#b7cdf6}
+.riel span {position:absolute;top:0;bottom:0;background:#fb8b3c}
+.tiempo input::-webkit-slider-thumb {appearance:none;width:21px;height:21px;background:#123bd6;border:3px solid white;border-radius:50%;box-shadow:0 1px 5px #234cb882}
+.tiempo input::-moz-range-thumb {width:17px;height:17px;background:#123bd6;border:3px solid white;border-radius:50%}
+.ticks {display:flex;justify-content:space-between;color:#38517e;font-size:13px}
+.curva {display:block;margin:0 10px;width:calc(100% - 20px);height:38px;overflow:visible}
+.tiempo input[type=range] {height:34px}
+.tiempo input[type=range]:focus-visible {outline-offset:-2px}
+.guia,.nota {font-size:14px;line-height:1.5;color:#435880;margin:14px 0 0}
+.ruta label,.selector label {font-size:16px;font-weight:550}
+.ruta strong {font-size:21px;font-weight:550;color:var(--azul)}
+.opciones button {border:1px solid #a0b8f5;border-radius:40px;color:var(--azul);min-height:44px;flex:1}
+.opciones button[aria-pressed=true] {background:var(--azul);color:white}
+.selector {flex-wrap:wrap}
+.selector select {font-size:16px;font-weight:550;background:white;border:1px solid #a4beff;border-radius:12px;padding:0 12px;min-height:44px;color:var(--azul)}
+.decision h2 {font-size:clamp(31px,3vw,50px);margin:22px 0 10px}
+.decision table {width:100%;border-collapse:collapse;font-size:16px;font-variant-numeric:tabular-nums;margin-top:16px;text-align:left}
+.decision th,.decision td {padding:8px 0;border-bottom:1px solid var(--linea)}
+.decision thead th {font-weight:450;font-size:14px;color:#526386}
+.decision tr>:last-child {text-align:right}
+.decision tbody th {color:var(--azul)}
+.decision .alerta>:is(th,td:last-child) {color:#a23d05;font-weight:600}
+.decision .elegido>:is(th,td:last-child) {color:#00685b;font-weight:650}
+.accion {padding:11px 21px;margin-top:20px;font-size:16px}
+.pie {margin-top:56px;border-top:1px solid var(--linea);padding:40px 0;display:grid;grid-template-columns:1fr 1fr;gap:4vw}
+.pie h2 {font-size:clamp(30px,3.2vw,52px);margin-bottom:18px}
+.pie p {margin-bottom:18px}
+@media(max-width:960px){
+ .panel {grid-template-columns:1.2fr 1fr;gap:24px}
+ .selector label {font-size:15px}
+ .intro {grid-template-columns:1.3fr 1fr}
+ .vista {padding:18px}
+ .decision table {font-size:15px}
+}
+@media(max-width:800px){
+ .pagina {padding-top:86px}
+ .intro,.panel,.pie {grid-template-columns:minmax(0,1fr);gap:16px}
+ .intro h1 {font-size:clamp(34px,8vw,48px)}
+ .intro p {max-width:58ch}
+ .curva {height:30px}
+ .riel {top:43px}
+ .demo {margin-top:14px}
+ .panel {margin-top:14px;gap:24px}
+ .escena {max-width:510px;margin:4px auto}
+ .vista {padding:15px;border-radius:17px}
+ .pasos {gap:16px}
+ .pasos button {font-size:15px;gap:5px}
+ .reiniciar span {display:none}
+ .momento {font-size:12px}
+ .momento strong {font-size:18px}
+ .claves {font-size:12px;gap:5px 10px}
+ .claves span {gap:5px}
+ .reloj {gap:9px;margin-top:12px;padding-top:5px;min-height:70px}
+ .ticks {font-size:11px;gap:0}
+ .guia {margin-top:10px;font-size:13px}
+ .selector select {padding:0 6px}
+ .decision h2 {margin-top:16px}
+ .pie {margin-top:34px;padding:24px 0}
+ .accion {width:100%}
+}
+@media(max-width:385px){
+ .ticks span:nth-child(even) {display:none}
+ .pasos button svg {display:none}
+ .selector select {flex:1}
+ .decision table {font-size:14px}
+}
+@media(prefers-reduced-motion:reduce) { .carga {transition:none} }
