@@ -1,6 +1,4 @@
 import Link from "next/link";
-import { AGENDA_URL } from "@/lib/constants";
-import TrackedLink from "@/components/ui/TrackedLink";
 import { Inventario } from "./Inventario";
 import css from "./guia.module.css";
 
@@ -10,8 +8,7 @@ export function Bodega() {
     <section className={css.cuerpo}>
       <div>
         <h2>Del conteo físico al stock que puedes vender.</h2>
-        <p>Para partir, revisemos un pedido que tu equipo tuvo que corregir. ¿En qué momento dejó de coincidir la bodega con el sistema?</p>
-        <TrackedLink href={AGENDA_URL} ctaName="abrir_agenda" location="inventario">Revisar un pedido en 30 minutos ↗</TrackedLink>
+        <p>¿En qué momento dejó de coincidir la bodega con el sistema? Sigue un pedido desde la recepción hasta la venta.</p>
       </div>
       <div>
         <ol>
@@ -25,6 +22,7 @@ export function Bodega() {
       </div>
     </section>
     <nav aria-label="Seguir explorando">
+      <Link href="/evaluacion#logistica">Evaluar otros procesos logísticos →</Link>
       <Link href="/industria/logistica">Logística y puertos →</Link>
       <Link href="/demos/whatsapp">Responder por WhatsApp con el stock disponible →</Link>
       <Link href="/demos/cadena-de-frio">Revisar un lote en frío →</Link>

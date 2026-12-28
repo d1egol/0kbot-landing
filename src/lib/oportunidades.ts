@@ -1,6 +1,6 @@
 import { rubros } from "@/components/home/rubros";
 
-import { clave } from "./rutas-oportunidad";
+import { clave, evaluarCaso } from "./rutas-oportunidad";
 
 export const paquetes = [
   {
@@ -152,10 +152,18 @@ const industria: Sector = {
 
 export const sectores: Sector[] = [logistica, frio, transporte, agro, alimentacion, industria, comercio, terreno, equipos, salud, acuicultura, mineria];
 
-// La ficha inicial muestra un ejemplo. El acceso a la evaluación solo conserva un rubro explícito.
+// Solo una combinación conocida abre la primera pregunta específica.
+export function origenEvaluacion(hash: string) {
+  const [slug, tema] = hash.replace(/^#/, "").split("/");
+  const sector = sectores.find(s => s.slug === slug);
+  const indice = sector?.casos.findIndex(c => clave(c.tema) === tema) ?? -1;
+  return { sector, indice, slug };
+}
+
 export function rutaEvaluacion(hash: string) {
-  const [slug] = hash.replace(/^#/, "").split("/");
-  return sectores.some(s => s.slug === slug) ? "/evaluacion#" + slug : "/evaluacion";
+  const { sector, indice } = origenEvaluacion(hash);
+  if (!sector) return "/evaluacion";
+  return indice < 0 ? "/evaluacion#" + sector.slug : evaluarCaso(sector.slug, sector.casos[indice].tema);
 }
 
 export function seleccion(hash: string) {

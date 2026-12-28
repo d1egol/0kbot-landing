@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
-import { estimar, procesos, fueraDeRango, limites, minimos } from "@/lib/capacidad";
-import OpenModalButton from "@/components/ui/OpenModalButton";
+import { useState, useSyncExternalStore } from "react";
+import { estimar, procesos, indiceProceso, fueraDeRango, limites, minimos } from "@/lib/capacidad";
+import AgendaDirecta from "@/components/ui/AgendaDirecta";
 
 const campos = ["volumen", "minutos", "nuevo", "hora"] as const;
 const fmt = new Intl.NumberFormat("es-CL", { maximumFractionDigits: 2 });
@@ -12,9 +12,23 @@ function valores(i: number) {
   return { volumen: String(p.volumen), minutos: String(p.minutos), nuevo: String(p.nuevo), hora: "8000" };
 }
 
+function escuchar(cambio: () => void) {
+  window.addEventListener("hashchange", cambio);
+  return () => window.removeEventListener("hashchange", cambio);
+}
+
+function ejemploInicial() {
+  return indiceProceso(window.location.hash);
+}
+
 export default function CapacidadSection() {
-  const [indice, elegir] = useState(0);
-  const [v, editar] = useState(() => valores(0));
+  const inicio = useSyncExternalStore(escuchar, ejemploInicial, () => 0);
+  return <Simulacion key={inicio} inicio={inicio} />;
+}
+
+function Simulacion({ inicio }: { inicio: number }) {
+  const [indice, elegir] = useState(inicio);
+  const [v, editar] = useState(() => valores(inicio));
   const p = procesos[indice];
   const etiquetas = [p.tarea, "Minutos por tarea hoy", "Minutos por tarea como meta", "Costo por hora en CLP"];
   const r = campos.some(c => !v[c]) ? null :
@@ -33,12 +47,19 @@ export default function CapacidadSection() {
             <div className="flex flex-wrap gap-1.5 sm:gap-2 mb-6" role="group" aria-label="Elegir proceso">
               {procesos.map((x, i) => (
                 <button type="button" key={x.nombre} aria-pressed={i === indice}
-                  onClick={() => { if (indice !== i) { elegir(i); editar({ ...valores(i), hora: v.hora }); } }}
+                  onClick={() => {
+                    if (indice !== i) {
+                      history.replaceState(history.state, "", "#" + x.slug);
+                      elegir(i);
+                      editar({ ...valores(i), hora: v.hora });
+                    }
+                  }}
                   className="min-h-11 rounded-full px-2 sm:px-4 text-xs sm:text-sm font-semibold border border-blue-200 text-primary aria-pressed:bg-primary aria-pressed:text-white focus-visible:outline-offset-4">
                   {x.nombre}
                 </button>
               ))}
             </div>
+            <p className="text-sm mb-4 text-slate-600">Ejemplo ficticio · {p.tarea}</p>
             <div data-resumen aria-hidden="true" className="sticky top-16 z-10 mb-4 rounded-lg bg-blue-950 px-3 py-2 text-sm text-white lg:hidden">
               {r ? <>Tiempo recuperable al mes · <strong>{horas(r.capacidad)}</strong></> : "Revisa los datos del ejemplo"}
             </div>
@@ -86,9 +107,8 @@ export default function CapacidadSection() {
               <p className="text-sm text-slate-200"><strong>Qué mediríamos contigo · </strong>{p.control}</p>
             </div>
 
-            <OpenModalButton location="capacidad"
-              resumenLocal={r ? p.nombre + " · " + horas(r.capacidad) + " recuperables al mes según tu escenario." : undefined}
-              className="mt-5 px-4 py-3 rounded-md bg-sky-300 text-slate-950 font-semibold text-sm hover:bg-sky-200">Revisar mi proceso con 0kbot →</OpenModalButton>
+            <AgendaDirecta location="capacidad"
+              className="inline-flex mt-5 px-4 py-3 rounded-md bg-sky-300 text-slate-950 font-semibold text-sm hover:bg-sky-200">Agendar para revisar {p.nombre.toLowerCase()} ↗</AgendaDirecta>
           </div>
         </div>
       </div>

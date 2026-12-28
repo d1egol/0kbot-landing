@@ -69,7 +69,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter(({ path }) => !estaRedirigida(path))
     .map(({ path, priority, changeFrequency }) => ({
       url: `${baseUrl}${path}`,
-      lastModified: ["", "/nosotros", "/casos", "/demos/whatsapp", "/industria", "/industria/manufactura", "/industria/logistica", "/servicios/videoanalitica"].includes(path) ? new Date("2026-12-24") :
+      lastModified: ["", "/evaluacion", "/simulador", "/servicios/ia-por-rubro", "/demos/turnos", "/industria"].includes(path) ? new Date("2026-12-28") :
+        ["/nosotros", "/casos", "/demos/whatsapp", "/industria", "/industria/manufactura", "/industria/logistica", "/servicios/videoanalitica"].includes(path) ? new Date("2026-12-24") :
         path.startsWith("/taller") || ["/evaluacion", "/servicios/ia-por-rubro", "/ia-para-pymes"].includes(path) ? new Date("2026-12-21") : revisionDiciembre19.has(path) ? new Date("2026-12-19") :
         actualizadas.has(path) || path.startsWith("/servicios/") || (path.startsWith("/industria/") && path !== "/industria/manufactura") ? new Date("2026-12-18") : ULTIMA_REVISION_ESTATICAS,
       changeFrequency,

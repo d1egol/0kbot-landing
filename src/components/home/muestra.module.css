@@ -1,0 +1,28 @@
+.muestra{max-width:34rem;margin:16px 0;border:1px solid #c3d3fc;background:#fff;border-radius:16px;overflow:hidden}
+.muestra>summary{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px!important;list-style:none}
+.muestra>summary::after{content:"+";font-size:21px;line-height:1}
+.muestra[open]>summary::after{content:"−"}
+.muestra summary:focus-visible{outline-offset:-4px}
+.muestra .ficha{padding:8px clamp(12px,2vw,21px) 22px;color:#0a1636}
+.nota{font:600 11px/1.4 var(--font-jetbrains-mono),monospace;letter-spacing:.04em;text-transform:uppercase;color:#2040a7}
+.ficha h3{font-size:clamp(24px,2vw,32px);font-weight:600;line-height:1.1;letter-spacing:-.04em;margin:12px 0}
+.ficha p{margin:9px 0}
+.pasos{display:flex;gap:5px;margin:15px 0;flex-wrap:wrap}
+.pasos button{flex:1;min-width:68px;min-height:58px;color:#143fc5;border:1px solid #b7cbf5;border-radius:12px;font-weight:600;font-size:14px}
+.pasos button[aria-pressed=true]{background:#143fea;color:white;border-color:#143fea}
+.pasos span{display:block;font-size:12px;font-weight:450}
+.calculo{margin:18px 0;background:#071533;color:white;border-radius:12px;padding:18px;font-variant-numeric:tabular-nums}
+.calculo label{display:flex;justify-content:space-between;gap:12px}
+.calculo input{display:block;width:100%;height:42px;accent-color:#7ee8de;cursor:pointer}
+.calculo div>strong{font-size:22px;letter-spacing:-.03em;color:#7ee8de}
+.calculo div p{font-size:14px!important;color:#deebff!important}
+.enlace{display:inline-flex;gap:7px;align-items:center;color:#113bd2;font-weight:600;min-height:44px}
+
+.plazo {display:block;font-weight:450;font-size:13px;line-height:1.4;color:#3f5579;margin-top:4px}
+.pasos button {min-height:82px;padding:6px 2px}
+.pasos b {display:block;font-size:13px;font-variant-numeric:tabular-nums;margin-top:4px}
+.ficha p.aclaracion {font-size:13px;color:#45516b}
+.detalle {border-left:2px solid #294fe6;padding-left:14px;margin-top:13px}
+.pasoInicial {color:#0d3270;padding:15px;border-radius:12px;background:#edf3ff}
+.pasoInicial p:last-child {margin-bottom:0}
+@media(max-width:380px){.pasos button{font-size:13px}.pasos span,.pasos b{font-size:11px}}

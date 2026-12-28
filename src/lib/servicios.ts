@@ -138,7 +138,7 @@ export const PUERTAS_PORTADA: Puerta[] = [
     plazo: "5 a 7 días hábiles",
     desde: "$290.000",
     precioFijo: true,
-    badge: `${CUPOS_DIAGNOSTICO_DICIEMBRE} cupos en dic · 100 % descontable`,
+    badge: "100 % descontable en 30 días",
   },
   {
     slug: "automatizacion",

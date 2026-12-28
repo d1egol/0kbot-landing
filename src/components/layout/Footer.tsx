@@ -1,3 +1,5 @@
+import AgendaDirecta from "@/components/ui/AgendaDirecta";
+import SeccionPie from "./SeccionPie";
 import Link from "next/link";
 import { Linkedin, Mail, MapPin } from "lucide-react";
 import { CONTACT_EMAIL, AGENDA_URL, BROCHURE_URL } from "@/lib/constants";
@@ -70,7 +72,7 @@ export default function Footer() {
   return (
     <footer className="bg-primary text-primary-foreground">
       <div className="container-wide py-16 md:py-20">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.35fr_repeat(5,minmax(0,1fr))] gap-10 lg:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.35fr_repeat(5,minmax(0,1fr))] gap-3 md:gap-10 lg:gap-6">
           {/* Brand */}
           <div>
             <h3 className="sr-only">0kbot</h3>
@@ -96,10 +98,7 @@ export default function Footer() {
 
           {/* Link columns */}
           {footerLinks.map((col) => (
-            <div key={col.title}>
-              <h4 className="font-heading font-semibold text-sm uppercase tracking-wider mb-4 text-primary-foreground/70">
-                {col.title}
-              </h4>
+            <SeccionPie key={col.title} titulo={col.title}>
               <ul className="space-y-2.5">
                 {col.links.map((link) => {
                   if (link.href === HREF_WHATSAPP) {
@@ -115,6 +114,10 @@ export default function Footer() {
                         </WhatsAppLink>
                       </li>
                     );
+                  }
+                  if (link.href === AGENDA_URL) {
+                    return <li key={link.label}><AgendaDirecta location="pie_contacto"
+                      className="text-sm text-primary-foreground/80 hover:text-primary-foreground">{link.label}</AgendaDirecta></li>;
                   }
                   const isDownload = link.href === BROCHURE_URL;
                   const isExternal = link.href.startsWith("http") || link.href.startsWith("mailto:");
@@ -142,7 +145,7 @@ export default function Footer() {
                   );
                 })}
               </ul>
-            </div>
+            </SeccionPie>
           ))}
         </div>
 
@@ -154,14 +157,11 @@ export default function Footer() {
             </a>{" "}
             — Respondemos en 24 hrs
           </p>
-          <Link
-            href={AGENDA_URL}
-            target="_blank"
-            rel="noopener noreferrer"
+          <AgendaDirecta location="pie"
             className="shrink-0 px-5 py-2.5 bg-accent-glow text-foreground text-sm font-bold rounded-lg hover:bg-accent-glow/90 transition-colors whitespace-nowrap"
           >
             Agendar 30 minutos
-          </Link>
+          </AgendaDirecta>
         </div>
 
         <div className="mt-8 pt-8 border-t border-primary-foreground/10 flex flex-col sm:flex-row justify-between items-center gap-4">

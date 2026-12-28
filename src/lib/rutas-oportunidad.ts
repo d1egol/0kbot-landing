@@ -8,3 +8,7 @@ export function rutaCaso(slug: string, tema: string, etapa: string = "diagnostic
   return rutaCatalogo + "#" + [slug, clave(tema), etapa].join("/");
 }
 
+
+export function evaluarCaso(slug: string, tema: string) {
+  return "/evaluacion#" + slug + "/" + clave(tema);
+}

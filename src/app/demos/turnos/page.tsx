@@ -94,7 +94,7 @@ export default function DemoTurnosPage() {
           <p className="text-white/75 font-body leading-relaxed">
             Partimos con un <strong>Diagnóstico operativo ($290.000 + IVA, precio fijo, 5 a 7 días hábiles)</strong>:
             mapeamos un proceso de tu planificación actual, cuantificamos al menos tres frentes de ahorro en pesos y
-            te entregamos una propuesta a precio cerrado. Hay 3 cupos en diciembre. El valor del diagnóstico es 100 %
+            te entregamos una propuesta a precio cerrado. Los 3 cupos de diciembre forman parte de los 5 del lanzamiento hasta el 31 de enero de 2027. Consulta disponibilidad. El valor del diagnóstico es 100 %
             descontable si avanzas con el proyecto dentro de 30 días, y si falta algún entregable comprometido te
             devolvemos el anticipo. La primera conversación de 30 minutos no tiene costo.
           </p>

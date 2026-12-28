@@ -1,0 +1,10 @@
+.ficha {border:1px solid #c4d1f2;border-radius:16px;margin-block:16px;color:#091333;background:#f4f7ff;overflow:hidden}
+.ficha summary {font-size:16px;font-weight:600;letter-spacing:-.02em;color:#123bd6;padding:16px;cursor:pointer}
+.cuerpo {padding:0 16px 16px}
+.cuerpo small {display:block;font-size:13px;color:#45516b;margin-bottom:9px}
+.fila {display:flex;gap:8px;justify-content:space-between;padding:10px 0;border-top:1px solid #cddaf1;font-size:15px;flex-wrap:wrap}
+.fila b {font-variant-numeric:tabular-nums;white-space:nowrap}
+.cuerpo button {background:#113cdb;color:white;min-height:44px;padding:10px 16px;border-radius:32px;font-size:15px;cursor:pointer;margin-top:8px}
+.cuerpo button:hover {background:#091333}
+.hallazgo {margin-top:14px;font-size:16px;line-height:1.45}
+.hallazgo p {margin:7px 0 0}

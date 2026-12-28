@@ -1,5 +1,7 @@
 "use client";
 
+import EjemploCaso from "@/components/home/EjemploCaso";
+
 import Link from "next/link";
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import {
@@ -9,7 +11,7 @@ import {
 } from "lucide-react";
 import { trackCTAClick } from "@/lib/analytics";
 import { AGENDA_URL } from "@/lib/constants";
-import { sectores } from "@/lib/oportunidades";
+import { sectores, origenEvaluacion } from "@/lib/oportunidades";
 import type { Sector } from "@/lib/madurez";
 import { pantalla, type Opcion } from "@/lib/orientacion";
 import s from "./madurez.module.css";
@@ -28,11 +30,11 @@ const leerRubro = () => window.location.hash.slice(1);
 const inicio = () => "";
 
 export default function Evaluacion() {
-  const slug = useSyncExternalStore(escuchar, leerRubro, inicio);
-  const sector = sectores.find(r => r.slug === slug);
+  const hash = useSyncExternalStore(escuchar, leerRubro, inicio);
+  const { slug, sector, indice } = origenEvaluacion(hash);
   return (
     <div className={s.fondo}>
-      {sector || slug === "otro" ? <Consulta key={slug} sector={sector} /> : (
+      {sector || slug === "otro" ? <Consulta key={hash} sector={sector} indice={indice} desdeIdeas={Boolean(sector && hash === sector.slug + "/ideas")} /> : (
         <div className={s.marco}>
           <header className={s.portada}>
             <p className={s.etiqueta}>Madurez digital e IA</p>
@@ -57,8 +59,23 @@ export default function Evaluacion() {
   );
 }
 
-function Consulta({ sector }: { sector?: Sector }) {
-  const [ruta, guardar] = useState<Opcion[]>([]);
+function Consulta({ sector, indice, desdeIdeas }: { sector?: Sector; indice: number; desdeIdeas: boolean }) {
+  const [ruta, guardar] = useState<Opcion[]>(() => {
+    if (desdeIdeas) {
+      const ideas = pantalla({ tipo: "inicio" }, sector).opciones?.find(o => o.destino.tipo === "ideas");
+      return ideas ? [ideas] : [];
+    }
+    if (!sector || indice < 0) return [];
+    const opcion = pantalla({ tipo: "ideas" }, sector).opciones?.[indice];
+    return opcion ? [opcion] : [];
+  });
+  const medido = useRef(false);
+  useEffect(() => {
+    if (indice >= 0 && !medido.current) {
+      medido.current = true;
+      trackCTAClick("iniciar", "evaluacion");
+    }
+  }, [indice]);
   const [copiado, copiar] = useState(false);
   const zona = useRef<HTMLDivElement>(null);
   const estado = ruta[ruta.length - 1]?.destino ?? { tipo: "inicio" };
@@ -132,7 +149,7 @@ function Consulta({ sector }: { sector?: Sector }) {
         {!inicio && <>
           <a href={AGENDA_URL} target="_blank" rel="noopener noreferrer" className={s.agenda}
             onClick={() => trackCTAClick("abrir_agenda", final ? "evaluacion_propuesta" : "evaluacion_preguntas")}>
-            Agendar reunión <ArrowUpRight size={19} aria-hidden />
+            {final ? "Revisar mi caso en 30 min" : "Agendar reunión"} <ArrowUpRight size={19} aria-hidden />
           </a>
           <p className={s.nota}>{!final && "30 minutos sin costo. "}Tus respuestas no se envían.</p>
         </>}
@@ -176,6 +193,7 @@ function Consulta({ sector }: { sector?: Sector }) {
             <strong>{estado.tipo === "resultado" && estado.medicion === 1 ? "Para comparar con tu indicador de cierre" : "Qué medir"}</strong>
             {vista.indicador}
           </p>}
+          {"caso" in estado && sector && <EjemploCaso tema={sector.casos[estado.caso].tema} />}
           {vista.demo && <Link className={s.demo} href={vista.demo[0]} target="_blank" rel="noopener noreferrer">
             {vista.demo[1]} <ArrowUpRight size={16} aria-hidden />
           </Link>}
@@ -206,9 +224,10 @@ function Consulta({ sector }: { sector?: Sector }) {
           </details>
         </>}
         <div className={s.controles}>
-          {inicio ? <a href="#rubros"><ArrowLeft size={16} aria-hidden /> Cambiar rubro</a> :
+          {indice >= 0 && ruta.length === 1 ? <a href={"#" + sector?.slug + "/ideas"}><ArrowLeft size={16} aria-hidden /> Cambiar problema</a> :
+          inicio ? <a href="#rubros"><ArrowLeft size={16} aria-hidden /> Cambiar rubro</a> :
             <button type="button" onClick={() => mover(ruta.slice(0,-1))}><ArrowLeft size={16} aria-hidden /> Volver</button>}
-          {final ? <button type="button" onClick={() => mover([])}><RotateCcw size={15} aria-hidden /> Reiniciar</button> : <span>Sin registro</span>}
+          {final ? <button type="button" onClick={() => { if (indice >= 0 && sector) window.location.hash = sector.slug; else mover([]); }}><RotateCcw size={15} aria-hidden /> Reiniciar</button> : <span>Sin registro</span>}
         </div>
       </section>
     </div>

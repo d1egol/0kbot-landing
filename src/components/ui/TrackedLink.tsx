@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { AGENDA_URL } from "@/lib/constants";
 import { trackCTAClick } from "@/lib/analytics";
 
 interface TrackedLinkProps {
@@ -25,7 +26,7 @@ export default function TrackedLink({
       href={href}
       prefetch={prefetch}
       className={className}
-      onClick={() => trackCTAClick(ctaName, location)}
+      onClick={() => trackCTAClick(href === AGENDA_URL ? "abrir_agenda" : ctaName, location)}
     >
       {children}
     </Link>
