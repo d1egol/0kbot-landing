@@ -97,7 +97,7 @@ export function EvaluacionProceso() {
         <p>Trae un ejemplo sin datos personales. En 30 minutos revisamos el primer paso y cómo medir el cambio. Tú decides si compartes tu resultado.</p>
         <div className={s.fila}>
           <a className={s.principal} href={AGENDA_URL} target="_blank" rel="noopener noreferrer"
-            onClick={() => trackCTAClick("Agendar 30 minutos", "evaluacion_proceso")}>
+            onClick={() => trackCTAClick("abrir_agenda", "evaluacion_proceso")}>
             Agendar sin costo <ArrowUpRight size={18}/>
           </a>
           <button className={s.secundario} type="button" onClick={() => {
@@ -171,7 +171,7 @@ export function EvaluacionProceso() {
 export function AgendaProceso({ origen, lateral = false }: { origen: string; lateral?: boolean }) {
   return <a href={AGENDA_URL} target="_blank" rel="noopener noreferrer"
     className={lateral ? "block text-center bg-primary text-white px-4 py-2.5 rounded-lg text-sm font-semibold hover:bg-accent transition-colors" : "not-prose " + s.principal + " !text-white"}
-    onClick={() => trackCTAClick("Agendar 30 minutos", origen)}>
+    onClick={() => trackCTAClick("abrir_agenda", origen)}>
     {lateral ? "Agendar 30 minutos sin costo ↗" : <>Agendar 30 minutos sin costo <ArrowUpRight size={18} /></>}
   </a>;
 }

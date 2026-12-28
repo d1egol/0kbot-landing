@@ -100,9 +100,13 @@ export default function IndustriaHubPage() {
               ¿Cuánto demora confirmar un pedido? Medimos el tiempo entre la consulta de ventas y la respuesta de bodega.
               Luego probamos un cambio y comparamos pedidos similares.
             </p>
+            <TrackedLink href="/casos/bodegas-inventario" ctaName="inventario" location="industria"
+              className="mt-4 block py-2 font-semibold text-primary hover:underline">
+              Ver cómo calcular el stock disponible para un pedido →
+            </TrackedLink>
             <TrackedLink href="/evaluacion" ctaName="evaluar" location="industria"
               className="mt-5 inline-flex items-center gap-2 py-3 font-semibold text-primary hover:underline">
-              Descubre qué podrías mejorar en tu empresa <ArrowRight size={17} />
+              Encontrar una mejora para mi rubro <ArrowRight size={17} />
             </TrackedLink>
             <Link href="/servicios/ia-por-rubro" className="block py-2 font-semibold text-primary underline underline-offset-4">
               Explora proyectos de IA y automatización en 12 rubros →

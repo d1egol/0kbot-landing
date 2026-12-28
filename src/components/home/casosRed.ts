@@ -15,12 +15,12 @@ type Caso = {
 export const casos: Record<Area, Caso> = {
   Clientes: {
     titulo: "Un pedido por correo", dato: "Solicitud", color: "#65f4cc",
-    hitos: ["Correo recibido", "Pedido revisado", "Retiro confirmado"],
+    hitos: ["Correo recibido", "Pedido revisado", "Stock revisado"],
     invitacion: "Conversemos sobre cómo responder a tus clientes a tiempo.",
     entrada: "La IA extrae productos y cantidades del correo. El pedido queda en tu sistema para revisión.",
     destinos: [
       { area: "Servicios", accion: "El equipo revisa los datos contra el correo original y pide lo que falta." },
-      { area: "Operaciones", accion: "Bodega verifica el stock y reserva la carga. El cliente recibe el horario de retiro." },
+      { area: "Operaciones", accion: "Bodega confirma el stock. Si faltan unidades, consulta al cliente antes de reservar el retiro." },
     ],
   },
   Proveedores: {
@@ -75,3 +75,9 @@ export const casos: Record<Area, Caso> = {
   },
 };
 
+
+// La misma tarea debe acompañar a la persona hasta el simulador.
+export const escenarios: Record<Area, string> = {
+  Clientes: "pedidos", Proveedores: "facturas", Servicios: "atencion",
+  "RR. HH.": "demo", Finanzas: "abonos", Operaciones: "pedidos",
+};

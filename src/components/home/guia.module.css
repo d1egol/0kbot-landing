@@ -84,3 +84,17 @@
   .panel strong {font-size:clamp(16px,4.6vw,22px)}
   .camara img {aspect-ratio:2.35}
 }
+
+.stock .criterio {max-width:44ch;font-size:clamp(15px,1.15vw,18px);line-height:1.5;color:#45516b;margin-top:18px}
+.lectura p {display:flex;justify-content:space-between;gap:12px;padding-block:9px}
+.lectura b{color:#123bd6}
+.citaStock{display:flex;flex-wrap:wrap;align-items:center;gap:7px 12px;margin:16px 0}
+.citaStock span,.panel .valorStock {font-size:14px;color:#405170}
+.guia .stock.inicio .citaStock a {text-align:center;font-size:15px;letter-spacing:-.02em;padding:12px 17px}
+.consultaStock {border-top:1px solid var(--linea);margin-top:8px}
+.consultaStock summary {cursor:pointer;font-size:15px;padding:13px 0;font-weight:600;color:#123bd6}
+.consultaStock div {display:flex;flex-wrap:wrap;gap:5px}
+.consultaStock button {padding:6px 11px;border:1px solid #a7bde7;text-decoration:none;border-radius:24px;font-size:14px}
+.consultaStock button[aria-pressed=true] {color:white;background:#123bd6}
+.consultaStock p {margin:12px 0}
+.panel .valorStock {border-top:1px solid var(--linea);padding-top:14px;line-height:1.4}

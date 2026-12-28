@@ -5,7 +5,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ArrowUpRight, Menu, X } from "lucide-react";
 import { LazyMotion, domAnimation, m, AnimatePresence } from "framer-motion";
-import OpenModalButton from "@/components/ui/OpenModalButton";
+import AgendaDirecta from "@/components/ui/AgendaDirecta";
 import { trackCTAClick, trackMobileMenuOpen } from "@/lib/analytics";
 import Logo from "@/components/ui/Logo";
 
@@ -103,9 +103,9 @@ export default function Navbar() {
         <div className="enlaces">
           {enlaces.map(i => <a key={i.href} href={i.href} aria-current={pathname === i.href ? "page" : undefined}>{i.label}</a>)}
         </div>
-        <OpenModalButton location="navbar" className="conversar" onBeforeOpen={() => setMobileOpen(false)}>
+        <AgendaDirecta location="navbar" className="conversar" onBeforeOpen={() => setMobileOpen(false)}>
           Hablemos <ArrowUpRight size={18} aria-hidden />
-        </OpenModalButton>
+        </AgendaDirecta>
         <button id="menu-inicio" onClick={toggleMobile} aria-label={mobileOpen ? "Cerrar menú" : "Abrir menú"}
           aria-expanded={mobileOpen} aria-controls="enlaces-inicio">
           {mobileOpen ? <X /> : <Menu />}
@@ -155,12 +155,12 @@ export default function Navbar() {
         </div>
 
         <div className="hidden lg:flex items-center gap-3">
-          <OpenModalButton
+          <AgendaDirecta
             location="navbar_desktop"
             className="px-5 py-2.5 bg-primary text-primary-foreground text-sm font-semibold rounded-full hover:bg-primary/90 transition-colors shadow-sm"
           >
             Agendar 30 min
-          </OpenModalButton>
+          </AgendaDirecta>
         </div>
 
         {/* Mobile toggle */}
@@ -203,12 +203,12 @@ export default function Navbar() {
                     </Link>
                   );
                 })}
-                <OpenModalButton
+                <AgendaDirecta
                   location="navbar_mobile"
                   className="mt-2 px-5 py-3.5 bg-primary text-primary-foreground text-sm font-semibold rounded-xl hover:bg-primary/90 transition-colors text-center w-full shadow-sm"
                 >
                   Agendar 30 min
-                </OpenModalButton>
+                </AgendaDirecta>
               </div>
             </m.div>
           )}

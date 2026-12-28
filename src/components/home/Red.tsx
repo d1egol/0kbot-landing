@@ -2,7 +2,7 @@ import { useEffect, useRef, type CSSProperties } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { LogoMarca } from "@/components/ui/Logo";
 
-import { areas, casos, type Area } from "./casosRed";
+import { areas, casos, escenarios, type Area } from "./casosRed";
 import { useExperiencia } from "./Experiencia";
 
 function Rama({ indice, rol }: { indice: number; rol: "origen" | "destino" | "fondo" }) {
@@ -85,7 +85,7 @@ export default function Red() {
             )}</ol>
             <div className="acciones-caso">
               <a href="#contacto" onClick={() => elegir(origen)}>Conversar sobre este caso ↓</a>
-              <a href="/simulador">Simular horas y costos <ArrowUpRight aria-hidden size={18} /></a>
+              <a href={"/simulador#" + escenarios[origen]}>{origen === "RR. HH." ? "Simular turnos" : "Simular horas y costos"} <ArrowUpRight aria-hidden size={18} /></a>
             </div>
           </div>
         </div>

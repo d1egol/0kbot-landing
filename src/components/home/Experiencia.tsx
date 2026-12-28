@@ -1,10 +1,41 @@
 "use client";
 
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
+import type { Rubro } from "./rubros";
 import type { Area } from "./casosRed";
 
-type Sesion = {
-  interes: Area | null;
+import { explorar, guardarFoco, leerFoco, type Foco } from "@/lib/interes";
+import { trackEvent } from "@/lib/analytics";
+
+// La entrada del historial solo conserva opciones públicas del catálogo.
+// Volver a la portada desde otra pestaña o una visita nueva no atribuye interés.
+const marca = "0kbot:interes";
+const inicial = () => "";
+const actual = () => typeof history.state?.[marca] === "string" ? history.state[marca] as string : "";
+function observar(cambio: () => void) {
+  let previo = actual();
+  const refrescar = () => {
+    // Un ancla nativa del mismo documento puede crear una entrada sin estado.
+    if (!history.state && previo) history.replaceState({ [marca]: previo }, "");
+    previo = actual();
+    cambio();
+  };
+  window.addEventListener("popstate", refrescar);
+  window.addEventListener("hashchange", refrescar);
+  window.addEventListener(marca, refrescar);
+  return () => {
+    window.removeEventListener("popstate", refrescar);
+    window.removeEventListener("hashchange", refrescar);
+    window.removeEventListener(marca, refrescar);
+  };
+}
+function recordar(foco: Foco) {
+  history.replaceState({ ...history.state, [marca]: guardarFoco(foco) }, "");
+  window.dispatchEvent(new Event(marca));
+}
+
+type Sesion = Foco & {
+  elegirCaso: (rubro: Rubro, problema?: Rubro["problemas"][number]) => void;
   elegir: (area: Area) => void;
   liviano: boolean;
   pausa: boolean;
@@ -19,8 +50,15 @@ export function useExperiencia() {
 }
 
 export default function Experiencia({ children }: { children: ReactNode }) {
-  // La selección explícita solo vive en esta vista. El ejemplo inicial no implica interés.
-  const [interes, elegir] = useState<Area | null>(null);
+  const foco = leerFoco(useSyncExternalStore(observar, actual, inicial));
+  function elegir(area: Area) {
+    recordar({ ...foco, interes: area, ultimo: "area" });
+  }
+  function elegirCaso(rubro: Rubro, problema?: Rubro["problemas"][number]) {
+    const siguiente = explorar(foco, rubro, problema);
+    recordar(siguiente.foco);
+    if (siguiente.evento) trackEvent(siguiente.evento, { location: "rubros" });
+  }
   const [liviano, simplificar] = useState(true);
   const [pausa, pausar] = useState(false);
 
@@ -35,7 +73,7 @@ export default function Experiencia({ children }: { children: ReactNode }) {
   }, []);
 
   return (
-    <Contexto.Provider value={{ interes, elegir, liviano, pausa, alternar: () => pausar(p => !p) }}>
+    <Contexto.Provider value={{ ...foco, elegir, elegirCaso, liviano, pausa, alternar: () => pausar(p => !p) }}>
       <div className="inicio-micelio" data-animar={!liviano && !pausa}>{children}</div>
     </Contexto.Provider>
   );

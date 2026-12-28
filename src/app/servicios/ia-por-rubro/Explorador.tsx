@@ -1,5 +1,7 @@
 "use client";
 
+import EjemploCaso from "@/components/home/EjemploCaso";
+
 import { useSyncExternalStore } from "react";
 import Image from "next/image";
 import Link from "next/link";
@@ -8,7 +10,7 @@ import { ArrowUpRight, ArrowRight, ArrowDown, Snowflake, Forklift, Truck, Utensi
 import { paquetes, rutaEvaluacion, sectores, seleccion } from "@/lib/oportunidades";
 import { rutaCaso } from "@/lib/rutas-oportunidad";
 import type { Puerta } from "@/lib/servicios";
-import OpenModalButton from "@/components/ui/OpenModalButton";
+import AgendaDirecta from "@/components/ui/AgendaDirecta";
 import s from "./catalogo.module.css";
 
 const simbolos: Partial<Record<string, LucideIcon>> = {
@@ -99,6 +101,7 @@ export default function Explorador({ diagnostico }: { diagnostico: Puerta }) {
             <div><p>{sector.nombre}</p><h3 id="pregunta" aria-live="polite" aria-atomic="true">{caso.problema}</h3></div>
           </div>
           <p className={s.propuesta}>{caso.propuesta}</p>
+          <EjemploCaso tema={caso.tema} />
           <dl className={s.datos}>
             <div><dt><Database aria-hidden />Datos de partida</dt><dd>{caso.datos}</dd></div>
             <div><dt><ChartNoAxesCombined aria-hidden />Cómo medirlo</dt><dd>{caso.indicador}</dd></div>
@@ -124,7 +127,7 @@ export default function Explorador({ diagnostico }: { diagnostico: Puerta }) {
             <p className={s.precio}>{condiciones}</p>
             {paquete.id === "diagnostico" && <details><summary>Condiciones del diagnóstico</summary><p>{diagnostico.detalle} <Link href="/#servicios">Ver cupos y condiciones →</Link></p></details>}
             <div className={s.acciones}>
-              <OpenModalButton className={s.cita} location={"ia_" + sector.slug + "_" + paquete.id}>Hablemos 30 minutos <ArrowUpRight size={18} aria-hidden /></OpenModalButton>
+              <AgendaDirecta className={s.cita} location={"ia_" + sector.slug + "_" + paquete.id}>Hablemos 30 minutos <ArrowUpRight size={18} aria-hidden /></AgendaDirecta>
               <button type="button" onClick={descargar}><Download size={17} aria-hidden /> Guardar ficha</button>
             </div>
             <small>En la primera reunión basta con describir un ejemplo. Guarda la ficha para revisarla con tu equipo.</small>

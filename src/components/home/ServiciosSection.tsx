@@ -1,9 +1,9 @@
 import Link from "next/link";
+import MuestraDiagnostico from "./MuestraDiagnostico";
 import { rutasServicio } from "@/lib/guias";
-import OpenModalButton from "@/components/ui/OpenModalButton";
+import AgendaDirecta from "@/components/ui/AgendaDirecta";
 import {
   CONDICIONES_DIAGNOSTICO,
-  CUPOS_DIAGNOSTICO_DICIEMBRE,
   CUPOS_LANZAMIENTO,
   FIN_LANZAMIENTO,
   PUERTAS_PORTADA,
@@ -21,16 +21,16 @@ export default function ServiciosSection() {
         <p className="leyenda"><span /> Servicios</p>
         <h2>Precios y plazos.</h2>
         <p>Acordamos el alcance y el precio antes de empezar. Valores netos más IVA. Factura 0kbot Consulting SpA.</p>
-        <details>
+        <MuestraDiagnostico />
+        <details id="condiciones-diagnostico">
           <summary>Condiciones de lanzamiento</summary>
-          <p>{CUPOS_DIAGNOSTICO_DICIEMBRE} cupos de diagnóstico en diciembre,
-            dentro de {CUPOS_LANZAMIENTO} cupos totales hasta el {FIN_LANZAMIENTO}.</p>
+          <p>El lanzamiento contempla {CUPOS_LANZAMIENTO} cupos en total hasta el {FIN_LANZAMIENTO}. Consulta disponibilidad.</p>
           <p>{CONDICIONES_DIAGNOSTICO} El caso puede quedar confidencial.</p>
         </details>
         <Link href="/servicios/ia-por-rubro" className="flex w-fit py-3 text-[#123bd6] underline underline-offset-4">
           ¿Por dónde partir con IA en mi rubro? →
         </Link>
-        <OpenModalButton location="servicios" className="enlace-cita">Conversemos 30 minutos ↗</OpenModalButton>
+        <AgendaDirecta location="servicios" className="enlace-cita">Revisar mi proceso sin costo · 30 min ↗</AgendaDirecta>
       </div>
       <ul>
         {PUERTAS_PORTADA.map(s => (
@@ -51,7 +51,7 @@ export default function ServiciosSection() {
               </> : <>
                 <p><strong>{s.precioFijo ? "Precio fijo" : "Plazo estimado"} · {s.plazo}</strong></p>
                 <p>{s.corto}</p>
-                <p>{s.detalle}</p>
+                {s.slug === "radiografia" ? <p>Revisamos el proceso con tu equipo. Si contratas el proyecto dentro de 30 días, descontamos el diagnóstico completo. La garantía cubre la entrega acordada.</p> : <p>{s.detalle}</p>}
               </>}
               <p><Link className="text-[#123bd6] underline underline-offset-4" href={rutasServicio[s.slug]}>
                 {s.slug === "diseno-a-medida" ? "Conocer la videoanalítica" : "Ver cómo funciona"} →
