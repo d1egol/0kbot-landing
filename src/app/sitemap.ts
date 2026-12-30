@@ -28,6 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/demos/cadena-de-frio", priority: 0.85, changeFrequency: "monthly" },
     { path: "/demos/whatsapp", priority: 0.85, changeFrequency: "monthly" },
     { path: "/contacto", priority: 0.9, changeFrequency: "monthly" },
+    { path: "/labs", priority: 0.8, changeFrequency: "monthly" },
     { path: "/nosotros", priority: 0.75, changeFrequency: "monthly" },
     { path: "/evaluacion", priority: 0.85, changeFrequency: "monthly" },
     { path: "/servicios/ia-por-rubro", priority: 0.9, changeFrequency: "monthly" },
@@ -69,8 +70,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter(({ path }) => !estaRedirigida(path))
     .map(({ path, priority, changeFrequency }) => ({
       url: `${baseUrl}${path}`,
-      lastModified: ["", "/evaluacion", "/simulador", "/servicios/ia-por-rubro", "/demos/turnos", "/industria"].includes(path) ? new Date("2026-12-28") :
-        ["/nosotros", "/casos", "/demos/whatsapp", "/industria", "/industria/manufactura", "/industria/logistica", "/servicios/videoanalitica"].includes(path) ? new Date("2026-12-24") :
+      lastModified: ["/labs", "/nosotros", "/demos/turnos", ""].includes(path) ? new Date("2026-12-30") :
+        ["/evaluacion", "/simulador", "/servicios/ia-por-rubro", "/industria"].includes(path) ? new Date("2026-12-28") :
+        ["/casos", "/demos/whatsapp", "/industria", "/industria/manufactura", "/industria/logistica", "/servicios/videoanalitica"].includes(path) ? new Date("2026-12-24") :
         path.startsWith("/taller") || ["/evaluacion", "/servicios/ia-por-rubro", "/ia-para-pymes"].includes(path) ? new Date("2026-12-21") : revisionDiciembre19.has(path) ? new Date("2026-12-19") :
         actualizadas.has(path) || path.startsWith("/servicios/") || (path.startsWith("/industria/") && path !== "/industria/manufactura") ? new Date("2026-12-18") : ULTIMA_REVISION_ESTATICAS,
       changeFrequency,

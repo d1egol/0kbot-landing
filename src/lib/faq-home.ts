@@ -16,7 +16,7 @@ export const FAQ_HOME: PreguntaFAQ[] = [
     respuesta:
       "Depende de lo que necesites, siempre con precio cerrado antes de partir. El diagnóstico operativo cuesta $290.000 + IVA, incluye un mapa del proceso y una propuesta cerrada. La primera conversación de 30 minutos no tiene costo. " +
       "El lanzamiento contempla " + CUPOS_LANZAMIENTO + " cupos en total hasta el " + FIN_LANZAMIENTO +
-      ", incluidos los " + CUPOS_DIAGNOSTICO_DICIEMBRE + " cupos de diciembre. Confirma la disponibilidad. " + CONDICIONES_DIAGNOSTICO,
+      ", incluidos los " + CUPOS_DIAGNOSTICO_DICIEMBRE + " cupos anunciados en diciembre. Confirma la disponibilidad. " + CONDICIONES_DIAGNOSTICO,
   },
   {
     pregunta: "¿Sirve para mi rubro?",

@@ -20,7 +20,7 @@ export default function ServiciosSection() {
       <div className="condiciones">
         <p className="leyenda"><span /> Servicios</p>
         <h2>Precios y plazos.</h2>
-        <p>Acordamos el alcance y el precio antes de empezar. Valores netos más IVA. Factura 0kbot Consulting SpA.</p>
+        <p>Precio y alcance acordados de antemano. Factura 0kbot Consulting SpA.</p>
         <MuestraDiagnostico />
         <details id="condiciones-diagnostico">
           <summary>Condiciones de lanzamiento</summary>
@@ -28,9 +28,9 @@ export default function ServiciosSection() {
           <p>{CONDICIONES_DIAGNOSTICO} El caso puede quedar confidencial.</p>
         </details>
         <Link href="/servicios/ia-por-rubro" className="flex w-fit py-3 text-[#123bd6] underline underline-offset-4">
-          ¿Por dónde partir con IA en mi rubro? →
+          IA por rubro →
         </Link>
-        <AgendaDirecta location="servicios" className="enlace-cita">Revisar mi proceso sin costo · 30 min ↗</AgendaDirecta>
+        <AgendaDirecta location="servicios" className="enlace-cita">Agendar 30 min sin costo ↗</AgendaDirecta>
       </div>
       <ul>
         {PUERTAS_PORTADA.map(s => (
