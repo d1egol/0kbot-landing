@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { guias, rutasServicio } from "@/lib/guias";
 import { enfoques, rubros } from "./rubros";
+import SerieIndustrial from "./SerieIndustrial";
 import css from "./guia.module.css";
 import { AGENDA_URL } from "@/lib/constants";
 import TrackedLink from "@/components/ui/TrackedLink";
@@ -75,6 +76,7 @@ export function GuiaSector({ slug }: { slug: string }) {
         </details>
       )}</div>
     </section>
+    {(slug === "logistica" || slug === "acuicultura") && <SerieIndustrial rubro={slug} />}
     {slug === "logistica" && <section id="inventario" className={css.cuerpo + " " + css.stock}>
       <h2>¿Cuánta carga puedes comprometer hoy?</h2>
       <div><p>Compara lo que hay en bodega con lo reservado y lo que sigue en control de calidad.</p>

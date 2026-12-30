@@ -1,5 +1,6 @@
 import TrackedLink from "@/components/ui/TrackedLink";
 import type { Metadata } from "next";
+import SerieIndustrial from "@/components/home/SerieIndustrial";
 import Experiencia from "@/components/home/Experiencia";
 import HeroSection from "@/components/home/HeroSection";
 import RubrosSection from "@/components/home/RubrosSection";
@@ -54,6 +55,7 @@ export default function HomePage() {
       <Experiencia>
         <HeroSection />
         <RubrosSection />
+        <SerieIndustrial />
         <aside className="terreno" aria-labelledby="titulo-terreno">
           <div>
             <p className="leyenda"><span /> Experiencia en terreno</p>
