@@ -51,7 +51,7 @@ export function BlogCard({ post, featured = false, className }: BlogCardProps) {
                 />
               </div>
 
-              <h2 className="font-heading text-2xl md:text-3xl font-bold mb-3 group-hover:text-accent-glow transition-colors leading-tight">
+              <h2 className="font-heading text-2xl md:text-3xl font-bold mb-3 group-hover:text-blue-100 transition-colors leading-tight">
                 {post.title}
               </h2>
 
@@ -60,7 +60,7 @@ export function BlogCard({ post, featured = false, className }: BlogCardProps) {
               </p>
 
               <div className="flex items-center justify-between">
-                <div className="flex items-center gap-4 text-white/60 text-sm">
+                <div className="flex items-center gap-4 text-white/85 text-sm">
                   <span className="flex items-center gap-1.5">
                     <Calendar className="w-3.5 h-3.5" />
                     {formatDate(post.date)}
@@ -70,7 +70,7 @@ export function BlogCard({ post, featured = false, className }: BlogCardProps) {
                     {post.readingTime}
                   </span>
                 </div>
-                <span className="flex items-center gap-1 text-accent-glow font-medium text-sm group-hover:gap-2 transition-all">
+                <span className="flex items-center gap-1 text-blue-100 font-medium text-sm group-hover:gap-2 transition-all">
                   Leer más <ArrowRight className="w-4 h-4" />
                 </span>
               </div>
