@@ -1,4 +1,4 @@
-import TrackedLink from "@/components/ui/TrackedLink";
+import Senales from "@/components/home/Senales";
 import type { Metadata } from "next";
 import SerieIndustrial from "@/components/home/SerieIndustrial";
 import Experiencia from "@/components/home/Experiencia";
@@ -54,22 +54,9 @@ export default function HomePage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(serviciosJsonLd) }} />
       <Experiencia>
         <HeroSection />
+        <Senales />
         <RubrosSection />
         <SerieIndustrial />
-        <aside className="terreno" aria-labelledby="titulo-terreno">
-          <div>
-            <p className="leyenda"><span /> Experiencia en terreno</p>
-            <h2 id="titulo-terreno">De la cámara a la decisión.</h2>
-          </div>
-          <div>
-            <p>Antes de fundar 0kbot, Diego López participó en la implementación de una sala de CCTV y en la instalación de cámaras en una operación portuaria.</p>
-            <p>Esa experiencia guía lo que preguntamos hoy en una planta. Si se detiene una línea, ¿qué debe detectar la cámara y cuándo conviene avisar al supervisor?</p>
-            <div className="terreno-links">
-              <TrackedLink href="/servicios/videoanalitica" ctaName="video" location="terreno">Probar la simulación de packing →</TrackedLink>
-              <TrackedLink href="/nosotros" ctaName="equipo" location="terreno">Conocer a Diego →</TrackedLink>
-            </div>
-          </div>
-        </aside>
         <ServiciosSection />
         <div className="consultas editorial">
           <section aria-label="Sobre el proyecto" className="proyecto">

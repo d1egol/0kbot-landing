@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import DemoTurnos from "@/components/demos/DemoTurnos";
 import OpenModalButton from "@/components/ui/OpenModalButton";
+import { CUPOS_LANZAMIENTO, FIN_LANZAMIENTO } from "@/lib/servicios";
 import TrackedLink from "@/components/ui/TrackedLink";
 import WhatsAppLink from "@/components/ui/WhatsAppLink";
 import { OG_DEFAULT_IMAGES } from "@/lib/seo";
@@ -73,9 +74,8 @@ export default function DemoTurnosPage() {
             con dos días libres seguidos por persona y 40 horas a la semana. La demanda que ingresas se calcula en tu navegador y no se envía a ningún servidor.
           </p>
           <p className="text-sm text-muted-foreground font-body leading-relaxed">
-            Esta es una versión simplificada en el navegador. En proyectos reales en Chile (seguridad privada, aseo,
-            logística o centros de atención) modelamos jornada de 42 horas (Ley 21.561), rachas máximas de días seguidos,
-            estabilidad de turno, descansos mínimos y domingos libres.
+            En un piloto podemos incorporar tus reglas de jornada, descansos, rotación y domingos libres.
+            Primero revisamos esas condiciones con tu equipo.
           </p>
         </div>
       </section>
@@ -92,18 +92,22 @@ export default function DemoTurnosPage() {
             ¿Y con las reglas de tu operación?
           </h2>
           <p className="text-white/75 font-body leading-relaxed">
-            Partimos con un <strong>Diagnóstico operativo ($290.000 + IVA, precio fijo, 5 a 7 días hábiles)</strong>:
-            mapeamos un proceso de tu planificación actual, cuantificamos al menos tres frentes de ahorro en pesos y
-            te entregamos una propuesta a precio cerrado. Los 3 cupos de diciembre forman parte de los 5 del lanzamiento hasta el 31 de enero de 2027. Consulta disponibilidad. El valor del diagnóstico es 100 %
-            descontable si avanzas con el proyecto dentro de 30 días, y si falta algún entregable comprometido te
-            devolvemos el anticipo. La primera conversación de 30 minutos no tiene costo.
+            En la primera reunión de 30 minutos revisamos tu caso sin costo.
+            Si decides avanzar, el <strong>diagnóstico operativo cuesta $290.000 + IVA y toma de 5 a 7 días hábiles</strong>.
+            Mapeamos un proceso, estimamos al menos tres oportunidades de ahorro potencial en pesos y entregamos una propuesta a precio cerrado.
           </p>
+          <details className="mt-4 text-white/90">
+            <summary className="cursor-pointer py-2">Condiciones del diagnóstico</summary>
+            <p>El lanzamiento contempla {CUPOS_LANZAMIENTO} cupos en total hasta el {FIN_LANZAMIENTO}, incluidos los 3 cupos anunciados en diciembre. Consulta disponibilidad.</p>
+            <p>Si contratas el proyecto dentro de 30 días, descontamos el 100 % del valor del diagnóstico.
+              Si a la fecha pactada falta un entregable comprometido, no cobramos el saldo y devolvemos el anticipo.</p>
+          </details>
           <div className="flex flex-col sm:flex-row gap-3 justify-center">
             <OpenModalButton
               location="demo_turnos"
               className="inline-flex items-center justify-center px-6 py-3 bg-white text-primary rounded-md font-semibold font-body text-sm hover:bg-white/90 transition-colors"
             >
-              Agendar 30 minutos →
+              Solicitar reunión de 30 min →
             </OpenModalButton>
             <WhatsAppLink
               ctaName="Escribir por WhatsApp"

@@ -27,6 +27,7 @@ const footerLinks = [
     title: "Empresa",
     links: [
       { label: "Nosotros", href: "/nosotros" },
+      { label: "0kbot Labs", href: "/labs" },
       { label: "Evaluación por rubro", href: "/evaluacion" },
       { label: "Preguntas frecuentes", href: "/#preguntas" },
       { label: "Cómo trabajamos", href: "/#como-trabajamos" },

@@ -2,7 +2,9 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { guias, rutasServicio } from "@/lib/guias";
-import { enfoques, rubros } from "./rubros";
+import { rubros } from "./rubros";
+import Enfoques from "./Enfoques";
+import Senales from "./Senales";
 import SerieIndustrial from "./SerieIndustrial";
 import css from "./guia.module.css";
 import { AGENDA_URL } from "@/lib/constants";
@@ -49,52 +51,53 @@ function Cabecera({ imagen, titulo, resumen, industria, children }: {
       <p>{resumen}</p>
       {children}
     </div>
-    <Image src={"/red/" + imagen + ".webp"} alt="" width={720} height={480} priority
+    <Image src={(industria ? "/visual/" : "/red/") + imagen + ".webp"} alt="" width={industria ? 1280 : 720} height={industria ? 720 : 480} priority
       sizes="(max-width:760px) 90vw, 40vw" />
   </header>;
 }
 
 export function GuiaSector({ slug }: { slug: string }) {
   const r = sector(slug);
-  return <div className={css.guia}>
-    <Cabecera imagen={slug} titulo={r.nombre} resumen={r.medicion} industria>
-      {slug === "logistica" && <div><Link href="/casos/bodegas-inventario">Probar el control de inventario →</Link></div>}
-      <TrackedLink href={"/evaluacion#" + slug} ctaName="evaluar" location={"industria_" + slug}>Evaluar mi operación →</TrackedLink>
-    </Cabecera>
-    <section className={css.cuerpo}>
-      <div><h2>Tres problemas que puedes abordar.</h2>
-        <p>Ejemplos de cómo aplicar la automatización en {r.nombre.toLowerCase()}. Elige una situación para explorar las alternativas.</p>
-        <TrackedLink href={AGENDA_URL} ctaName="Agendar 30 minutos" location={"industria_"+slug}>Agendar 30 minutos sin costo ↗</TrackedLink>
-      </div>
-      <div>{r.problemas.map((p, i) =>
-        <details key={p.tema} open={i === 0}>
-          <summary>{p.tema}</summary>
-          <p>{p.problema}</p>
-          <dl>{enfoques.map(([k, titulo]) =>
-            <div key={k}><dt><Link href={destinos[k]}>{titulo} →</Link></dt><dd>{p[k]}</dd></div>
-          )}</dl>
-        </details>
-      )}</div>
-    </section>
-    {(slug === "logistica" || slug === "acuicultura") && <SerieIndustrial rubro={slug} />}
-    {slug === "logistica" && <section id="inventario" className={css.cuerpo + " " + css.stock}>
-      <h2>¿Cuánta carga puedes comprometer hoy?</h2>
-      <div><p>Compara lo que hay en bodega con lo reservado y lo que sigue en control de calidad.</p>
-        <Link href="/casos/bodegas-inventario">Probar el cálculo de stock disponible →</Link></div>
-    </section>}
-    {(slug === "logistica" || slug === "agro") && <section className={css.cuerpo}>
-      <div>
-        <h2>Una alerta de frío, dos cámaras y cuatro pallets.</h2>
-        <Link href="/demos/cadena-de-frio">Probar el simulador de cadena de frío →</Link>
-      </div>
-      <div>
-        <p>Una carga cambió de cámara mientras el sensor registraba una desviación. Reconstruye el movimiento y prueba cómo una espera cambia la prioridad de despacho.</p>
-        <Link href="/blog/trazabilidad-cadena-de-frio">Cómo cruzar temperatura e inventario por lote →</Link>
-      </div>
-    </section>}
-    <nav aria-label="Otras industrias">{rubros.filter(d => d !== r).map(d =>
-      <Link key={d.slug} href={d.ruta}>{d.nombre} ↗</Link>)}</nav>
-  </div>;
+  const casoSensor = slug === "logistica" ? "bodega" : slug === "agro" ? "packing" :
+    slug === "acuicultura" ? "frio" : null;
+  return <>
+    <div className={css.guia}>
+      <Cabecera imagen={slug} titulo={r.nombre} resumen={r.medicion} industria>
+        {casoSensor && <div><a href="#sensores">Probar la simulación ↓</a></div>}
+        {slug === "logistica" && <div><Link href="/casos/bodegas-inventario">Probar el control de inventario →</Link></div>}
+        <TrackedLink href={"/evaluacion#" + slug} ctaName="evaluar" location={"industria_" + slug}>Evaluar mi operación →</TrackedLink>
+      </Cabecera>
+      <section className={css.cuerpo}>
+        <div><h2>¿Qué quieres mejorar?</h2>
+          <TrackedLink href={AGENDA_URL} ctaName="Agendar 30 minutos" location={"industria_"+slug}>Agendar 30 minutos sin costo ↗</TrackedLink>
+        </div>
+        <div>{r.problemas.map((p, i) =>
+          <details name="situacion" key={p.tema} open={i === 0}>
+            <summary>{p.tema}</summary>
+            <p>{p.problema}</p>
+            <Enfoques caso={p} destinos={destinos} />
+          </details>
+        )}</div>
+      </section>
+    </div>
+    {casoSensor && <Senales inicial={casoSensor} />}
+    <div className={css.guia}>
+      {(slug === "logistica" || slug === "acuicultura") && <SerieIndustrial rubro={slug} />}
+      {slug === "logistica" && <section id="inventario" className={css.cuerpo + " " + css.stock}>
+        <h2>¿Qué stock puedes prometer?</h2>
+        <div><Link href="/casos/bodegas-inventario">Calcular stock disponible →</Link></div>
+      </section>}
+      {(slug === "logistica" || slug === "agro") && <section className={css.cuerpo}>
+        <h2>¿Qué lote estuvo expuesto?</h2>
+        <div>
+          <Link href="/demos/cadena-de-frio">Simular la cadena de frío →</Link><br />
+          <Link href="/blog/trazabilidad-cadena-de-frio">Cruzar temperatura e inventario →</Link>
+        </div>
+      </section>}
+      <nav aria-label="Otras industrias">{rubros.filter(d => d !== r).map(d =>
+        <Link key={d.slug} href={d.ruta}>{d.nombre} ↗</Link>)}</nav>
+    </div>
+  </>;
 }
 
 export function GuiaServicio({ slug }: { slug: Servicio }) {

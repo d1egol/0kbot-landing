@@ -12,6 +12,7 @@ import Logo from "@/components/ui/Logo";
 const comunes = [
   { label: "Evaluación", href: "/evaluacion" },
   { label: "Nosotros", href: "/nosotros" },
+  { label: "Labs", href: "/labs" },
 ];
 
 const inicio = [
